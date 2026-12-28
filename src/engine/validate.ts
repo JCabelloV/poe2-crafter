@@ -12,6 +12,9 @@ function compatible(data: ItemClassData, ilvl: number, targets: Target[]): boole
   return place(0, []);
 }
 
+/** Mods de un lado que caben en un Raro, contando los objetivos que abren hueco. */
+export const targetCap = (data: ItemClassData, targets: Target[], side: Side) => capOf(data, 2, side) + targets.filter((t) => data.mods.some((m) => m.type === t.any[0].type && m.room === side)).length;
+
 /** Motivos por los que un objetivo no se puede conseguir. */
 export function targetProblems(data: ItemClassData, ilvl: number, targets: Target[]): string[] {
   const out: string[] = [];
@@ -19,7 +22,7 @@ export function targetProblems(data: ItemClassData, ilvl: number, targets: Targe
   const label = (t: Target) => `«${t.any.map((c) => text(c.type)).join('» o «')}»`;
   for (const side of ['P', 'S'] as Side[]) {
     const n = targets.filter((t) => t.any[0].type[0] === side).reduce((sum, t) => sum + t.count, 0);
-    const cap = capOf(data, 2, side) + targets.filter((t) => data.mods.some((m) => m.type === t.any[0].type && m.room === side)).length;
+    const cap = targetCap(data, targets, side);
     if (n > cap) out.push(`Has pedido ${n} ${sideName(side)}s y ${data.shift ? 'esta base' : data.cls === 'Jewel' ? 'una joya Rara' : 'un ítem Raro'} admite ${cap}.${data.mods.some((m) => m.room === side) && cap === capOf(data, 2, side) ? ' Un líquido Contempt puede abrir otro hueco: añade su mod como objetivo.' : ''}`);
   }
   const low = targets.filter((t) => reachable(data, ilvl, t).length < t.count);
