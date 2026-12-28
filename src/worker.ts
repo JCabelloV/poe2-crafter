@@ -16,7 +16,7 @@ function estimate(item: Item) {
     let e = walk.next().value;
     while (e.runs < RUNS && performance.now() - start < SLICE) e = walk.next().value;
     const final = e.runs >= RUNS || performance.now() - begin > BUDGET;
-    if (final || performance.now() - told > 400) { told = performance.now(); self.postMessage({ estimate: e, final }); }
+    if (final || performance.now() - told > 400) { told = performance.now(); self.postMessage({ estimate: { ...e }, final }); }
     if (!final) setTimeout(slice);
   };
   setTimeout(slice);

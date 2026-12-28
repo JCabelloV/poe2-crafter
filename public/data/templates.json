@@ -1,0 +1,36 @@
+[
+ {
+  "id": "tunica-escudo-energia",
+  "name": "Túnica de escudo de energía",
+  "build": "Lanzadores con escudo de energía",
+  "slot": "Cuerpo",
+  "base": "Vile Robe",
+  "ilvl": 82,
+  "usage": "Ejemplo",
+  "targets": [
+   {
+    "texts": [
+     "+(81-90) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(92-100)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(36-40)% to Fire Resistance",
+     "+(36-40)% to Cold Resistance",
+     "+(36-40)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   }
+  ]
+ }
+]

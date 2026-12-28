@@ -25,8 +25,8 @@ export interface Advice {
   recovery?: { example: Item; next: Suggestion };
   exact: boolean;
 }
-/** `failed`: crafteos que acabaron sin salida. */
-export interface Estimate { mean: number; runs: number; failed: number }
+/** `failed`: crafteos que acabaron sin salida. `uses`: cuántas unidades de cada currency gasta un crafteo de media. */
+export interface Estimate { mean: number; runs: number; failed: number; uses: Record<string, number> }
 export interface RouteStep { action: Action; pick?: number; before: Item; after: Item; p: number }
 
 export class Advisor {
@@ -136,6 +136,7 @@ export class Advisor {
    */
   *estimate(item: Item, random: () => number): Generator<Estimate> {
     let steps = 0, done = 0, failed = 0;
+    const spent: Record<string, number> = {};
     for (;;) {
       for (let s = item; ; ) {
         if (this.done(s)) { done++; break; }
@@ -143,7 +144,9 @@ export class Advisor {
         if (!best || best.worth >= DEAD * 0.99) { failed++; break; }
         s = draw(this.results(expand(this.solver.item, best.action, s)!).d, random())[1];
         steps++;
-        yield { mean: steps / Math.max(1, done + failed), runs: done + failed, failed };
+        for (const u of best.action.uses) spent[u] = (spent[u] ?? 0) + 1;
+        const runs = Math.max(1, done + failed);
+        yield { mean: steps / runs, runs: done + failed, failed, get uses() { return Object.fromEntries(Object.entries(spent).map(([u, n]) => [u, n / runs])); } };
       }
     }
   }
