@@ -10,7 +10,7 @@ import { CraftList, Home } from './Home';
 import { Mechanics } from './Mechanics';
 import { useItemPaste } from './paste';
 import { Prepare } from './Prepare';
-import { BLANK, create, nameOf, rebase, useCrafts, withItem, type Craft as Saved } from './store';
+import { BLANK, create, nameOf, nextName, rebase, useCrafts, withItem, type Craft as Saved } from './store';
 
 interface Index { version: string; league: string; built: string; bases: Base[] }
 
@@ -79,7 +79,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
       {!craft ? <Home store={store} bases={index.bases} notice={notice} onBase={(b) => add(create(index.built, { base: b?.name ?? 'Vile Robe' }))} onPaste={paste} onTemplate={template} />
         : here?.error ? <p className="boot" role="alert">{here.error}. Recarga la página.</p>
           : craft.phase === 'setup' ? <Prepare key={craft.id} {...{ craft, update, base, data, notice }} bases={index.bases} onBase={rebased} onPaste={paste} />
-            : data ? <Craft key={craft.id} {...{ craft, update, base, data, currency }} bases={index.bases} onAgain={() => add(create(index.built, { base: craft.base, name: craft.name, ilvl: craft.ilvl, targets: craft.targets, options: craft.options, phase: 'craft' }))} />
+            : data ? <Craft key={craft.id} {...{ craft, update, base, data, currency }} bases={index.bases} onAgain={() => add(create(index.built, { base: craft.base, name: nextName(nameOf(craft), store.crafts), ilvl: craft.ilvl, targets: craft.targets, options: craft.options, phase: 'craft' }))} />
               : <p className="boot">Cargando…</p>}
       <footer>
         Path of Exile 2 {index.version}, {index.league}. Los pesos de los mods son estimaciones de la comunidad publicadas por <a href="https://poe2db.tw/us/" target="_blank" rel="noreferrer">poe2db</a> (CC BY-NC-SA). El juego no publica los oficiales. Sin relación con Grinding Gear Games.
@@ -96,15 +96,16 @@ function Top({ store }: { store: ReturnType<typeof useCrafts> }) {
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
-    window.addEventListener('pointerdown', away);
-    return () => window.removeEventListener('pointerdown', away);
+    const leave = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector('button')?.focus(); } };
+    window.addEventListener('pointerdown', away); window.addEventListener('keydown', leave);
+    return () => { window.removeEventListener('pointerdown', away); window.removeEventListener('keydown', leave); };
   }, [open]);
   const help = <><button type="button" className="link help" onClick={() => setHelp(true)}>Currencys</button>{helping && <Mechanics onClose={() => setHelp(false)} />}</>;
   if (!craft) return <header className="top"><Seal targets={LOGO} got={[2, 1]} size={24} /><h1>Crafteo paso a paso</h1><span className="dim">Path of Exile 2</span>{help}</header>;
   return (
     <header className="top">
       <button type="button" className="link" onClick={store.home}>← Inicio</button>
-      <div className="switch" ref={box} onKeyDown={(e) => { if (e.key === 'Escape' && open) { setOpen(false); box.current?.querySelector('button')?.focus(); } }}>
+      <div className="switch" ref={box}>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}><span className="sr">Cambiar de crafteo. Ahora: </span><b>{nameOf(craft)}</b><span aria-hidden="true">▾</span></button>
         {open && <div className="menu"><CraftList store={store} onOpen={() => setOpen(false)} /><button type="button" onClick={store.home}>Nuevo crafteo</button></div>}
       </div>

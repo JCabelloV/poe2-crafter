@@ -10,6 +10,7 @@ import { Pool } from '../engine/pool';
 import { itemProblems } from '../engine/validate';
 import { ItemWorld } from '../engine/world';
 import { Changes, ItemCard, Step } from './Bits';
+import { PasteBox } from './Home';
 import { ItemEditor } from './Editors';
 import { amount, count, targetText } from './mods';
 import { readPaste, useItemPaste } from './paste';
@@ -21,6 +22,11 @@ type Live = Estimate & { final: boolean };
 type Plan = { lucky: boolean; steps: RouteStep[]; ended: boolean };
 interface Props { craft: Saved; update: (change: (c: Saved) => Partial<Saved>) => void; base: Base; bases: Base[]; data: ItemClassData; currency: Currency; onAgain: () => void }
 
+/** Cómo queda un ítem en el que no ha entrado ningún mod nuevo. */
+function same(before: Item, after: Item): string {
+  if (after.mods.length < before.mods.length) return 'un mod menos';
+  return after.mods.some((m) => m.frac && !before.mods.find((x) => x.m === m.m)?.frac) ? 'los mismos mods, con uno fracturado' : 'los mismos mods que ahora';
+}
 const plainName = (u: string) => (u === NEW_BASE ? 'Otra base blanca igual' : u);
 
 export function Craft({ craft, update, base, bases, data, currency, onAgain }: Props) {
@@ -30,7 +36,7 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
   const wanted = useMemo(() => new Set(data.mods.flatMap((_, i) => (w.pool.roles[i]?.ok ? [i] : []))), [data, w]);
   const [client, setClient] = useState<Client>(), [advice, setAdvice] = useState<{ item: Item; advice: Advice }>(), [failure, setFailure] = useState('');
   const [chosen, setChosen] = useState<Suggestion>(), [plan, setPlan] = useState<Plan>(), [busy, setBusy] = useState(false), [editing, setEditing] = useState(false);
-  const [estimate, setEstimate] = useState<Live>(), [keepOn, setKeepOn] = useState<Item>();
+  const [estimate, setEstimate] = useState<Live>(), [keepOn, setKeepOn] = useState(false), [waiting, setWaiting] = useState<string>();
   const [pasted, setPasted] = useState<{ error: string } | { item: Item; unknown: string[] }>();
   const [tab, setTab] = useState('Materiales'), top = useRef<HTMLElement>(null);
 
@@ -48,7 +54,7 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
   }, [client, item]);
 
   const answer = advice?.item === item ? advice.advice : undefined;
-  const now = answer?.status === 'done' && keepOn === item && answer.best ? { ...answer, status: 'go' as const } : answer, step = chosen ?? now?.best;
+  const extra = answer?.status === 'done' && keepOn && !!answer.best, now = extra && answer ? { ...answer, status: 'go' as const } : answer, step = chosen ?? now?.best;
   const st = useMemo(() => w.sketch(item).st, [w, item]), got = targets.map((_, i) => w.pool.slots.filter((x, j) => x.target === i && st[j] === 1).length);
   const missing = targets.filter((t, i) => got[i] < t.count), enough = missing.every((t) => t.optional);
 
@@ -60,22 +66,29 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
     if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView({ block: 'start' });
   };
   const undo = () => update((c) => ({ history: c.history.slice(0, -1) }));
+  const latest = useRef(item);
+  latest.current = item;
   const run = async (lucky: boolean) => {
+    const asked = item;
     setBusy(true);
     try {
       const steps = await client!.play(item, lucky ? 60 : 400, lucky), end = steps.at(-1)?.after ?? item;
-      setPlan({ lucky, steps, ended: w.sketch(end).st.every((x, i) => x === 1 || w.pool.slots[i].optional) });
+      if (latest.current === asked) setPlan({ lucky, steps, ended: w.sketch(end).st.every((x, i) => x === 1 || w.pool.slots[i].optional) });
     } catch (e) { setFailure(String(e)); }
     setBusy(false);
   };
 
-  useItemPaste((text) => {
+  const receive = (text: string) => {
     if (editing) return;
+    // Sin jugada calculada no hay con qué comparar: se mira al terminar.
+    if (!now) { setWaiting(text); return; }
     const moves = step && now?.status === 'go' ? [step, now.best!, ...now.others] : [];
     const r = readPaste(text, bases, base, w, data, item, moves);
     if (r.k === 'match') done(r.move.action, r.move.picks, r.item);
     else setPasted(r.k === 'error' ? { error: r.text } : r);
-  });
+  };
+  useItemPaste(receive);
+  useEffect(() => { if (now && waiting) { setWaiting(undefined); receive(waiting); } }, [now, waiting]);
   useEffect(() => {
     const listen = (e: globalThis.KeyboardEvent) => {
       const field = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement ? e.target.value : '';
@@ -86,6 +99,7 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
     return () => window.removeEventListener('keydown', listen);
   });
 
+  const note = pasted && <Pasted w={w} data={data} item={item} pasted={pasted} onUse={(x) => update((c) => ({ history: correct(c.history, item, x) }))} onClose={() => setPasted(undefined)} />;
   const last = history.at(-1), restart = step?.action.effect.kind === 'restart';
   return (
     <main className={`craft${now?.status === 'go' ? '' : ' wide'}`} ref={top}>
@@ -103,13 +117,15 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
       </aside>
 
       <section className="move" aria-label="La jugada">
+        {now && now.status !== 'go' && note}
         {failure && <p className="bad" role="alert">No se pudo calcular: {failure}</p>}
         {!now && !failure && <Thinking many={w.pool.slots.length > 4} first={!advice} />}
-        {now?.status === 'done' && <Finished cls={base.cls} craft={craft} missing={missing.map((t) => targetText(data, t))} currency={currency} onKeepOn={now.best && (() => setKeepOn(item))} onAgain={onAgain} />}
+        {!now && waiting && <p role="status">He guardado el ítem que has pegado. Lo comparo en cuanto termine.</p>}
+        {now?.status === 'done' && <Finished cls={base.cls} craft={craft} missing={missing.map((t) => targetText(data, t))} currency={currency} onKeepOn={now.best && (() => setKeepOn(true))} onAgain={onAgain} />}
         {now?.status === 'impossible' && <><h2 className="lead">Desde aquí no se puede llegar</h2><p>Ninguna jugada consigue lo que pides sin cambiar de base. Permite empezar con otra base o pide un tier menor.</p><p><button type="button" className="primary" onClick={() => update(() => ({ phase: 'setup' }))}>Cambiar objetivos</button></p></>}
         {now?.status === 'go' && step && (
           <>
-            <p className="where"><b>Paso {stepsOf(craft) + 1}</b><span role="status">{remaining(estimate, keepOn === item)}</span></p>
+            <p className="where"><b>Paso {stepsOf(craft) + 1}</b><span role="status">{remaining(estimate, extra)}</span></p>
             {enough && <p className="good">Ya tienes lo imprescindible. Puedes parar aquí o buscar lo opcional.</p>}
             {chosen && <p className="alt">Has elegido otra jugada. <button type="button" className="link" onClick={() => setChosen(undefined)}>Volver a la recomendada</button></p>}
             <h2 className="recipe"><span className="sr">Usa </span>{tally(step.action.uses).map(([u, n], i) => <span key={u} className="use"><Icon name={u} icons={currency.icons} />{i > 0 && <span className="sr"> con </span>}{n > 1 && `${n} × `}{plainName(u)}</span>)}</h2>
@@ -120,7 +136,7 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
             {!chosen && now.recovery && !restart && (
               <details className="recovery">
                 <summary>{step.hit || step.loss ? 'Si falla, toca' : 'Después toca'} <b>{actionName(now.recovery.next.action)}</b></summary>
-                <p>{step.hit || step.loss ? 'Lo más probable: ' : 'El ítem quedará parecido a esto: '}{now.recovery.example.mods.filter((m) => !item.mods.some((x) => x.m === m.m)).map((m) => `entra «${modLine(w, m.m)}»`).join(' y ') || 'un mod menos'}. {explain(w, now.recovery.next, now.recovery.example)}</p>
+                <p>{step.hit || step.loss ? 'Lo más probable: ' : 'El ítem quedará parecido a esto: '}{now.recovery.example.mods.filter((m) => !item.mods.some((x) => x.m === m.m)).map((m) => `entra «${modLine(w, m.m)}»`).join(' y ') || same(item, now.recovery.example)}. {explain(w, now.recovery.next, now.recovery.example)}</p>
               </details>
             )}
           </>
@@ -129,15 +145,16 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
 
       {now?.status === 'go' && step && client && (
         <section className="report" aria-label="Qué salió">
-          {pasted && <Pasted w={w} data={data} item={item} pasted={pasted} onUse={(x) => update((c) => ({ history: correct(c.history, item, x) }))} onClose={() => setPasted(undefined)} />}
+          {note}
           <Report key={`${history.length}${step.action.id}`} w={w} client={client} action={step.action} picks={step.picks} item={item} targets={wanted} onDone={(after) => done(step.action, step.picks, after)} />
           <p className="tip keys">O copia el ítem en el juego con <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> y pulsa aquí <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p>
+          <details className="touch"><summary>Pegar el ítem copiado</summary><PasteBox onText={receive} /></details>
         </section>
       )}
       {last && <div className="last"><div role="status"><Step w={w} entry={last} /></div><button type="button" onClick={undo}>Deshacer <kbd>Ctrl Z</kbd></button></div>}
 
       {now && <Tabs open={tab} setOpen={setTab} tabs={[
-        now.status === 'go' && ['Materiales', <Materials key="m" craft={craft} estimate={estimate} icons={currency.icons} free={keepOn === item} />],
+        now.status === 'go' && ['Materiales', <Materials key="m" craft={craft} estimate={estimate} icons={currency.icons} free={extra} />],
         now.status === 'go' && now.others.length > 0 && ['Otras jugadas', <ul key="o" className="others">{[now.best!, ...now.others].map((s) => (
           <li key={s.action.id}><button type="button" aria-pressed={s === step} onClick={() => setChosen(s === now.best ? undefined : s)}>
             <strong>{actionName(s.action)}{s === now.best && <span className="tag">Recomendada</span>}</strong>
@@ -152,7 +169,7 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
         </div>],
         history.length > 0 && [`Historial (${history.length})`, <ol key="h" className="steps" reversed>{history.map((h, i) => <li key={i}><Step w={w} entry={h} /></li>).reverse()}</ol>],
       ]} />}
-      {editing && <Fix data={data} ilvl={ilvl} item={item} onClose={() => setEditing(false)} onSave={(x) => { update((c) => ({ history: correct(c.history, item, x) })); setEditing(false); }} />}
+      {editing && <Fix data={data} ilvl={ilvl} item={item} onClose={() => setEditing(false)} onSave={(x) => { if (JSON.stringify(x) !== JSON.stringify(item)) update((c) => ({ history: correct(c.history, item, x) })); setEditing(false); }} />}
     </main>
   );
 }

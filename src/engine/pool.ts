@@ -36,7 +36,7 @@ export class Pool {
   private readonly best = new Map<string, number>();
   private readonly cache = new Map<string, number[]>();
 
-  constructor(private readonly data: ItemClassData, readonly ilvl: number, readonly targets: Target[], private readonly floorException: boolean) {
+  constructor(private readonly data: ItemClassData, readonly ilvl: number, readonly targets: Target[], readonly floorException: boolean) {
     this.mods = data.mods;
     targets.forEach((t, target) => {
       const choices = reachable(data, ilvl, t), optional = !!t.optional;

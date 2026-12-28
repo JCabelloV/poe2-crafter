@@ -55,13 +55,15 @@ export function readPaste(text: string, bases: Base[], base: Base, w: ItemWorld,
   if (head.base.name !== base.name) return { k: 'error', text: `Has copiado otra base (${head.base.name}). Este crafteo usa ${base.name}.` };
   if (head.ilvl !== w.pool.ilvl) return { k: 'error', text: `El ítem copiado es de nivel ${head.ilvl} y este crafteo usa nivel ${w.pool.ilvl}. Si el nivel del crafteo está mal, corrígelo en «Cambiar objetivos».` };
   const { item: read, unknown } = parseMods(text, head.rarity, data);
+  // Antes de buscar una jugada: un Chaos Orb que repone el mismo mod también explicaría un ítem que no ha cambiado.
+  const kind = (m: ItemMod) => `${data.mods[m.m].type}|${data.mods[m.m].text}`, key = (s: Item) => s.mods.map(kind).sort().join('\n');
+  const locked = (s: Item) => s.mods.filter((m) => m.frac).map(kind), before = locked(item);
+  if (!unknown.length && read.rarity === item.rarity && key(read) === key(item) && locked(read).every((x) => before.includes(x))) return { k: 'error', text: 'El ítem copiado sigue igual que antes de la jugada.' };
   for (const move of moves) {
     const n = expand(w, move.action, item), found = n ? reach(w, n, read) : [];
     if (found.length === 1) return { k: 'match', move, item: found[0] };
     if (found.length > 1) return { k: 'error', text: 'El texto copiado no dice qué mod quedó fracturado. Márcalo en la lista.' };
   }
-  const key = (s: Item) => s.mods.map((m) => m.m).sort().join();
-  if (!unknown.length && read.rarity === item.rarity && key(read) === key(item)) return { k: 'error', text: 'El ítem copiado sigue igual que antes de la jugada.' };
   // La copia simple no trae las marcas: se conservan las que ya se sabían.
   return { k: 'other', unknown, item: { ...read, mods: read.mods.map((m) => ({ ...item.mods.find((x) => x.m === m.m), ...m })) } };
 }

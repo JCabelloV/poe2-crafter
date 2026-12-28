@@ -38,7 +38,7 @@ export function Report({ w, client, action, picks, item, targets, onDone }: { w:
     <>
       <h2>Resultado seguro</h2>
       <p className="dim">Aquí no hay azar. Hazlo en el juego y sigue.</p>
-      <button type="button" className="primary big" autoFocus={KEYS} onClick={() => onDone(start)}>Hecho, siguiente <kbd>Enter</kbd></button>
+      <button type="button" className="primary big" autoFocus={KEYS} onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }} onClick={() => onDone(start)}>Hecho, siguiente <kbd>Enter</kbd></button>
     </>
   );
   const node = trail.at(-1) ?? start, back = () => setTrail(trail.slice(0, -1));
@@ -177,8 +177,12 @@ function Offers({ w, client, node, targets, onReroll, onPick }: { w: ItemWorld; 
   }, [offered, full, node, client]);
   const take = (m: number) => onPick({ ...node.s, mods: [...node.s.mods, { m, des: true }] });
   const best = verdict && !verdict.reroll ? verdict.best : undefined;
+  const undo = (e: KeyboardEvent) => {
+    if (!offered.length || !(e.ctrlKey || e.metaKey) || e.key !== 'z' || (e.target instanceof HTMLInputElement && e.target.value)) return;
+    e.preventDefault(); e.stopPropagation(); setOffered(offered.slice(0, -1));
+  };
   return (
-    <>
+    <div className="ask" onKeyDown={undo}>
       <h2>{full ? 'Well of Souls: tus opciones' : `Well of Souls: opción ${offered.length + 1} de ${need}`}</h2>
       {offered.length > 0 && (
         <ul className="offers">
@@ -197,6 +201,6 @@ function Offers({ w, client, node, targets, onReroll, onPick }: { w: ItemWorld; 
       {best !== undefined && <p className="tip" role="status">La marcada es la que más te acerca al objetivo.</p>}
       {full ? <button type="button" className="link" onClick={() => setOffered([])}>Volver a apuntarlas</button>
         : <ModSearch key={offered.length} w={w} list={list} targets={targets} label={`Opción ${offered.length + 1} de ${need}`} onPick={(m) => setOffered([...offered, m])} />}
-    </>
+    </div>
   );
 }

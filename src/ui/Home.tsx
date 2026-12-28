@@ -20,24 +20,26 @@ const stage = (c: Craft) => (c.done ? 'terminado' : c.phase === 'craft' ? `paso 
 
 export function CraftList({ store, onOpen }: { store: Store; onOpen?: () => void }) {
   const [renaming, setRenaming] = useState(''), [deleting, setDeleting] = useState('');
+  /** Al cerrar el formulario, el foco vuelve a su crafteo. */
+  const back = (id: string) => { setRenaming(''); setDeleting(''); requestAnimationFrame(() => document.getElementById(`craft-${id}`)?.focus()); };
   const list = [...store.crafts].sort((a, b) => b.touched - a.touched);
   return (
     <ul className="crafts">
       {list.map((c) => (
         <li key={c.id} className={c.id === store.current?.id ? 'on' : ''}>
           {renaming === c.id ? (
-            <form onSubmit={(e) => { e.preventDefault(); const name = String(new FormData(e.currentTarget).get('name')).trim(); store.update(c.id, (x) => ({ name: name || undefined, touched: x.touched })); setRenaming(''); }}>
-              <input name="name" defaultValue={nameOf(c)} aria-label="Nombre del crafteo" maxLength={60} autoFocus onFocus={(e) => e.target.select()} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setRenaming(''); } }} />
+            <form onSubmit={(e) => { e.preventDefault(); const name = String(new FormData(e.currentTarget).get('name')).trim(); store.update(c.id, (x) => ({ name: name || undefined, touched: x.touched })); back(c.id); }}>
+              <input name="name" defaultValue={nameOf(c)} aria-label="Nombre del crafteo" maxLength={60} autoFocus onFocus={(e) => e.target.select()} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); back(c.id); } }} />
               <button type="submit">Guardar</button>
             </form>
           ) : deleting === c.id ? (
-            <div className="sure" role="group" aria-label={`Borrar ${nameOf(c)}`} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setDeleting(''); } }}>
+            <div className="sure" role="group" aria-label={`Borrar ${nameOf(c)}`} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); back(c.id); } }}>
               <p>¿Borrar «{nameOf(c)}»? No se puede deshacer.</p>
-              <button type="button" className="danger" onClick={() => store.remove(c.id)}>Borrar</button><button type="button" autoFocus onClick={() => setDeleting('')}>Cancelar</button>
+              <button type="button" className="danger" onClick={() => store.remove(c.id)}>Borrar</button><button type="button" autoFocus onClick={() => back(c.id)}>Cancelar</button>
             </div>
           ) : (
             <>
-              <button type="button" className="open" aria-current={c.id === store.current?.id || undefined} onClick={() => { store.open(c.id); onOpen?.(); }}>
+              <button type="button" className="open" id={`craft-${c.id}`} aria-current={c.id === store.current?.id || undefined} onClick={() => { store.open(c.id); onOpen?.(); }}>
                 <Seal targets={c.targets} got={c.got} /><span><b>{nameOf(c)}</b><small>{c.name ? `${c.base}, ` : ''}{stage(c)}</small></span>
               </button>
               <button type="button" className="link" aria-label={`Renombrar ${nameOf(c)}`} onClick={() => setRenaming(c.id)}>Renombrar</button>

@@ -37,6 +37,14 @@ export function correct(history: Entry[], before: Item, after: Item): Entry[] {
   return [...history, { action: { id: 'manual', uses: ['Corrección a mano'], from: before.rarity, to: after.rarity, effect: { kind: 'restart' } }, before, after }];
 }
 
+/** «Vile Robe», «Vile Robe 2»… */
+export function nextName(name: string, crafts: Craft[]): string {
+  const root = name.replace(/ \d+$/, '');
+  let n = 2;
+  while (crafts.some((c) => nameOf(c) === `${root} ${n}`)) n++;
+  return `${root} ${n}`;
+}
+
 /** Edita el ítem mientras se prepara el crafteo. Con jugadas hechas, todos los retoques quedan en una sola corrección. */
 export function withItem(c: Craft, item: Item): Pick<Craft, 'start' | 'history'> {
   if (!c.history.length) return { start: item, history: [] };
@@ -105,7 +113,7 @@ export function useCrafts(built: string) {
   const add = useCallback((c: Craft) => { setCrafts((all) => [c, ...all]); open(c.id); }, []);
   const remove = useCallback((id: string) => { setCrafts((all) => all.filter((c) => c.id !== id)); open((now) => (now === id ? null : now)); }, []);
   /** Vuelve al inicio y descarta los crafteos que nadie llegó a rellenar. */
-  const home = useCallback(() => { setCrafts((all) => all.filter((c) => c.name || c.targets.length || c.start.mods.length || c.history.length)); open(null); }, []);
+  const home = useCallback(() => { setCrafts((all) => all.filter((c) => c.id !== current || c.name || c.targets.length || c.start.mods.length || c.history.length)); open(null); }, [current]);
   return { crafts, current: crafts.find((c) => c.id === current), full, open, update, add, remove, home };
 }
 export type Store = ReturnType<typeof useCrafts>;

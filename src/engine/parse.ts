@@ -32,7 +32,7 @@ const clean = (l: string) => l.replace(/\(-?[\d.]+--?[\d.]+\)/g, '').replace(/\s
 /** ¿Encaja «+45 to maximum Life» en «+(40-59) to maximum Life»? */
 function fits(range: string, actual: string): boolean {
   const spans: [number, number][] = [];
-  const shape = range.replace(/\((-?[\d.]+)-(-?[\d.]+)\)|(\d+(?:\.\d+)?)/g, (_, a, b, c) => { spans.push(c === undefined ? [Math.min(+a, +b), Math.max(+a, +b)] : [+c, +c]); return '#'; });
+  const shape = range.replace(/\((-?[\d.]+)-(-?[\d.]+)\)|(\d+(?:\.\d+)?)/g, (_, a, b, c) => { spans.push(c === undefined ? [Math.min(+a, +b), Math.max(+a, +b)] : [+c, +c]); return '#'; }).replace(/(^|\s)-#/g, '$1#');
   const values: number[] = [];
   const seen = actual.replace(NUMBER, (n) => { values.push(Math.abs(+n)); return (n.startsWith('+') ? '+' : '') + '#'; });
   return shape.toLowerCase() === seen.toLowerCase() && values.length === spans.length && values.every((v, i) => v >= spans[i][0] && v <= spans[i][1]);
