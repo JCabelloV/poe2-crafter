@@ -130,7 +130,7 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
             {chosen && <p className="alt">Has elegido otra jugada. <button type="button" className="link" onClick={() => setChosen(undefined)}>Volver a la recomendada</button></p>}
             <h2 className="recipe"><span className="sr">Usa </span>{tally(step.action.uses).map(([u, n], i) => <span key={u} className="use"><Icon name={u} icons={currency.icons} />{i > 0 && <span className="sr"> con </span>}{n > 1 && `${n} × `}{plainName(u)}</span>)}</h2>
             {!restart && <Odds step={step} name={(slot) => targetText(data, targets[w.pool.slots[slot].target])} />}
-            <ol className="how">{instructions(w, step.action, item, step.picks).map((t) => <li key={t}>{t}</li>)}</ol>
+            <ol className="how">{instructions(w, step.action, item, step.picks).map((t, i) => <li key={i}>{t.do}{t.how && <small>{t.how}</small>}</li>)}</ol>
             <p className="why">{explain(w, step, item)}</p>
             {!now.exact && <p className="dim">El cálculo no terminó de afinar. La jugada es válida, pero puede no ser la mejor.</p>}
             {!chosen && now.recovery && !restart && (

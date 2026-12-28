@@ -87,7 +87,7 @@ describe('varias marcas en la misma reforja', () => {
   });
   it('las instrucciones ponen el vial en un sufijo', () => {
     const text = instructions(w, forge, item, [1, 2, 3]);
-    expect(text[0]).toMatch(/^Usa Bloodvial of Eldra y marca «.*Resistance»/);
+    expect(text[0].do).toMatch(/^Usa Bloodvial of Eldra y marca «.*Resistance»/);
     expect(text).toHaveLength(4);
   });
 });

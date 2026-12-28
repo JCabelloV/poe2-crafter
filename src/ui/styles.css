@@ -120,7 +120,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-column
 .odd b { display: block; font-size: 1.7rem; line-height: 1.15; } .odd span { font-size: .84rem; color: var(--text); } .odd.calm b { color: var(--text); }
 .bar { grid-column: 1 / -1; display: flex; justify-content: space-between; height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; } .bar i { min-width: 0; } .bar .g { background: var(--good); } .bar .b { background: var(--bad); }
 .gains { grid-column: 1 / -1; display: grid; gap: .15rem; font-size: .84rem; line-height: 1.35; } .gains li { display: flex; gap: .4rem; } .gains b { color: var(--good); flex: 0 0 3.2rem; } .gains .lose b { color: var(--bad); }
-.how { padding-left: 1.4rem; display: grid; gap: .25rem; } .how li::marker { color: var(--dim); }
+.how { padding-left: 1.4rem; display: grid; gap: .45rem; } .how li::marker { color: var(--dim); } .how small { display: block; font-size: .86rem; line-height: 1.4; max-width: 70ch; }
 .why { color: var(--dim); font-size: .92rem; max-width: 70ch; }
 .recovery { font-size: .92rem; } .recovery p { color: var(--dim); margin-top: .35rem; max-width: 70ch; }
 
