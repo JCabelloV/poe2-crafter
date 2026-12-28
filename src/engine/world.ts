@@ -1,5 +1,5 @@
-import type { Action, Addition, Item, ItemMod, Rarity, Removal, Side } from './types';
-import { capOf, isMark, type Pool } from './pool';
+import type { Action, Addition, Affix, Item, ItemMod, Rarity, Removal, Side } from './types';
+import { isMark, type Pool } from './pool';
 import { resistance } from './actions';
 
 export type Dist<S> = [number, S][];
@@ -10,7 +10,13 @@ export type Next<S> =
   | { k: 'mix'; parts: [number, Next<S>][] }
   | { k: 'add'; s: S; add: Addition }
   | { k: 'reveal'; s: S; side: Side; floor: number; lord?: string; echoes: boolean }
-  | { k: 'choose'; options: { mod: number; next: Next<S> }[] };
+  | { k: 'choose'; options: { mods: number[]; next: Next<S> }[] };
+
+/** Lo que falta por añadir tras el primer mod de una jugada. */
+export const restOf = (a: Addition): Addition | null => ((a.count ?? 1) > 1 ? { ...a, count: a.count! - 1 } : a.then ?? null);
+
+/** Cuánto multiplica Catalysing Exaltation el peso de su tipo de mod con calidad 20. Nadie ha publicado la cifra: es un supuesto. */
+export const CATALYST_BOOST = 2;
 
 export interface Facts { frac: boolean; des: boolean; craft: boolean; mark: Side | null }
 
@@ -26,8 +32,8 @@ export interface World<S> {
   adds(s: S, a: Addition): Dist<S>;
   fixed(s: S, mod: number, frac?: boolean): S | null;
   fractures(s: S): Dist<S>;
-  /** Mods que tiene sentido marcar para reforjar, ya quitados del ítem. */
-  forgeable(s: S): { mod: number; side: Side; s: S }[];
+  /** Grupos de `n` mods que tiene sentido marcar para reforjar, ya quitados del ítem, con cuántos hay de cada lado. */
+  marks(s: S, n: number): { mods: number[]; P: number; S: number; s: S }[];
   offers(s: S, side: Side, floor: number, lord?: string): Dist<S>;
   offerWeight(s: S, side: Side, floor: number): number;
   flux(s: S, element: string, from: string[]): Dist<S>;
@@ -54,7 +60,14 @@ export function expand<S>(w: World<S>, a: Action, from: S): Next<S> | null {
     case 'forge': {
       // Regla sin confirmar: se asume que no admite mods crafteados ni profanados y que el mod nuevo sale en el mismo lado.
       if (f.frac || f.craft || f.des) return null;
-      const options = w.forgeable(s).filter((o) => !e.blood || o.side === 'S').map((o) => ({ mod: o.mod, next: { k: 'add', s: o.s, add: { floor: e.floor, side: o.side, frac: true, blood: e.blood } } as Next<S> }));
+      const options = w.marks(s, e.marks + (e.blood ? 1 : 0)).filter((o) => !e.blood || o.S > 0).map((o) => {
+        const S = o.S - (e.blood ? 1 : 0);
+        let add: Addition | undefined;
+        if (S) add = { floor: e.floor, side: 'S', frac: true, count: S };
+        if (o.P) add = { floor: e.floor, side: 'P', frac: true, count: o.P, then: add };
+        if (e.blood) add = { floor: 65, side: 'S', frac: true, blood: e.blood, then: add };
+        return { mods: o.mods, next: { k: 'add', s: o.s, add: add! } as Next<S> };
+      });
       return options.length ? { k: 'choose', options } : null;
     }
     case 'essence': {
@@ -106,6 +119,7 @@ const merge = <S>(entries: [number, S, string | number][]): Dist<S> => {
  */
 export interface Sketch { r: Rarity; st: number[]; junk: [number, number]; frac: number; fracJunk: [number, number]; des: number; craft: number }
 
+const boosted = (a: Affix, tag?: string) => (tag && a.tags.includes(tag) ? a.w * CATALYST_BOOST : a.w);
 const at = (side: Side) => (side === 'P' ? 0 : 1);
 
 export class SketchWorld implements World<Sketch> {
@@ -127,7 +141,7 @@ export class SketchWorld implements World<Sketch> {
   private used(s: Sketch, side: Side) { let n = s.junk[at(side)]; s.st.forEach((x, i) => { if (x && this.pool.slots[i].side === side) n++; }); return n; }
   open(s: Sketch, side: Side) {
     const extra = s.r === 2 ? this.pool.slots.filter((x, i) => x.room === side && s.st[i] === 1).length : 0;
-    return this.used(s, side) < capOf(this.pool, s.r) + extra;
+    return this.used(s, side) < this.pool.cap(s.r, side) + extra;
   }
   facts(s: Sketch): Facts { return { frac: s.frac > 0 || s.fracJunk[0] + s.fracJunk[1] > 0, des: s.des !== 0, craft: s.craft !== 0, mark: s.craft === -1 ? 'P' : s.craft === -2 ? 'S' : null }; }
   private junkCraft(s: Sketch, side: 0 | 1) { return s.craft === side + 1 || s.craft === -(side + 1); }
@@ -157,15 +171,16 @@ export class SketchWorld implements World<Sketch> {
   }
   removeMark(s: Sketch): Sketch { const j = s.craft === -1 ? 0 : 1; return { ...s, craft: 0, junk: [s.junk[0] - (j ? 0 : 1), s.junk[1] - (j ? 1 : 0)] }; }
 
-  private table(floor: number, des: boolean, lord?: string, blood?: string) {
-    const key = `${floor}|${des}|${lord}|${blood}`;
+  private table(floor: number, des: boolean, lord?: string, blood?: string, boost?: string) {
+    const key = `${floor}|${des}|${lord}|${blood}|${boost}`;
     let t = this.weights.get(key);
     if (!t) {
       t = { ok: this.pool.groups.map(() => 0), low: this.pool.groups.map(() => 0), junk: [0, 0] };
       for (const m of this.pool.rollable(floor, des, blood)) {
         const a = this.pool.mods[m], role = this.pool.roles[m];
         if (lord && a.des !== lord) continue;
-        if (!role) t.junk[at(a.side)] += a.w; else (role.ok ? t.ok : t.low)[role.group] += a.w;
+        const weight = boosted(a, boost);
+        if (!role) t.junk[at(a.side)] += weight; else (role.ok ? t.ok : t.low)[role.group] += weight;
       }
       this.weights.set(key, t);
     }
@@ -186,8 +201,8 @@ export class SketchWorld implements World<Sketch> {
     out.push({ slot: -1, v: 0, w: junk });
     return out.filter((x) => x.w > 0);
   }
-  private roll(s: Sketch, floor: number, sides: Side[], tag: 'none' | 'frac' | 'des', lord?: string, blood?: string): Dist<Sketch> {
-    const t = this.table(floor, tag === 'des', lord, blood), out: [number, Sketch, string][] = [];
+  private roll(s: Sketch, floor: number, sides: Side[], tag: 'none' | 'frac' | 'des', lord?: string, blood?: string, boost?: string): Dist<Sketch> {
+    const t = this.table(floor, tag === 'des', lord, blood, boost), out: [number, Sketch, string][] = [];
     for (const side of sides) {
       const j = at(side) as 0 | 1;
       for (const { slot, v, w } of this.entries(s, side, t)) {
@@ -202,7 +217,7 @@ export class SketchWorld implements World<Sketch> {
     }
     return merge(out);
   }
-  adds(s: Sketch, a: Addition) { return this.roll(s, a.floor, BOTH.filter((x) => (!a.side || a.side === x) && this.open(s, x)), a.frac ? 'frac' : 'none', undefined, a.blood); }
+  adds(s: Sketch, a: Addition) { return this.roll(s, a.floor, BOTH.filter((x) => (!a.side || a.side === x) && this.open(s, x)), a.frac ? 'frac' : 'none', undefined, a.blood, a.boost); }
   offers(s: Sketch, side: Side, floor: number, lord?: string) { return this.roll(s, floor, [side], 'des', lord); }
   offerWeight(s: Sketch, side: Side, floor: number) {
     return this.entries(s, side, this.table(floor, true)).reduce((n, x) => n + x.w, 0);
@@ -227,12 +242,25 @@ export class SketchWorld implements World<Sketch> {
     }
     return out.reduce((n, [c]) => n + c, 0) >= 4 ? merge(out) : [];
   }
-  forgeable(s: Sketch) {
-    return this.units(s, () => true).filter(([, , k]) => k[0] === 'j' || s.st[+k.slice(1)] === 2)
-      .map(([, x, k]) => ({ mod: -1, side: (k[0] === 'j' ? (k === 'j0' ? 'P' : 'S') : this.pool.slots[+k.slice(1)].side) as Side, s: x }));
+  marks(s: Sketch, n: number) {
+    let layer = [{ mods: [] as number[], P: 0, S: 0, s }];
+    for (let i = 0; i < n; i++) {
+      const next = new Map<string, (typeof layer)[number]>();
+      for (const o of layer) for (const [, x, k] of this.units(o.s, () => true)) {
+        if (k[0] !== 'j' && o.s.st[+k.slice(1)] !== 2) continue;
+        const side = k === 'j0' ? 'P' : k === 'j1' ? 'S' : this.pool.slots[+k.slice(1)].side;
+        const one = { ...o, s: x, [side]: o[side] + 1 };
+        next.set(`${this.key(x)}|${one.P}`, one);
+      }
+      layer = [...next.values()];
+    }
+    return layer;
   }
   flux(): Dist<Sketch> { return []; }
 }
+
+/** Tier de resistencia al caos que da Void Flux para cada tier elemental, del peor al mejor. */
+const CHAOS_TIER = [0, 1, 2, 3, 3, 4, 4, 5];
 
 export class ItemWorld implements World<Item> {
   constructor(readonly pool: Pool) {}
@@ -242,7 +270,7 @@ export class ItemWorld implements World<Item> {
   rarity(s: Item) { return s.rarity; }
   withRarity(s: Item, r: Rarity): Item { return { ...s, rarity: r }; }
   /** Mods que caben ahora en ese lado. */
-  cap(s: Item, side: Side) { return capOf(this.pool, s.rarity) + (s.rarity === 2 ? s.mods.filter((m) => this.a(m).room === side).length : 0); }
+  cap(s: Item, side: Side) { return this.pool.cap(s.rarity, side) + (s.rarity === 2 ? s.mods.filter((m) => this.a(m).room === side).length : 0); }
   open(s: Item, side: Side) { return s.mods.filter((m) => this.a(m).side === side).length < this.cap(s, side); }
   facts(s: Item): Facts {
     const mark = s.mods.find((m) => isMark(this.a(m)));
@@ -259,14 +287,14 @@ export class ItemWorld implements World<Item> {
   removeMark(s: Item): Item { return { ...s, mods: s.mods.filter((m) => !isMark(this.a(m))) }; }
 
   /** Mods que pueden entrar ahora mismo, con su probabilidad. */
-  candidates(s: Item, sides: Side[], floor: number, desecrating = false, lord?: string, blood?: string): [number, number][] {
-    const taken = new Set(s.mods.flatMap((m) => this.a(m).fams));
-    const list = this.pool.rollable(floor, desecrating, blood).filter((i) => { const a = this.pool.mods[i]; return sides.includes(a.side) && this.open(s, a.side) && (!lord || a.des === lord) && !a.fams.some((f) => taken.has(f)); });
-    const total = list.reduce((t, i) => t + this.pool.mods[i].w, 0);
-    return list.map((i) => [this.pool.mods[i].w / total, i]);
+  candidates(s: Item, sides: Side[], floor: number, desecrating = false, lord?: string, blood?: string, boost?: string): [number, number][] {
+    const taken = s.mods.flatMap((m) => this.a(m).fams), into = sides.filter((x) => this.open(s, x));
+    const list = this.pool.rollable(floor, desecrating, blood).filter((i) => { const a = this.pool.mods[i]; return into.includes(a.side) && (!lord || a.des === lord) && !a.fams.some((f) => taken.includes(f)); });
+    const total = list.reduce((t, i) => t + boosted(this.pool.mods[i], boost), 0);
+    return list.map((i) => [boosted(this.pool.mods[i], boost) / total, i]);
   }
   private plus(s: Item, m: ItemMod): Item { return { ...s, mods: [...s.mods, m] }; }
-  adds(s: Item, a: Addition): Dist<Item> { return this.candidates(s, a.side ? [a.side] : BOTH, a.floor, false, undefined, a.blood).map(([p, m]) => [p, this.plus(s, a.frac ? { m, frac: true } : { m })]); }
+  adds(s: Item, a: Addition): Dist<Item> { return this.candidates(s, a.side ? [a.side] : BOTH, a.floor, false, undefined, a.blood, a.boost).map(([p, m]) => [p, this.plus(s, a.frac ? { m, frac: true } : { m })]); }
   offers(s: Item, side: Side, floor: number, lord?: string): Dist<Item> { return this.candidates(s, [side], floor, true, lord).map(([p, m]) => [p, this.plus(s, { m, des: true })]); }
   offerWeight(s: Item, side: Side, floor: number) { return this.candidates(s, [side], floor, true).reduce((t, [, m]) => t + this.pool.mods[m].w, 0); }
   fixed(s: Item, m: number, frac = false): Item | null {
@@ -289,20 +317,24 @@ export class ItemWorld implements World<Item> {
     });
     return out;
   }
-  forgeable(s: Item) {
-    const slots = this.assign(s);
-    return s.mods.map((m, i) => ({ mod: i, side: this.a(m).side, s: this.without(s, i) })).filter(({ mod }) => slots[mod] < 0 || !this.pool.roles[s.mods[mod].m]!.ok);
+  marks(s: Item, n: number) {
+    const slots = this.assign(s), free = s.mods.map((_, i) => i).filter((i) => slots[i] < 0 || !this.pool.roles[s.mods[i].m]!.ok);
+    const pick = (from: number, left: number): number[][] => (left ? free.flatMap((m, i) => (i < from ? [] : pick(i + 1, left - 1).map((x) => [m, ...x]))) : [[]]);
+    return pick(0, n).map((mods) => {
+      const P = mods.filter((i) => this.a(s.mods[i]).side === 'P').length;
+      return { mods, P, S: n - P, s: { ...s, mods: s.mods.filter((_, i) => !mods.includes(i)) } };
+    });
   }
   flux(s: Item, element: string, from: string[]): Dist<Item> {
     const goal = resistance(element);
     if (s.mods.some((m) => this.a(m).type === goal)) return [];
+    const idx = s.mods.map((_, i) => i).filter((i) => !s.mods[i].frac && from.some((e) => this.a(s.mods[i]).type === resistance(e)));
+    if (!idx.length) return [];
     const tiers = (type: string) => this.pool.mods.map((_, i) => i).filter((i) => this.pool.mods[i].type === type && !this.pool.mods[i].only).sort((x, y) => this.pool.mods[x].level - this.pool.mods[y].level);
     const to = tiers(goal);
-    const idx = s.mods.map((_, i) => i).filter((i) => !s.mods[i].frac && from.some((e) => this.a(s.mods[i]).type === resistance(e)));
     return idx.map((i) => {
-      // Se cuenta desde el mejor tier, porque la resistencia al caos tiene menos.
-      const own = tiers(this.a(s.mods[i]).type), rank = Math.max(0, own.indexOf(s.mods[i].m) + to.length - own.length);
-      return [1 / idx.length, { ...s, mods: s.mods.map((m, j) => (j === i ? { ...m, m: to[rank] } : m)) }];
+      const own = tiers(this.a(s.mods[i]).type), rank = own.indexOf(s.mods[i].m);
+      return [1 / idx.length, { ...s, mods: s.mods.map((m, j) => (j === i ? { ...m, m: to[to.length === 6 && own.length === 8 ? CHAOS_TIER[rank] : rank] } : m)) }];
     });
   }
 

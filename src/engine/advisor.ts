@@ -1,13 +1,13 @@
-import type { Action, Item, Problem } from './types';
-import { expand, type Dist, type Next } from './world';
+import type { Action, Addition, Item, Problem } from './types';
+import { expand, restOf, type Dist, type Next } from './world';
 import { DEAD, offerOdds, Solver } from './solver';
 
 /** Un resultado posible, agrupado por lo que cambia en los objetivos. */
 export interface Outcome { p: number; gained: number[]; lost: number[]; example: Item }
 export interface Suggestion {
   action: Action;
-  /** Mod que hay que elegir a mano (índice en `item.mods`). */
-  pick?: number;
+  /** Mods que hay que elegir a mano (índices en `item.mods`). */
+  picks?: number[];
   hit: number;
   loss: number;
   /** Probabilidad de que el ítem ya no pueda llegar al objetivo, por un mod permanente. */
@@ -27,7 +27,7 @@ export interface Advice {
 }
 /** `failed`: crafteos que acabaron sin salida. `uses`: cuántas unidades de cada currency gasta un crafteo de media. */
 export interface Estimate { mean: number; runs: number; failed: number; uses: Record<string, number> }
-export interface RouteStep { action: Action; pick?: number; before: Item; after: Item; p: number }
+export interface RouteStep { action: Action; picks?: number[]; before: Item; after: Item; p: number }
 
 export class Advisor {
   readonly solver: Solver;
@@ -46,7 +46,7 @@ export class Advisor {
   private achieved(item: Item): boolean[] { return this.solver.item.sketch(item).st.map((x) => x === 1); }
 
   /** Desarrolla todos los resultados. Donde hay que elegir, elige lo mejor. */
-  private results(n: Next<Item>, scale = 1): { d: Dist<Item>; pick?: number } {
+  private results(n: Next<Item>, scale = 1): { d: Dist<Item>; picks?: number[] } {
     const w = this.solver.item;
     switch (n.k) {
       case 'state': return { d: [[scale, n.s]] };
@@ -54,33 +54,94 @@ export class Advisor {
       case 'add': {
         const d = w.adds(n.s, n.add);
         if (!d.length) return { d: [[scale, n.s]] };
-        const left = (n.add.count ?? 1) - 1;
-        if (!left) return { d: d.map(([p, s]) => [p * scale, s]) };
-        if (left > 1) return { d: this.sample(n, 300).map((s) => [scale / 300, s]) };
-        return { d: d.flatMap(([p, s]) => this.results({ k: 'add', s, add: { ...n.add, count: left } }, p * scale).d) };
+        return { d: (restOf(n.add) ? this.several(n) : this.alike(d)).map(([p, s]) => [p * scale, s]) };
       }
       case 'choose': {
-        const all = n.options.map((o) => ({ pick: o.mod, d: this.results(o.next, scale).d }));
+        // Marcar una basura u otra del mismo lado da lo mismo para el plan: se mira una de cada.
+        const kinds = new Map(n.options.map((o) => [o.next.k === 'add' ? `${this.solver.sketch.key(w.sketch(o.next.s))}|${JSON.stringify(o.next.add)}` : `${o.mods}`, o]));
+        const all = [...kinds.values()].map((o) => ({ picks: o.mods, d: this.results(o.next, scale).d }));
         return all.reduce((a, b) => (this.mean(b.d) < this.mean(a.d) ? b : a));
       }
       case 'reveal': {
-        const d = w.offers(n.s, n.side, n.floor);
+        const d = this.alike(w.offers(n.s, n.side, n.floor));
         if (!d.length) return { d: [[scale, n.s]] };
-        const lord = n.lord ? new Map(w.offers(n.s, n.side, n.floor, n.lord).map(([p, s]) => [s.mods.at(-1)!.m, p])) : null;
-        const odds = offerOdds(d.map(([, s]) => this.solver.worth(s)), d.map(([p]) => p), lord?.size ? d.map(([, s]) => lord.get(s.mods.at(-1)!.m) ?? 0) : null, n.echoes);
+        const lord = n.lord ? new Map(this.alike(w.offers(n.s, n.side, n.floor, n.lord)).map(([p, s]) => [this.part(s), p])) : null;
+        const odds = offerOdds(d.map(([, s]) => this.solver.worth(s)), d.map(([p]) => p), lord?.size ? d.map(([, s]) => lord.get(this.part(s)) ?? 0) : null, n.echoes);
         return { d: d.map(([, s], i): [number, Item] => [odds[i] * scale, s]).filter(([p]) => p > 0) };
       }
     }
   }
-  /** Con tres mods o más hay demasiadas combinaciones: se toma una muestra fija. */
-  private sample(n: Extract<Next<Item>, { k: 'add' }>, size: number): Item[] {
-    let seed = 1;
-    const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-    return Array.from({ length: size }, () => {
-      let s = n.s;
-      for (let i = 0; i < n.add.count!; i++) { const d = this.solver.item.adds(s, n.add); if (d.length) s = draw(d, random())[1]; }
-      return s;
-    });
+  /** Papel del último mod que ha entrado: el plan no distingue dos mods con el mismo. */
+  private part(s: Item): string {
+    const { m } = s.mods.at(-1)!, role = this.solver.pool.roles[m], a = this.solver.pool.mods[m];
+    return role ? `${role.group}${role.ok}` : `${a.side}${a.room ?? ''}`;
+  }
+  /** Junta los resultados que solo cambian en qué basura ha entrado. Se queda como ejemplo el más probable. */
+  private alike(d: Dist<Item>): Dist<Item> {
+    const by = new Map<string, { p: number; top: number; s: Item }>();
+    for (const [p, s] of d) {
+      const key = this.part(s), old = by.get(key);
+      if (!old) by.set(key, { p, top: p, s });
+      else { old.p += p; if (p > old.top) { old.top = p; old.s = s; } }
+    }
+    return [...by.values()].map(({ p, s }) => [p, s]);
+  }
+  /** Varios mods seguidos dan demasiadas combinaciones: tras cada uno se juntan los ítems que el plan ve iguales. */
+  private several(n: Extract<Next<Item>, { k: 'add' }>): Dist<Item> {
+    const w = this.solver.item;
+    let layer: Dist<Item> = [[1, n.s]];
+    for (let add: Addition | null = n.add; add; add = restOf(add)) {
+      const by = new Map<string, { p: number; top: number; s: Item }>();
+      for (const [q, from] of layer) {
+        const d = w.adds(from, add);
+        for (const [p, s] of d.length ? this.alike(d) : ([[1, from]] as Dist<Item>)) {
+          const key = this.solver.sketch.key(w.sketch(s)), old = by.get(key), x = p * q;
+          if (!old) by.set(key, { p: x, top: x, s });
+          else { old.p += x; if (x > old.top) { old.top = x; old.s = s; } }
+        }
+      }
+      layer = [...by.values()].map(({ p, s }) => [p, s]);
+    }
+    return layer;
+  }
+  /** Tira los dados de una jugada, mod a mod. */
+  private toss(n: Next<Item>, random: () => number): { p: number; s: Item; picks?: number[] } {
+    switch (n.k) {
+      case 'state': return { p: 1, s: n.s };
+      case 'mix': {
+        let r = random();
+        const [p, x] = n.parts.find(([q]) => (r -= q) <= 0) ?? n.parts.at(-1)!, t = this.toss(x, random);
+        return { p: p * t.p, s: t.s };
+      }
+      case 'choose': {
+        const { picks } = this.results(n), o = n.options.find((x) => x.mods === picks)!;
+        return { ...this.toss(o.next, random), picks };
+      }
+      case 'add': {
+        let p = 1, { s } = n;
+        for (let add: Addition | null = n.add; add; add = restOf(add)) {
+          const d = this.solver.item.adds(s, add);
+          if (d.length) { const [q, x] = draw(d, random()); p *= q; s = x; }
+        }
+        return { p, s };
+      }
+      case 'reveal': {
+        // Se sortea el papel del mod elegido y después cuál de los que lo cumplen.
+        const [p, x] = draw(this.results(n).d, random()), kind = this.part(x);
+        const same = this.solver.item.offers(n.s, n.side, n.floor).filter(([, s]) => this.part(s) === kind), total = same.reduce((t, [q]) => t + q, 0);
+        const [q, s] = draw(same, random() * total);
+        return { p: (p * q) / total, s };
+      }
+    }
+  }
+  /**
+   * Coste esperado de una jugada, contando que se repite mientras el plan vea el mismo estado.
+   * Sin esto, cambiar una basura por otra parece un avance y el consejo entra en bucle.
+   */
+  private retry(cost: number, d: Dist<Item>, here: string): number {
+    let same = 0, rest = 0;
+    for (const [p, s] of d) if (this.solver.sketch.key(this.solver.item.sketch(s)) === here) same += p; else rest += p * this.solver.worth(s);
+    return same > 1 - 1e-9 ? DEAD : Math.min(DEAD, (cost + rest) / (1 - same));
   }
   private mean(d: Dist<Item>) { return d.reduce((t, [p, s]) => t + p * this.solver.worth(s), 0); }
 
@@ -90,7 +151,7 @@ export class Advisor {
     const unknown: Item[] = [];
     for (const a of this.solver.actions) {
       const n = expand(this.solver.item, a, item);
-      if (n && !(n.k === 'add' && (n.add.count ?? 1) > 1)) for (const [, s] of this.results(n).d) if (!this.solver.knows(s)) unknown.push(s);
+      if (n) for (const [, s] of this.results(n).d) if (!this.solver.knows(s)) unknown.push(s);
     }
     if (unknown.length) this.solver.solve(unknown);
   }
@@ -107,11 +168,11 @@ export class Advisor {
 
   private analyse(item: Item): Suggestion[] {
     this.learn(item);
-    const now = this.achieved(item), list: Suggestion[] = [];
+    const here = this.solver.sketch.key(this.solver.item.sketch(item)), now = this.achieved(item), list: Suggestion[] = [];
     this.solver.actions.forEach((action, i) => {
       const n = expand(this.solver.item, action, item);
       if (!n) return;
-      const { d, pick } = this.results(n), groups = new Map<string, Outcome & { top: number }>();
+      const { d, picks } = this.results(n), groups = new Map<string, Outcome & { top: number }>();
       let hit = 0, loss = 0, ruin = 0;
       for (const [p, s] of d) {
         const then = this.achieved(s);
@@ -124,7 +185,7 @@ export class Advisor {
         else { g.p += p; if (p > g.top) { g.top = p; g.example = s; } }
       }
       const outcomes = [...groups.values()].sort((a, b) => b.p - a.p).map(({ top: _, ...o }) => o);
-      list.push({ action, pick, hit, loss, ruin, outcomes, worth: this.solver.cost[i] + (action.effect.kind === 'remake' ? this.solver.expects(item, i) : this.mean(d)) });
+      list.push({ action, picks, hit, loss, ruin, outcomes, worth: this.retry(this.solver.cost[i], d, here) });
     });
     return list.sort((a, b) => a.worth - b.worth);
   }
@@ -154,7 +215,7 @@ export class Advisor {
         if (this.done(s)) { done++; break; }
         const best = this.rank(s)[0];
         if (!best || best.worth >= DEAD * 0.99) { failed++; break; }
-        s = draw(this.results(expand(this.solver.item, best.action, s)!).d, random())[1];
+        s = this.toss(expand(this.solver.item, best.action, s)!, random).s;
         steps++;
         for (const u of best.action.uses) spent[u] = (spent[u] ?? 0) + 1;
         const runs = Math.max(1, done + failed);
@@ -169,9 +230,11 @@ export class Advisor {
     for (let s = item; route.length < limit && !this.done(s); ) {
       const best = this.rank(s)[0];
       if (!best || best.worth >= DEAD * 0.99) break;
-      const { d, pick } = this.results(expand(this.solver.item, best.action, s)!);
-      const [p, after] = random === 'lucky' ? this.favourable(best, d) : draw(d, random());
-      route.push({ action: best.action, pick, before: s, after, p });
+      const n = expand(this.solver.item, best.action, s)!;
+      let p: number, after: Item, { picks } = best;
+      if (random === 'lucky') [p, after] = this.favourable(best, this.results(n).d);
+      else ({ p, s: after, picks } = this.toss(n, random));
+      route.push({ action: best.action, picks, before: s, after, p });
       s = after;
     }
     return route;

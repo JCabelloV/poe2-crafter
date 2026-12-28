@@ -16,7 +16,7 @@ describe('Bloodvials', () => {
   it('solo marca sufijos y da un mod Bloodforged fracturado', () => {
     const item = rare(robe, ES, LIFE, FIRE, COLD), n = next(item);
     if (n?.k !== 'choose') throw new Error('debe dejar elegir el sufijo');
-    expect(n.options.map((o) => robe.mods[item.mods[o.mod].m].side)).toEqual(['S', 'S']);
+    expect(n.options.map((o) => robe.mods[item.mods[o.mods[0]].m].side)).toEqual(['S', 'S']);
     const add = n.options[0].next;
     if (add.k !== 'add') throw new Error('debe añadir un mod');
     const results = w.adds(add.s, add.add);
@@ -55,7 +55,7 @@ describe('Bloodvials', () => {
     expect(a.done(route.at(-1)!.after)).toBe(true);
     expect(used.length).toBeGreaterThan(0);
     const s = used[0];
-    expect(instructions(w, vial, s.before, s.pick).join(' ')).toContain('Reforging Bench');
+    expect(instructions(w, vial, s.before, s.picks).join(' ')).toContain('Reforging Bench');
     expect(explain(w, a.rank(s.before)[0], s.before)).toContain('un intento por ítem');
   });
   it('avisa si pides dos o si el nivel de ítem no llega', () => {

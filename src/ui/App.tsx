@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Client } from '../client';
 import type { Advice, Estimate, RouteStep, Suggestion } from '../engine/advisor';
 import type { Action, Item, ItemClassData, ItemMod, Mode, Options, Side, Target } from '../engine/types';
-import { actionName, explain, flags, instructions, modLine, pct, sideName } from '../engine/explain';
+import { actionName, explain, flags, instructions, modLine, pct, sideName, tally } from '../engine/explain';
 import { parseHeader, parseMods, type Base } from '../engine/parse';
-import { isMark, Pool } from '../engine/pool';
+import { isMark, Pool, withBase } from '../engine/pool';
 import { itemProblems, targetProblems } from '../engine/validate';
 import { ItemWorld } from '../engine/world';
 import { choiceText, ItemEditor, RARITIES, SIDES, TargetEditor } from './Editors';
@@ -18,7 +18,7 @@ const CLASSES: Record<string, string> = {
 };
 const BLANK: Item = { rarity: 0, mods: [] };
 
-interface Entry { action: Action; pick?: number; before: Item; after: Item }
+interface Entry { action: Action; picks?: number[]; before: Item; after: Item }
 interface Saved { base: string; ilvl: number; item: Item; targets: Target[]; options: Options; history: Entry[] | null; built: string }
 interface Index { version: string; league: string; built: string; bases: Base[] }
 interface Currency { scarcity: Record<string, number>; icons: Record<string, string> }
@@ -44,7 +44,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
   const [history, setHistory] = useState<Entry[] | null>(saved?.history ?? null);
   const [loaded, setLoaded] = useState<{ file: string; data: ItemClassData }>();
   const base = index.bases.find((b) => b.name === baseName) ?? index.bases[0];
-  const data = loaded?.file === base.file ? loaded.data : undefined;
+  const data = useMemo(() => (loaded?.file === base.file ? withBase(loaded.data, base.implicits) : undefined), [loaded, base]);
 
   useEffect(() => { let live = true; json<ItemClassData>(base.file).then((d) => live && setLoaded({ file: base.file, data: d })); return () => { live = false; }; }, [base.file]);
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify({ base: base.name, ilvl, item, targets, options, history, built: index.built } satisfies Saved)); }, [base.name, ilvl, item, targets, options, history, index.built]);
@@ -53,7 +53,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
   const paste = async (text: string): Promise<string> => {
     const head = parseHeader(text, index.bases);
     if (typeof head === 'string') return head;
-    const d = await json<ItemClassData>(head.base.file), { item: read, unknown } = parseMods(text, head.rarity, d.mods, d.limit);
+    const d = await json<ItemClassData>(head.base.file), { item: read, unknown } = parseMods(text, head.rarity, withBase(d, head.base.implicits));
     if (head.base.file !== base.file) setTargets([]);
     setLoaded({ file: head.base.file, data: d }); setBaseName(head.base.name); setIlvl(head.ilvl); setItem(read);
     return `${head.base.name} cargado con ${read.mods.length} mods.${unknown.length ? ` No he reconocido: ${unknown.join('; ')}. Añádelos a mano si son prefijos o sufijos.` : ''}`;
@@ -154,7 +154,7 @@ function ItemCard({ w, base, item, title }: { w: ItemWorld; base: Base; item: It
 }
 
 function Uses({ action, icons }: { action: Action; icons: Record<string, string> }) {
-  return <ul className="uses">{action.uses.map((u) => <li key={u}>{icons[u] && <img src={icons[u]} alt="" width={36} height={36} loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />}<span>{actionName({ ...action, uses: [u] })}</span></li>)}</ul>;
+  return <ul className="uses">{tally(action.uses).map(([u, n]) => <li key={u}>{icons[u] && <img src={icons[u]} alt="" width={36} height={36} loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />}<span>{n > 1 && `${n} × `}{actionName({ ...action, uses: [u] })}</span></li>)}</ul>;
 }
 
 interface CraftProps {
@@ -189,7 +189,7 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
   const answer = advice?.item === item ? advice.advice : undefined;
   const now = answer?.status === 'done' && keepOn === item && answer.best ? { ...answer, status: 'go' as const } : answer, step = chosen ?? now?.best;
   const st = w.sketch(item).st;
-  const done = (action: Action, pick: number | undefined, after: Item) => { setHistory([...history, { action, pick, before: item, after }]); setPlan(undefined); top.current?.scrollIntoView({ block: 'nearest' }); };
+  const done = (action: Action, picks: number[] | undefined, after: Item) => { setHistory([...history, { action, picks, before: item, after }]); setPlan(undefined); top.current?.scrollIntoView({ block: 'nearest' }); };
   const run = async (lucky: boolean) => {
     setBusy(true);
     try {
@@ -226,11 +226,11 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
             <p className="count">Paso {history.length + 1}<span>{remaining(estimate)}</span></p>
             <h2 className="move">{actionName(step.action)}</h2>
             <Uses action={step.action} icons={currency.icons} />
-            <ol className="how">{instructions(w, step.action, item, step.pick).map((t) => <li key={t}>{t}</li>)}</ol>
+            <ol className="how">{instructions(w, step.action, item, step.picks).map((t) => <li key={t}>{t}</li>)}</ol>
             <p className="why">{explain(w, step, item)}</p>
             {step.action.effect.kind !== 'restart' && <dl className="odds"><div><dt>Consigue un objetivo</dt><dd>{step.hit ? pct(step.hit) : 'No lo busca'}</dd></div><div className={step.loss ? 'bad' : ''}><dt>Pierde un mod bueno</dt><dd>{step.loss ? pct(step.loss) : 'Imposible'}</dd></div>{step.ruin > 0 && <div className="bad"><dt>Deja el ítem inservible</dt><dd>{pct(step.ruin)}</dd></div>}</dl>}
             {!now.exact && <p className="hint">El cálculo no terminó de afinar esta ruta. La jugada es válida, pero puede no ser la mejor.</p>}
-            {client && <Report key={history.length + step.action.id} w={w} client={client} action={step.action} pick={step.pick} item={item} targets={wanted} onDone={(after) => done(step.action, step.pick, after)} />}
+            {client && <Report key={history.length + step.action.id} w={w} client={client} action={step.action} picks={step.picks} item={item} targets={wanted} onDone={(after) => done(step.action, step.picks, after)} />}
             {!chosen && now.recovery && step.action.effect.kind !== 'restart' && (
               <div className="recovery">
                 <h3>{step.hit || step.loss ? 'Si no sale lo que buscas' : 'Y después'}</h3>

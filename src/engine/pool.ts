@@ -1,7 +1,14 @@
 import type { Affix, Choice, ItemClassData, Rarity, Side, Target } from './types';
 
 /** Mods que caben en un lado según la rareza. */
-export const capOf = (data: Pick<ItemClassData, 'limit'>, r: Rarity): number => (r === 2 ? data.limit ?? 3 : r);
+export const capOf = (data: Pick<ItemClassData, 'limit' | 'shift'>, r: Rarity, side: Side): number => (r === 0 ? 0 : Math.max(0, (r === 2 ? data.limit ?? 3 : 1) + (data.shift?.[side] ?? 0)));
+
+/** Aplica los cambios de límite de la base, como «+1 Prefix Modifier allowed» en Dusk Ring. */
+export function withBase(data: ItemClassData, implicits: string[]): ItemClassData {
+  const shift = { P: 0, S: 0 };
+  for (const [, n, side] of implicits.join('\n').matchAll(/([+-]\d+) (Prefix|Suffix) Modifiers? allowed/g)) shift[side === 'Prefix' ? 'P' : 'S'] += Number(n);
+  return shift.P || shift.S ? { ...data, shift } : data;
+}
 
 export const isMark = (a: Affix) => a.text === 'Mark of the Abyssal Lord';
 
@@ -16,15 +23,13 @@ export const reachable = (data: ItemClassData, ilvl: number, t: Target): Choice[
 export class Pool {
   readonly mods: Affix[];
   readonly roles: Role[];
-  readonly limit: number;
   readonly slots: Slot[] = [];
   readonly groups: { slots: number[]; choices: Choice[] }[] = [];
   private readonly best = new Map<string, number>();
   private readonly cache = new Map<string, number[]>();
 
-  constructor(data: ItemClassData, readonly ilvl: number, readonly targets: Target[], private readonly floorException: boolean) {
+  constructor(private readonly data: ItemClassData, readonly ilvl: number, readonly targets: Target[], private readonly floorException: boolean) {
     this.mods = data.mods;
-    this.limit = capOf(data, 2);
     targets.forEach((t, target) => {
       const choices = reachable(data, ilvl, t), optional = !!t.optional;
       // Si hacen falta todas las alternativas, cada una es un objetivo fijo.
@@ -44,6 +49,8 @@ export class Pool {
     });
     for (const m of data.mods) if (!m.only && !m.des && !m.blood && m.level <= ilvl) this.best.set(m.type, Math.max(this.best.get(m.type) ?? 0, m.level));
   }
+
+  cap(r: Rarity, side: Side) { return capOf(this.data, r, side); }
 
   /** Mods que un orbe con ese nivel mínimo puede añadir a un ítem vacío. */
   rollable(floor: number, desecrating = false, blood?: string): number[] {

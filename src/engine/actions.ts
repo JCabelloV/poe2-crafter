@@ -7,6 +7,9 @@ const LORDS: [string, string][] = [['Ulaman', 'Omen of the Sovereign'], ['Amanam
 const JEWELLERY = ['Ring', 'Amulet', 'Belt'];
 const ARMOUR = ['Body Armour', 'Helmet', 'Gloves', 'Boots', 'Focus', 'Buckler', 'Targe', 'CrestShield', 'TowerShield'];
 
+/** Tipo de mod que favorece la calidad de cada catalizador. */
+const CATALYSTS: [string, string][] = [['Flesh', 'life'], ['Neural', 'mana'], ['Carapace', 'defences'], ["Uul-Netol's", 'physical'], ["Xoph's", 'fire'], ["Tul's", 'cold'], ["Esh's", 'lightning'], ["Chayula's", 'chaos'], ['Reaver', 'attack'], ['Sibilant', 'caster'], ['Skittering', 'speed'], ['Adaptive', 'attribute'], ['Necrotic', 'minion']];
+
 export const NEW_BASE = 'Base nueva';
 
 const materials = (cls: string) =>
@@ -22,7 +25,7 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   const push = (a: Omit<Action, 'id'>) => {
     const known = a.uses.every((u) => u === NEW_BASE || scarcity[u] !== undefined);
     const e = a.effect;
-    const floor = e.kind === 'add' || e.kind === 'swap' ? e.add.floor : e.kind === 'bone' || e.kind === 'forge' ? e.floor : 0;
+    const floor = e.kind === 'add' || e.kind === 'swap' ? e.add.floor : e.kind === 'bone' ? e.floor : e.kind === 'forge' ? (e.blood ? 65 : e.floor) : 0;
     // Un orbe con nivel mínimo no aporta nada si ningún mod llega a él.
     if (known && floor <= ilvl && (!floor || floor <= highest)) out.push({ ...a, id: `${a.from}:${a.uses.join('+')}` });
   };
@@ -68,7 +71,9 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   }
 
   const { bone, marks } = materials(data.cls);
-  for (const [grade, floor] of [['Preserved', 0], ['Ancient', 40]] as const) {
+  for (const [grade, floor] of [['Gnawed', 0], ['Preserved', 0], ['Ancient', 40]] as const) {
+    // Los Gnawed solo se aplican hasta nivel de ítem 64.
+    if (grade === 'Gnawed' && ilvl > 64) continue;
     const sides: { side?: Side; omen?: string }[] = [{}, ...SIDES.map(({ side, word }) => ({ side, omen: `Omen of ${word} Necromancy` }))];
     const lords: { lord?: string; omen?: string }[] = [{}];
     if (!ARMOUR.includes(data.cls))
@@ -78,14 +83,25 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   }
 
   push({ uses: ['Fracturing Orb'], from: 2, to: 2, effect: { kind: 'fracture' } });
-  marks.forEach((name, i) => { if (i > 0 || ilvl <= 64 || data.cls === 'Jewel') push({ uses: [name], from: 2, to: 2, effect: { kind: 'forge', floor: [0, 35, 50][i] } }); });
-
+  // El juego admite más marcas. Medido: la segunda ahorra un 8 % de esfuerzo; la tercera, menos del 1 %.
+  const grades = marks.map((name, i) => ({ name, floor: [0, 35, 50][i] })).filter((_, i) => i > 0 || ilvl <= 64 || data.cls === 'Jewel');
+  const forge = (vial: string[], blood?: string) => {
+    for (const { name, floor } of grades) for (const n of [1, 2]) push({ uses: [...vial, ...Array<string>(n).fill(name)], from: 2, to: 2, effect: { kind: 'forge', floor, marks: n, blood } });
+  };
+  forge([]);
   // Un mod Bloodforged que no buscas ocupa un sufijo para siempre: solo interesa el vial que puede dar un objetivo.
-  for (const blood of new Set(data.mods.flatMap((m, i) => (m.blood && wanted(i) ? [m.blood] : [])))) push({ uses: [`Bloodvial of ${blood}`], from: 2, to: 2, effect: { kind: 'forge', floor: 65, blood } });
+  for (const blood of new Set(data.mods.flatMap((m, i) => (m.blood && wanted(i) ? [m.blood] : [])))) {
+    push({ uses: [`Bloodvial of ${blood}`], from: 2, to: 2, effect: { kind: 'forge', floor: 0, marks: 0, blood } });
+    forge([`Bloodvial of ${blood}`], blood);
+  }
+
+  const tags = new Set(data.mods.flatMap((m, i) => (wanted(i) && !m.only && !m.des && !m.blood ? m.tags : [])));
+  if (['Ring', 'Amulet', 'Jewel'].includes(data.cls)) for (const [name, boost] of CATALYSTS) if (tags.has(boost)) for (const [orb, floor] of FLOOR_ORB('Exalted Orb', 35, 50))
+    for (const s of [undefined, ...SIDES]) push({ uses: [`${data.cls === 'Jewel' ? 'Refined ' : ''}${name} Catalyst`, orb, 'Omen of Catalysing Exaltation', ...(s ? [`Omen of ${s.word} Exaltation`] : [])], from: 2, to: 2, effect: { kind: 'add', add: { floor, side: s?.side, boost } } });
 
   const ELEMENTS: [string, string][] = [['Blazing Flux', 'Fire'], ['Chilling Flux', 'Cold'], ['Crackling Flux', 'Lightning'], ['Void Flux', 'Chaos']];
   for (const [flux, element] of ELEMENTS)
-    if (choices.some((t) => t.type === resistance(element))) push({ uses: [flux], from: 2, to: 2, effect: { kind: 'flux', element, from: ELEMENTS.map(([, e]) => e).filter((e) => e !== element && e !== 'Chaos') } });
+    if (choices.some((t) => t.type === resistance(element))) for (const r of [1, 2] as const) push({ uses: [flux], from: r, to: r, effect: { kind: 'flux', element, from: ELEMENTS.map(([, e]) => e).filter((e) => e !== element && e !== 'Chaos') } });
 
   if (options.allowRestart) for (const from of [1, 2] as const) push({ uses: [NEW_BASE], from, to: 0, effect: { kind: 'restart' } });
   return out;

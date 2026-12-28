@@ -39,7 +39,7 @@ export function ItemEditor({ data, ilvl, item, onChange }: { data: ItemClassData
       </div>
       {SIDES.map((side) => (
         <div className="slots" key={side}>
-          <Count side={side} n={on(side)} of={capOf(data, item.rarity)} />
+          <Count side={side} n={on(side)} of={capOf(data, item.rarity, side)} />
           <ul className="mods">
             {item.mods.map((m, i) => data.mods[m.m].side === side && (
               <li key={i}>
@@ -49,9 +49,9 @@ export function ItemEditor({ data, ilvl, item, onChange }: { data: ItemClassData
                 </div>
               </li>
             ))}
-            {Array.from({ length: Math.max(0, capOf(data, item.rarity) - on(side)) }, (_, i) => <li className="empty-slot" key={`e${i}`}>Hueco de {sideName(side)} libre</li>)}
+            {Array.from({ length: Math.max(0, capOf(data, item.rarity, side) - on(side)) }, (_, i) => <li className="empty-slot" key={`e${i}`}>Hueco de {sideName(side)} libre</li>)}
           </ul>
-          {on(side) < capOf(data, 2) && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que ya tiene`} taken={taken} onPick={add} />}
+          {on(side) < capOf(data, 2, side) && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que ya tiene`} taken={taken} onPick={add} />}
         </div>
       ))}
     </>
@@ -76,9 +76,9 @@ export function TargetEditor({ data, ilvl, targets, onChange }: { data: ItemClas
         const n = targets.reduce((sum, t) => sum + (t.any[0].type[0] === side ? t.count : 0), 0);
         return (
           <div key={side} className="slots">
-            <Count side={side} n={n} of={capOf(data, 2)} />
-            {targets.map((t, i) => t.any[0].type[0] === side && <TargetCard key={t.any[0].type} {...{ data, ilvl, side, taken }} target={t} room={capOf(data, 2) - n} onChange={(x) => set(i, x)} onRemove={() => onChange(targets.filter((_, j) => j !== i))} />)}
-            {n < capOf(data, 2) + 1 && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que quieres`} taken={taken} onPick={(type) => onChange([...targets, { any: [defaultChoice(data, ilvl, type)], count: 1 }])} />}
+            <Count side={side} n={n} of={capOf(data, 2, side)} />
+            {targets.map((t, i) => t.any[0].type[0] === side && <TargetCard key={t.any[0].type} {...{ data, ilvl, side, taken }} target={t} room={capOf(data, 2, side) - n} onChange={(x) => set(i, x)} onRemove={() => onChange(targets.filter((_, j) => j !== i))} />)}
+            {n < capOf(data, 2, side) + 1 && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que quieres`} taken={taken} onPick={(type) => onChange([...targets, { any: [defaultChoice(data, ilvl, type)], count: 1 }])} />}
           </div>
         );
       })}

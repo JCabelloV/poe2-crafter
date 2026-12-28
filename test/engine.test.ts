@@ -75,10 +75,10 @@ describe('pegar un ítem del juego', () => {
     const fire = robe.mods[mod(robe, FIRE)], text = `${header}{ Fractured Suffix Modifier "${fire.name}" (Tier: 1) — Elemental, Fire, Resistance }\n+${FIRE.match(/\d+/)![0]}${FIRE.match(/\(.*?\)/)![0]}% to Fire Resistance (fractured)\n`;
     const h = parseHeader(text, bases);
     expect(h).toMatchObject({ ilvl: 81, rarity: 2, base: { name: 'Vile Robe' } });
-    expect(parseMods(text, 2, robe.mods)).toEqual({ item: { rarity: 2, mods: [{ m: mod(robe, FIRE), frac: true }] }, unknown: [] });
+    expect(parseMods(text, 2, robe)).toEqual({ item: { rarity: 2, mods: [{ m: mod(robe, FIRE), frac: true }] }, unknown: [] });
   });
   it('lee la copia simple y separa lo que no reconoce', () => {
-    const r = parseMods(`${header}+${FIRE.match(/\d+/)![0]}% to Fire Resistance\n+7 to Nonsense`, 2, robe.mods);
+    const r = parseMods(`${header}+${FIRE.match(/\d+/)![0]}% to Fire Resistance\n+7 to Nonsense`, 2, robe);
     expect(r.item.mods.map((m) => robe.mods[m.m].text)).toEqual([FIRE]);
     expect(r.unknown).toEqual(['+7 to Nonsense']);
   });

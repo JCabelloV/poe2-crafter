@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Client, Reveal } from '../client';
 import type { Action, Item, Side } from '../engine/types';
-import { expand, type ItemWorld, type Next } from '../engine/world';
+import { expand, restOf, type ItemWorld, type Next } from '../engine/world';
 import { modLine, pct, sideName } from '../engine/explain';
 import { matches, ModText, SideTag } from './ModPicker';
 
@@ -11,10 +11,10 @@ type Rest = Exclude<Node, { k: 'state' } | { k: 'choose' }>;
 const inner = (n: Node): Item => (n.k === 'mix' ? inner(n.parts[0][1]) : n.k === 'choose' ? inner(n.options[0].next) : n.s);
 
 /** Avanza por todo lo que no necesita preguntarse. */
-function settle(n: Node, w: ItemWorld, pick?: number): Item | Rest {
+function settle(n: Node, w: ItemWorld, picks?: number[]): Item | Rest {
   if (n.k === 'state') return n.s;
-  if (n.k === 'choose') return settle((n.options.find((o) => o.mod === pick) ?? n.options[0]).next, w, pick);
-  if (n.k === 'mix' && n.parts.length === 1) return settle(n.parts[0][1], w, pick);
+  if (n.k === 'choose') return settle((n.options.find((o) => `${o.mods}` === `${picks}`) ?? n.options[0]).next, w, picks);
+  if (n.k === 'mix' && n.parts.length === 1) return settle(n.parts[0][1], w, picks);
   if (n.k === 'add') { const d = w.adds(n.s, n.add); if (!d.length) return n.s; }
   return n;
 }
@@ -26,18 +26,18 @@ function partLabel(w: ItemWorld, before: Item, n: Node): { title: string; mod?: 
   return { title: modLine(w, before.mods[changed].m), mod: before.mods[changed].m };
 }
 
-export function Report({ w, client, action, pick, item, targets, onDone }: { w: ItemWorld; client: Client; action: Action; pick?: number; item: Item; targets: Set<number>; onDone: (after: Item) => void }) {
+export function Report({ w, client, action, picks, item, targets, onDone }: { w: ItemWorld; client: Client; action: Action; picks?: number[]; item: Item; targets: Set<number>; onDone: (after: Item) => void }) {
   const [trail, setTrail] = useState<Rest[]>([]);
-  const start = useMemo(() => { const n = expand(w, action, item); return n && settle(n, w, pick); }, [w, action, item, pick]);
+  const start = useMemo(() => { const n = expand(w, action, item); return n && settle(n, w, picks); }, [w, action, item, picks]);
   useEffect(() => setTrail([]), [start]);
   if (!start) return null;
-  const go = (n: Node) => { const r = settle(n, w, pick); if ('k' in r) setTrail([...trail, r]); else onDone(r); };
+  const go = (n: Node) => { const r = settle(n, w, picks); if ('k' in r) setTrail([...trail, r]); else onDone(r); };
   if (!('k' in start)) return <button type="button" className="primary" onClick={() => onDone(start)}>Hecho, siguiente paso</button>;
   const node = trail.at(-1) ?? start;
   return (
     <div className="report">
       {node.k === 'mix' && <Parts w={w} before={trail.length > 1 ? inner(trail.at(-2)!) : item} node={node} kind={action.effect.kind} onPick={go} />}
-      {node.k === 'add' && <Entered key={trail.length} w={w} node={node} targets={targets} onPick={(s) => ((node.add.count ?? 1) > 1 ? go({ k: 'add', s, add: { ...node.add, count: node.add.count! - 1 } }) : onDone(s))} />}
+      {node.k === 'add' && <Entered key={trail.length} w={w} node={node} targets={targets} onPick={(s) => { const rest = restOf(node.add); if (rest) go({ k: 'add', s, add: rest }); else onDone(s); }} />}
       {node.k === 'reveal' && <Offers key={trail.length} w={w} client={client} node={node} targets={targets} onReroll={() => setTrail([...trail, { ...node, echoes: false }])} onPick={onDone} />}
       {trail.length > 0 && <button type="button" className="link" onClick={() => setTrail(trail.slice(0, -1))}>Corregir la respuesta anterior</button>}
     </div>
@@ -83,7 +83,7 @@ function Entered({ w, node, targets, onPick }: { w: ItemWorld; node: Extract<Nod
   const adds = useMemo(() => w.adds(node.s, node.add).map(([p, s]) => ({ p, s, m: s.mods.at(-1)!.m })), [w, node]);
   return (
     <>
-      <h3>{(node.add.count ?? 1) > 1 ? `Han entrado ${node.add.count} mods más. ¿Cuál es el primero?` : '¿Qué mod ha entrado?'}</h3>
+      <h3>{restOf(node.add) ? `Han entrado varios mods. ¿Cuál es ${node.add.side ? `el primer ${sideName(node.add.side)}` : 'el primero'}?` : '¿Qué mod ha entrado?'}</h3>
       <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Busca por texto o nombre: vida, fire, 41…" aria-label="Buscar el mod que ha entrado" />
       <Candidates w={w} list={adds} targets={targets} query={query} onPick={(m) => onPick(adds.find((x) => x.m === m)!.s)} />
     </>

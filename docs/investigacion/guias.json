@@ -1,0 +1,3600 @@
+[
+ {
+  "id": "casco-es-rareza-fredrik",
+  "titulo": "How I profited 100d+ crafting ES helmets",
+  "url": "https://www.youtube.com/watch?v=UI5if6fxnIg",
+  "autor": "Fre drik",
+  "version": "1.0",
+  "fecha": "2026-12-15",
+  "base": "Kamasan Tiara",
+  "ilvl": 78,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(48-60) to maximum Energy Shield",
+     "(33-38)% increased Energy Shield\n+(33-41) to maximum Life",
+     "(33-38)% increased Energy Shield\n+(27-32) to maximum Mana"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(15-18)% increased Rarity of Items found"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(80-91)% increased Energy Shield",
+    "+(31-35)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Opulence"
+    ],
+    "si_falla": "No falla. Si el sufijo de partida ya es rareza, usa una Greater Essence de resistencia."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Repetir hasta tener 3 sufijos. Si alguno sale malo, se marca en el paso siguiente."
+   },
+   {
+    "uso": [
+     "Incurable Hide"
+    ],
+    "accion": "Marcar el prefijo o el sufijo malo y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Solo hay una reforja por ítem: si el resultado es malo, vender o descartar."
+   },
+   {
+    "uso": [
+     "Ancient Rib"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Si no sale ES plano, ES híbrido o rareza, vender lo que haya. Omen of Abyssal Echoes solo si los sufijos son muy buenos."
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "lado",
+   "forja_craft",
+   "hueso_final",
+   "parar"
+  ],
+  "nota": "El objetivo es vender por lotes: acepta varios resultados en lugar de perseguir uno exacto."
+ },
+ {
+  "id": "casco-es-500-soulgaming",
+  "titulo": "How to Craft a 500 ES Helmet for Ice Shot Deadeye",
+  "url": "https://www.youtube.com/watch?v=Y9gX-ycu8A8",
+  "autor": "soul_gaming",
+  "version": "1.0",
+  "fecha": "2026-12-22",
+  "base": "Ancestral Tiara",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+(61-73) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(33-38)% increased Energy Shield\n+(33-41) to maximum Life",
+     "(33-38)% increased Energy Shield\n+(27-32) to maximum Mana"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(26-30)% to Cold Resistance",
+     "+(26-30)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "+(61-73) to maximum Energy Shield",
+    "+(31-35)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Enhancement"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Omen of Abyssal Echoes",
+     "Ancient Rib"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Omen of Light + Orb of Annulment para quitar solo el mod profanado y repetir este paso."
+   },
+   {
+    "uso": [
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "El autor acepta lo que salga. Busca resistencia."
+   },
+   {
+    "uso": [
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "El autor acepta lo que salga. Busca resistencia."
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "hueso_antes",
+   "light"
+  ],
+  "nota": "Dice que ilvl 78 basta. Resultado: 497 de ES con calidad y runa."
+ },
+ {
+  "id": "botas-es-horror-roguemonk",
+  "titulo": "How to Craft 400+ ES 35% MS Boots (Safe Essence of Horror)",
+  "url": "https://www.youtube.com/watch?v=hO-EnoVSEQE",
+  "autor": "Rogue Monk",
+  "version": "1.0",
+  "fecha": "2026-12-22",
+  "base": "Sandsworn Sandals",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "35% increased Movement Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(48-60) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(36-40)% to Fire Resistance",
+     "+(36-40)% to Cold Resistance",
+     "+(36-40)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "60% increased effect of Socketed Augment Items"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(80-91)% increased Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Orb of Transmutation"
+    ],
+    "si_falla": "Si no sale ES T1, usar Orb of Annulment o cambiar de base."
+   },
+   {
+    "uso": [
+     "Perfect Orb of Augmentation"
+    ],
+    "si_falla": "Orb of Annulment solo si el prefijo no es ES T1. Si falta la resistencia, repetir."
+   },
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "No usar una Greater Essence, porque gastaría el hueco del mod crafteado que necesita Horror."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Omen of Abyssal Echoes",
+     "Ancient Rib"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Omen of Light + Orb of Annulment y repetir hasta 35% de velocidad."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Crystallisation",
+     "Essence of Horror"
+    ],
+    "si_falla": "Hacerlo con dos sufijos y perder el peor. Después no usar Omen of Whittling: el mod de Horror cuenta como nivel 1 y sería el elegido."
+   },
+   {
+    "uso": [
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Si sale resistencia de otro elemento, cambiarla con un flux."
+   },
+   {
+    "uso": [
+     "Chilling Flux"
+    ],
+    "accion": "Cambiar el elemento de la resistencia",
+    "opcional": true,
+    "si_falla": "Blazing Flux o Crackling Flux según el elemento que falte."
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "hueso_antes",
+   "light",
+   "especial_sufijo",
+   "flux"
+  ],
+  "nota": "Base con dos sockets, porque el mod de Horror multiplica las runas."
+ },
+ {
+  "id": "botas-armadura-35ms-nightbreak",
+  "titulo": "How to craft 35% movement speed boots in POE 1.0",
+  "url": "https://www.youtube.com/watch?v=hM-n0ef264s",
+  "autor": "nightbreakpoe",
+  "version": "1.0",
+  "fecha": "2026-12-19",
+  "base": "Vaal Greaves",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "35% increased Movement Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "cuantos": 2,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(120-139) to maximum Life",
+     "(80-91)% increased Armour",
+     "+(128-159) to Armour"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(25-27) to Strength",
+     "+(20-23)% to Chaos Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "35% increased Movement Speed",
+    "+(31-35)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Grounding"
+    ],
+    "si_falla": "No falla. Greater Essence of Thawing o Insulation según la resistencia que ya tenga."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Un sufijo malo no detiene el craft: se marca al final."
+   },
+   {
+    "uso": [
+     "Ancient Rib"
+    ],
+    "si_falla": "Con los 3 sufijos llenos el hueso cae siempre en prefijo y no hace falta omen de Necromancy. Preserved Rib es la versión barata."
+   },
+   {
+    "uso": [
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Un prefijo malo se marca al final."
+   },
+   {
+    "uso": [],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Omen of Abyssal Echoes solo si el ítem ya es bueno."
+   },
+   {
+    "uso": [
+     "Incurable Hide"
+    ],
+    "accion": "Marcar los mods malos y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Una marca por mod malo, incluido el profanado. Si la reforja sale mal, vender."
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Marcar el propio mod profanado"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "lado",
+   "hueso_final",
+   "forja_craft",
+   "forja_des"
+  ],
+  "nota": "El autor dice que sirve para cualquier tipo de botas. Repite el proceso varias veces en el vídeo."
+ },
+ {
+  "id": "botas-es-doble-fractura-captainlance",
+  "titulo": "How to Craft GG Boots PoE 2",
+  "url": "https://www.youtube.com/watch?v=r27vfGGkn-U",
+  "autor": "CaptainLance9",
+  "version": "1.0",
+  "fecha": "2026-12-17",
+  "base": "Sekhema Sandals",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+(48-60) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "30% increased Movement Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(36-40)% to Fire Resistance",
+     "+(36-40)% to Cold Resistance",
+     "+(36-40)% to Lightning Resistance"
+    ],
+    "cuantos": 2,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(15-18)% increased Rarity of Items found",
+     "+(28-30) to Intelligence"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Preserved Rib"
+    ],
+    "accion": "Completar 6 mods con hueso o exalts, eligiendo mods basura que bloqueen su familia",
+    "si_falla": "La base es una rara mala con 6 mods. Conviene que vida, maná y umbral de aturdimiento estén ocupados por mods que no se marcan."
+   },
+   {
+    "uso": [
+     "Incurable Hide"
+    ],
+    "accion": "Marcar un mod de cada lado y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Marcar un prefijo y un sufijo. Solo 2 o 3 de cada 8 pares le sirvieron; el resto se descarta."
+   },
+   {
+    "uso": [
+     "Orb of Annulment"
+    ],
+    "si_falla": "Repetir hasta que queden los dos fracturados y un solo mod."
+   },
+   {
+    "uso": [
+     "Greater Chaos Orb"
+    ],
+    "si_falla": "Repetir hasta un buen sufijo o ES T1."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Si sale basura, Orb of Annulment y volver al Chaos."
+   },
+   {
+    "uso": [
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Si el prefijo es malo, lo quita la essence del paso siguiente."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Crystallisation",
+     "Essence of Hysteria"
+    ],
+    "accion": "30% de velocidad garantizado",
+    "opcional": true,
+    "si_falla": "No hace falta si la fractura ya dio velocidad."
+   },
+   {
+    "uso": [
+     "Ancient Rib",
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Si no sale ES plano, volver a dejar un mod con Orb of Annulment. Echoes solo si el resto es muy bueno."
+   }
+  ],
+  "supuestos": [
+   "partida.mods va vacío: el vídeo usa raras de 6 mods sin importar cuáles."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "doble",
+   "bloqueo",
+   "chaos",
+   "hueso_final",
+   "especial_prefijo"
+  ],
+  "nota": "El inicio es una apuesta por lotes. La partida real lleva 6 mods basura sin especificar."
+ },
+ {
+  "id": "botas-vida-res-ronarray",
+  "titulo": "How to Craft GREAT Gloves & Boots for Cyclone Duelist (botas)",
+  "url": "https://www.youtube.com/watch?v=XOtxkovlocA",
+  "autor": "ronarray",
+  "version": "1.0",
+  "fecha": "2026-12-25",
+  "base": "Blacksteel Sabatons",
+  "ilvl": 80,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+(120-139) to maximum Life"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "30% increased Movement Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(36-40)% to Fire Resistance",
+     "+(36-40)% to Cold Resistance",
+     "+(36-40)% to Lightning Resistance"
+    ],
+    "cuantos": 2,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(13-17)% to Lightning and Chaos Resistances",
+     "+(13-17)% to Fire and Chaos Resistances",
+     "+(13-17)% to Cold and Chaos Resistances"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Orb of Transmutation"
+    ],
+    "si_falla": "Se busca maná como prefijo, solo para bloquear su familia."
+   },
+   {
+    "uso": [
+     "Greater Orb of Augmentation"
+    ],
+    "si_falla": "Si no hay maná, usar Orb of Alchemy en lugar de Regal."
+   },
+   {
+    "uso": [
+     "Orb of Alchemy"
+    ],
+    "si_falla": "Si sigue sin maná, Omen of Sinistral Necromancy + Preserved Rib y elegir maná. Si tampoco, cambiar de base."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Exaltation",
+     "Exalted Orb"
+    ],
+    "si_falla": "Hacen falta 3 prefijos, uno de ellos maná."
+   },
+   {
+    "uso": [
+     "Incurable Hide"
+    ],
+    "accion": "Marcar dos prefijos y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Se marcan los dos prefijos que no son maná. Si no salen vida o velocidad, empezar con otra base: por eso compra bases de ilvl 80."
+   },
+   {
+    "uso": [
+     "Orb of Annulment"
+    ],
+    "si_falla": "Repetir hasta que quede un solo mod sin fracturar."
+   },
+   {
+    "uso": [
+     "Chaos Orb"
+    ],
+    "si_falla": "Repetir hasta una resistencia T1 o T2."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Orb of Annulment sobre el sufijo malo y repetir."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Necromancy",
+     "Ancient Rib"
+    ],
+    "si_falla": "Se revela al final."
+   },
+   {
+    "uso": [
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Da igual lo que salga, porque lo sustituye Hysteria."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Crystallisation",
+     "Essence of Hysteria"
+    ],
+    "si_falla": "No falla. Si la fractura dio velocidad y no vida, saltar este paso y buscar vida con Omen of Sinistral Necromancy."
+   },
+   {
+    "uso": [
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Acepta resistencia con caos, rareza o deflection si no sale la que falta."
+   }
+  ],
+  "supuestos": [
+   "No dice el tier mínimo de resistencia; usa T1 o T2 en pantalla."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "doble",
+   "bloqueo",
+   "chaos",
+   "especial_prefijo",
+   "hueso_final"
+  ],
+  "nota": "El vídeo cubre las dos ramas: fractura con vida y fractura con velocidad."
+ },
+ {
+  "id": "guantes-melee-ronarray",
+  "titulo": "How to Craft GREAT Gloves & Boots for Cyclone Duelist (guantes)",
+  "url": "https://www.youtube.com/watch?v=XOtxkovlocA",
+  "autor": "ronarray",
+  "version": "1.0",
+  "fecha": "2026-12-25",
+  "base": "Cultist Gauntlets",
+  "ilvl": 78,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+2 to Level of all Melee Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(11-13)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(120-139) to maximum Life"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (10-15) to (18-26) Physical Damage to Attacks"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": [
+    "+2 to Level of all Melee Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Fracturing Orb"
+    ],
+    "si_falla": "La base debe tener exactamente 4 mods. Acierta 1 de 4; si falla, otra base. Compró 5 y acertó 1."
+   },
+   {
+    "uso": [
+     "Orb of Annulment"
+    ],
+    "si_falla": "Repetir hasta que quede un mod además del fracturado."
+   },
+   {
+    "uso": [
+     "Chaos Orb"
+    ],
+    "si_falla": "Repetir hasta velocidad de ataque T3 o T2. Llegar a T1 le costó unos 300."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Exaltation",
+     "Omen of Greater Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Perfect Exalted Orb si la velocidad de ataque es T1. Si no sale vida, buscarla con el hueso."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Es azar: acepta el sufijo que salga."
+   },
+   {
+    "uso": [
+     "Ancient Rib"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Queda un solo hueco, de prefijo, y busca daño físico o vida."
+   }
+  ],
+  "supuestos": [
+   "La base exacta no se nombra: solo pide híbrida de armadura y evasión con ilvl 78 o más. He elegido Cultist Gauntlets.",
+   "partida.mods solo lista el mod que importa; la base real tiene 4."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "orbe_fractura",
+   "chaos",
+   "lado",
+   "hueso_final"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "anillo-4-res-roguemonk",
+  "titulo": "Budget Ring Crafting: 4 Resistances + High Flat Damage in 5 Steps",
+  "url": "https://www.youtube.com/watch?v=qMvqF29v_Do",
+  "autor": "Rogue Monk",
+  "version": "1.0",
+  "fecha": "2026-12-17",
+  "base": "Prismatic Ring",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "Adds (1-4) to (60-71) Lightning damage to Attacks"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(36-40)% to Fire Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Cold Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(13-17)% to Lightning and Chaos Resistances"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (10-15) to (18-26) Physical Damage to Attacks"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "Adds (1-4) to (60-71) Lightning damage to Attacks",
+    "+(36-40)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Thawing"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of the Sovereign",
+     "Omen of Dextral Necromancy",
+     "Preserved Collarbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Garantiza un mod de Ulaman. Si no sale la resistencia de rayo y caos, parar y no gastar más. Si falta fuego se usa Omen of the Liege; si falta frío, Omen of the Blackblooded."
+   },
+   {
+    "uso": [
+     "Uul-Netol's Catalyst"
+    ],
+    "accion": "Subir la calidad para sesgar el exalt",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Omen of Catalysing Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Si sale mal, marcar con Auric Gold, o Omen of Whittling + Omen of Sinistral Erasure + Perfect Chaos Orb."
+   },
+   {
+    "uso": [
+     "Tul's Catalyst",
+     "Omen of Catalysing Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "accion": "Segundo daño plano",
+    "opcional": true,
+    "si_falla": "Mismo plan que el paso anterior."
+   }
+  ],
+  "supuestos": [
+   "Los catalizadores se identifican por el tipo que nombra el vídeo (físico y frío)."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "senor",
+   "catalizador",
+   "parar"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "anillo-doble-rareza-nightbreak",
+  "titulo": "How to craft double rarity rings in POE 1.0",
+  "url": "https://www.youtube.com/watch?v=upVKwjAvH6E",
+  "autor": "nightbreakpoe",
+  "version": "1.0",
+  "fecha": "2026-12-18",
+  "base": "Gold Ring",
+  "ilvl": 75,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(12-15)% increased Rarity of Items found"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(15-18)% increased Rarity of Items found"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(12-14)% to all Elemental Resistances"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (10-15) to (18-26) Physical Damage to Attacks",
+     "Adds (16-20) to (25-31) Cold damage to Attacks"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance",
+     "+(13-17)% to Lightning and Chaos Resistances",
+     "+(13-17)% to Fire and Chaos Resistances",
+     "+(13-17)% to Cold and Chaos Resistances"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(16-19)% increased Rarity of Items found",
+    "+(12-14)% to all Elemental Resistances"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Opulence"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Reaver Catalyst"
+    ],
+    "accion": "Subir la calidad para sesgar el exalt",
+    "si_falla": "Tul's Catalyst para una versión de daño de frío."
+   },
+   {
+    "uso": [
+     "Omen of Catalysing Exaltation",
+     "Omen of Greater Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Acepta lo que salga; lo malo se marca al final. Perfect Exalted Orb en bases caras."
+   },
+   {
+    "uso": [
+     "Preserved Collarbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Ancient Collarbone + Omen of Abyssal Echoes en bases caras. Omen of the Blackblooded si busca frío y caos."
+   },
+   {
+    "uso": [
+     "Auric Gold"
+    ],
+    "accion": "Marcar los mods malos y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Si la reforja sale mal, vender."
+   }
+  ],
+  "supuestos": [
+   "Tiers de daño plano opcionales estimados a partir de los resultados del vídeo."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Omen of Catalysing Exaltation junto a Omen of Greater Exaltation"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "catalizador",
+   "lado",
+   "hueso_final",
+   "forja_craft"
+  ],
+  "nota": "La base cara lleva todas las resistencias; la barata, un atributo."
+ },
+ {
+  "id": "amuleto-mas4-melee-nightbreak",
+  "titulo": "How to craft +4 Melee skills amulets in POE 1.0",
+  "url": "https://www.youtube.com/watch?v=v3XNbKY28U4",
+  "autor": "nightbreakpoe",
+  "version": "1.0",
+  "fecha": "2026-12-22",
+  "base": "Solar Amulet",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+3 to Level of all Melee Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(43-46) to Spirit"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+20% to Maximum Quality"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(120-139) to maximum Life"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(21-22) to all Attributes"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance",
+     "+(15-16)% to all Elemental Resistances"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": [
+    "+3 to Level of all Melee Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Fracturing Orb"
+    ],
+    "si_falla": "Con 4 mods acierta 1 de 4. Si falla, otra base. Una base mágica se sube antes a 4 mods con Regal Orb y Exalted Orb."
+   },
+   {
+    "uso": [
+     "Orb of Annulment"
+    ],
+    "si_falla": "Repetir hasta que quede un mod además del fracturado."
+   },
+   {
+    "uso": [
+     "Chaos Orb"
+    ],
+    "si_falla": "Repetir hasta que salga Spirit."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Es un sufijo de relleno a propósito, para que lo quite el paso siguiente."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Crystallisation",
+     "Essence of the Breach"
+    ],
+    "si_falla": "No falla: quita el sufijo de relleno y añade el prefijo de calidad."
+   },
+   {
+    "uso": [
+     "Flesh Catalyst"
+    ],
+    "accion": "Calidad de vida al 40%",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Omen of Catalysing Exaltation",
+     "Omen of Sinistral Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Si no sale vida, Omen of Sinistral Annulment + Orb of Annulment con riesgo."
+   },
+   {
+    "uso": [
+     "Adaptive Catalyst"
+    ],
+    "accion": "Calidad de atributos",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Omen of Catalysing Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Si no sale todos los atributos, quitarlo y repetir."
+   },
+   {
+    "uso": [
+     "Ancient Collarbone",
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Omen of Light + Orb of Annulment y repetir."
+   },
+   {
+    "uso": [
+     "Reaver Catalyst"
+    ],
+    "accion": "Calidad de ataque al 34% o más: el +3 pasa a +4",
+    "si_falla": ""
+   }
+  ],
+  "supuestos": [
+   "partida.mods solo lista el mod que importa; la base real tiene 4.",
+   "Los pasos de rescate del exalt de vida no están detallados en el vídeo; los he resumido."
+  ],
+  "fuera_de_la_app": [
+   "Pasar de +3 a +4 con calidad de catalizador"
+  ],
+  "tecnicas": [
+   "orbe_fractura",
+   "chaos",
+   "catalizador",
+   "relleno",
+   "especial_prefijo",
+   "light",
+   "calidad"
+  ],
+  "nota": "Craft caro, de varias decenas de divines según el autor."
+ },
+ {
+  "id": "amuleto-mas4-spirit-diztoh",
+  "titulo": "How to Craft: +4 Spirit Amulets in POE 2",
+  "url": "https://www.youtube.com/watch?v=iCCO2VUEHgQ",
+  "autor": "Diztoh",
+  "version": "1.0",
+  "fecha": "2026-12-23",
+  "base": "Gold Amulet",
+  "ilvl": 78,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+3 to Level of all Melee Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(38-42) to Spirit"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+20% to Maximum Quality"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": [
+    "+3 to Level of all Melee Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Omen of Sinistral Annulment",
+     "Orb of Annulment"
+    ],
+    "accion": "Dejar un hueco de prefijo",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Auric Gold"
+    ],
+    "accion": "Marcar los dos prefijos y el sufijo malo, sin revelar",
+    "si_falla": "Una por mod."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Crystallisation",
+     "Essence of the Breach"
+    ],
+    "si_falla": "Puede comerse una de las marcas. Es lo esperado."
+   },
+   {
+    "uso": [
+     "Preserved Collarbone",
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Si no sale Spirit, elegir un prefijo basura para bloquear su familia antes de reforjar."
+   },
+   {
+    "uso": [],
+    "accion": "Reforjar todas las marcas en el Reforging Bench",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Erasure",
+     "Chaos Orb"
+    ],
+    "accion": "Solo si aún falta Spirit",
+    "opcional": true,
+    "si_falla": "Quita el mod profanado sin Omen of Light. Volver a Preserved Collarbone."
+   },
+   {
+    "uso": [
+     "Reaver Catalyst"
+    ],
+    "accion": "Calidad al 34%: el +3 pasa a +4",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Omen of the Blessed",
+     "Divine Orb"
+    ],
+    "accion": "Subir el implícito",
+    "opcional": true,
+    "si_falla": ""
+   }
+  ],
+  "supuestos": [
+   "partida.mods solo lista el mod que importa.",
+   "ilvl 78 es el mínimo que el autor recomienda en su otro vídeo de amuletos."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Pasar de +3 a +4 con calidad de catalizador",
+   "Tres marcas a la vez",
+   "Seguir crafteando con marcas sin revelar"
+  ],
+  "tecnicas": [
+   "doble",
+   "bloqueo",
+   "especial_prefijo",
+   "calidad",
+   "forja_craft"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "amuleto-mas3-spirit-farmer",
+  "titulo": "Spirit +3 Amulets With The Double Fracture Essence Cycle Tech",
+  "url": "https://www.youtube.com/watch?v=laE4-h21Fg4",
+  "autor": "XTheFarmerX",
+  "version": "1.0",
+  "fecha": "2026-12-21",
+  "base": "Gold Amulet",
+  "ilvl": 78,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+3 to Level of all Projectile Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(43-46) to Spirit"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(15-16)% to all Elemental Resistances",
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   },
+   {
+    "textos": [
+     "+(21-22) to all Attributes"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": [
+    "+3 to Level of all Projectile Skills",
+    "+(31-35)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Auric Gold"
+    ],
+    "accion": "Marcar dos prefijos y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Dejar maná sin marcar como tercer prefijo para que no pueda salir. Los sufijos no pueden ser crafteados ni profanados. Da igual lo que salga en los dos prefijos."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Preserved Collarbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "No usa Echoes por precio. Si no sale Spirit, seguir con el paso siguiente."
+   },
+   {
+    "uso": [
+     "Perfect Essence of Enhancement"
+    ],
+    "accion": "Ciclo: quitar el mod profanado sin Omen of Light",
+    "opcional": true,
+    "si_falla": "También vale Runic Alloy. Con los 3 sufijos llenos y 2 prefijos fracturados, solo puede quitar el mod profanado. Volver al hueso y repetir."
+   }
+  ],
+  "supuestos": [
+   "La base no se fija en el vídeo; dice que trabaja sobre todo con las doradas."
+  ],
+  "fuera_de_la_app": [
+   "Essence que no es objetivo, usada para quitar el mod profanado"
+  ],
+  "tecnicas": [
+   "doble",
+   "bloqueo",
+   "ciclo",
+   "lado",
+   "hueso_final"
+  ],
+  "nota": "Base mágica alternativa: Greater Essence of the Body, Adaptive Catalyst + Omen of Catalysing Exaltation + Omen of Greater Exaltation + Omen of Dextral Exaltation + Greater Exalted Orb. No sirve para +4, porque Essence of the Breach ocupa el mod crafteado."
+ },
+ {
+  "id": "amuleto-mas3-facil-diztoh",
+  "titulo": "Easy +3 Amulet Craft with New League Currency",
+  "url": "https://www.youtube.com/watch?v=dMXYtfgida8",
+  "autor": "Diztoh",
+  "version": "1.0",
+  "fecha": "2026-12-22",
+  "base": "Gold Amulet",
+  "ilvl": 78,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+3 to Level of all Melee Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(38-42) to Spirit"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": [
+    "+3 to Level of all Melee Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Auric Gold"
+    ],
+    "accion": "Marcar y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Marcar dos prefijos y los sufijos que no sirvan. Nunca el +3."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Omen of Abyssal Echoes",
+     "Preserved Collarbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Si no sale Spirit, paso siguiente. No aceptar armadura, evasión y ES globales, porque comparte familia con la essence y rompe el ciclo."
+   },
+   {
+    "uso": [
+     "Perfect Essence of Enhancement"
+    ],
+    "accion": "Ciclo: quitar el mod profanado sin Omen of Light",
+    "opcional": true,
+    "si_falla": "Volver al hueso y repetir. Si el ciclo se rompe, Omen of Light + Orb of Annulment u Omen of Sinistral Erasure + Chaos Orb."
+   }
+  ],
+  "supuestos": [
+   "partida.mods solo lista el mod que importa."
+  ],
+  "fuera_de_la_app": [
+   "Marcar el propio mod profanado",
+   "Essence que no es objetivo, usada para quitar el mod profanado"
+  ],
+  "tecnicas": [
+   "doble",
+   "ciclo",
+   "lado",
+   "hueso_final",
+   "forja_des"
+  ],
+  "nota": "Mismo método que XTheFarmerX, explicado de forma independiente. La partida tiene los tres sufijos llenos."
+ },
+ {
+  "id": "espadon-fisico-ronarray",
+  "titulo": "How to Craft SWORD for Cyclone Duelist",
+  "url": "https://www.youtube.com/watch?v=B-oH1AELjzM",
+  "autor": "ronarray",
+  "version": "1.0",
+  "fecha": "2026-12-19",
+  "base": "Greatsword",
+  "ilvl": 81,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(155-169)% increased Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (21-32) to (36-54) Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+3 to Level of all Attack Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(20-22)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(155-169)% increased Physical Damage"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Abrasion"
+    ],
+    "si_falla": "No falla. Si no se compra la base, Perfect Orb of Transmutation + Perfect Orb of Augmentation hasta el daño físico T1 o T2."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Omen of Abyssal Echoes",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Marcar el mod profanado con Sanguine Iron, u Omen of Light + Orb of Annulment solo si ya hay velocidad de ataque."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Los dos sufijos son azar. Uno se marca después."
+   },
+   {
+    "uso": [
+     "Astrid's Creativity"
+    ],
+    "accion": "Permite un segundo mod crafteado",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Perfect Essence of Battle"
+    ],
+    "si_falla": "Con los 3 sufijos llenos quita un sufijo. Si no lo están, añadir Omen of Dextral Crystallisation."
+   },
+   {
+    "uso": [
+     "Sanguine Iron"
+    ],
+    "accion": "Marcar el sufijo malo y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Bloodvial of Komaki como alternativa. Solo hay una reforja."
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Marcar el propio mod profanado",
+   "Segundo mod crafteado con Astrid's Creativity"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "hueso_antes",
+   "lado",
+   "astrid",
+   "forja_craft",
+   "forja_des"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "daga-forgemark-lolcohol",
+  "titulo": "Abusing Forgemarks to Craft Daggers",
+  "url": "https://www.youtube.com/watch?v=zAFe1QGcxr0",
+  "autor": "Lolcohol",
+  "version": "1.0",
+  "fecha": "2026-12-19",
+  "base": "Plate Piercer",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(155-169)% increased Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (16-24) to (28-42) Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(20-22)% increased Attack Speed",
+     "(37-46)% increased Critical Hit Chance",
+     "You can apply +(20-30) Maximum Impales on targets"
+    ],
+    "cuantos": 2,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(45-54)% increased Physical Damage\n+(98-123) to Accuracy Rating"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(155-169)% increased Physical Damage",
+    "(20-22)% increased Attack Speed"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Abrasion"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Necromancy",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Preferencia: velocidad de ataque, crítico, Impales máximos. Si no sale, marcar el mod profanado en el paso siguiente."
+   },
+   {
+    "uso": [
+     "Bloodvial of Komaki"
+    ],
+    "accion": "Solo si el hueso falló: marcar el mod profanado sin revelar",
+    "opcional": true,
+    "si_falla": "La marca libera el límite de un mod profanado."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Necromancy",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "opcional": true,
+    "si_falla": "Marcar también este con Sanguine Iron y profanar otra vez."
+   },
+   {
+    "uso": [
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Si el último prefijo es malo, marcarlo con Sanguine Iron."
+   },
+   {
+    "uso": [
+     "Sanguine Iron"
+    ],
+    "accion": "Marcar lo malo y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Solo hay una reforja: revelar todo a la vez al final."
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Marcar el propio mod profanado",
+   "Volver a profanar después de marcar el primer mod profanado",
+   "Seguir crafteando con marcas sin revelar"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "forja_des",
+   "repetir_hueso",
+   "forja_craft"
+  ],
+  "nota": "El vídeo muestra varias dagas seguidas."
+ },
+ {
+  "id": "maza-2m-diztoh",
+  "titulo": "Two-Handed Mace Warrior Weapon Craft",
+  "url": "https://www.youtube.com/watch?v=Z3SUGNgGlSk",
+  "autor": "Diztoh",
+  "version": "1.0",
+  "fecha": "2026-12-20",
+  "base": "Massive Greathammer",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (21-32) to (36-54) Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(110-154)% increased Physical Damage\n15% reduced Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+3 to Level of all Attack Skills",
+     "+3 to Level of all Melee Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Orb of Transmutation"
+    ],
+    "si_falla": "Orb of Annulment y repetir hasta el prefijo híbrido de daño físico y precisión."
+   },
+   {
+    "uso": [
+     "Greater Essence of Abrasion"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of the Blackblooded",
+     "Omen of Sinistral Necromancy",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "El mod de Kurgal queda garantizado porque es su único prefijo con hueco."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Los dos sufijos son azar."
+   },
+   {
+    "uso": [
+     "Astrid's Creativity"
+    ],
+    "accion": "Permite un segundo mod crafteado",
+    "opcional": true,
+    "si_falla": "Saltar si ya salieron niveles de melee."
+   },
+   {
+    "uso": [
+     "Perfect Essence of Battle"
+    ],
+    "opcional": true,
+    "si_falla": "Con los 3 sufijos llenos quita uno al azar."
+   },
+   {
+    "uso": [
+     "Sanguine Iron"
+    ],
+    "accion": "Marcar el sufijo malo y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Solo hay una reforja."
+   }
+  ],
+  "supuestos": [
+   "El tier del híbrido es el que se ve aceptar; el vídeo no fija un mínimo."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Segundo mod crafteado con Astrid's Creativity"
+  ],
+  "tecnicas": [
+   "blanca",
+   "essence",
+   "senor",
+   "lado",
+   "astrid",
+   "forja_craft"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "maza-1m-coduletz",
+  "titulo": "How to Craft a Mace for Titan",
+  "url": "https://www.youtube.com/watch?v=5_lNgDa7BRY",
+  "autor": "Coduletz",
+  "version": "1.0",
+  "fecha": "2026-12-25",
+  "base": "Fortified Hammer",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+3 to Level of all Melee Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (47-59) to (74-97) Fire Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(23-25)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(110-154)% increased Physical Damage\n15% reduced Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "Adds (62-85) to (101-129) Fire Damage",
+    "+3 to Level of all Melee Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Haste"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Omen of the Blackblooded",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Garantiza el mod de Kurgal."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Un prefijo y un sufijo al azar. El daño de crítico se evita desde la base."
+   },
+   {
+    "uso": [
+     "Sanguine Iron"
+    ],
+    "accion": "Marcar el mod malo y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Solo hay una reforja."
+   }
+  ],
+  "supuestos": [
+   "El vídeo no nombra la base; he elegido Fortified Hammer.",
+   "Tier de fuego estimado."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "senor",
+   "forja_craft"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "arco-fisico-budget-soulgaming",
+  "titulo": "How to Craft a Budget Endgame Bow",
+  "url": "https://www.youtube.com/watch?v=d5PioyI0pTQ",
+  "autor": "soul_gaming",
+  "version": "1.0",
+  "fecha": "2026-12-22",
+  "base": "Guardian Bow",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(155-169)% increased Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+2 to Level of all Attack Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(12-18)% increased Attack Speed\nCompanions have (12-18)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (16-24) to (28-42) Physical Damage",
+     "(45-54)% increased Physical Damage\n+(98-123) to Accuracy Rating"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(155-169)% increased Physical Damage"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "Acepta lo que salga."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Crystallisation",
+     "Perfect Essence of Battle"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Necromancy",
+     "Omen of the Liege",
+     "Omen of Abyssal Echoes",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "El mod de Amanamu es casi seguro. Si no, Echoes."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Los prefijos que falten son azar."
+   }
+  ],
+  "supuestos": [
+   "El vídeo no nombra la base; dice que Warmonger Bow es más cara. He elegido Guardian Bow."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "magica",
+   "regal",
+   "especial_sufijo",
+   "senor"
+  ],
+  "nota": "Coste total bajo según el autor."
+ },
+ {
+  "id": "arco-fisico-fubgun",
+  "titulo": "How to Craft a High-DPS Physical Bow for 1.0 on a Budget",
+  "url": "https://www.youtube.com/watch?v=21Sd4V1YLns",
+  "autor": "Fubgun",
+  "version": "1.0",
+  "fecha": "2026-12-20",
+  "base": "Guardian Bow",
+  "ilvl": 81,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(155-169)% increased Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (16-24) to (28-42) Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+2 to Level of all Attack Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(12-18)% increased Attack Speed\nCompanions have (12-18)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(45-54)% increased Physical Damage\n+(98-123) to Accuracy Rating"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(155-169)% increased Physical Damage"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Abrasion"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Llena los sufijos para que Perfect Essence of Battle solo pueda quitar un sufijo."
+   },
+   {
+    "uso": [
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Último prefijo. Solo la precisión es mala; se marca con Sanguine Iron. Si ya salió velocidad de ataque, profanar el prefijo en su lugar."
+   },
+   {
+    "uso": [
+     "Astrid's Creativity"
+    ],
+    "accion": "Permite un segundo mod crafteado",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Perfect Essence of Battle"
+    ],
+    "si_falla": "Si quita un sufijo bueno, volver a buscarlo con el hueso."
+   },
+   {
+    "uso": [
+     "Omen of the Liege",
+     "Omen of Dextral Necromancy",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "La velocidad de ataque de Amanamu sale garantizada. Si el hueso quita los niveles, repetir la essence; si la essence quita la velocidad, repetir el hueso."
+   },
+   {
+    "uso": [
+     "Sanguine Iron"
+    ],
+    "accion": "Marcar el sufijo sobrante y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Solo hay una reforja."
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Segundo mod crafteado con Astrid's Creativity"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "lado",
+   "astrid",
+   "senor",
+   "forja_craft",
+   "especial_sufijo"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "tunica-heart-of-ice-princess",
+  "titulo": "This Body Armour Craft Is INSANE for Cold Spellcasters",
+  "url": "https://www.youtube.com/watch?v=RcVILpCdxKU",
+  "autor": "anime princess",
+  "version": "1.0",
+  "fecha": "2026-12-19",
+  "base": "Vile Robe",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+(47-50) to Spirit"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Grants Skill: Heart of Ice"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(81-90) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "+(47-50) to Spirit"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Orb of Augmentation"
+    ],
+    "opcional": true,
+    "si_falla": "Solo si la base mágica no tiene sufijo."
+   },
+   {
+    "uso": [
+     "Greater Essence of Enhancement"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Los dos sufijos son azar. El peor recibe la marca."
+   },
+   {
+    "uso": [
+     "Bloodvial of Eldra"
+    ],
+    "accion": "Marcar el peor sufijo y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Heart of Ice es 1 de 24. Si no sale, usar el ítem sin él o repetir desde otra base."
+   },
+   {
+    "uso": [
+     "Ancient Rib",
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Busca ES plano. Con los 3 sufijos llenos cae siempre en prefijo."
+   }
+  ],
+  "supuestos": [
+   "El vídeo no nombra la base; he supuesto Vile Robe."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "lado",
+   "bloodvial",
+   "forja_craft",
+   "hueso_final"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "tunica-740-es-chiba",
+  "titulo": "Craft de VILE ROBE: +740 de Energy Shield Passo a Passo",
+  "url": "https://www.youtube.com/watch?v=WAHMnu37mkg",
+  "autor": "ChibaTTV",
+  "version": "1.0",
+  "fecha": "2026-12-22",
+  "base": "Vile Robe",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(101-110)% increased Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(81-90) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(33-38)% increased Energy Shield\n+(21-25) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(41-45)% to Fire Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance",
+     "+(20-23)% to Chaos Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(101-110)% increased Energy Shield",
+    "+(41-45)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "Un mod malo no detiene el craft. No usa Greater Essence, porque su %ES chocaría con el T1."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Ancient Rib"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Busca ES plano o ES híbrido. Se profana antes del exalt para no quedarse sin hueco de prefijo. Echoes opcional."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Lo malo se marca al final."
+   },
+   {
+    "uso": [
+     "Incurable Hide"
+    ],
+    "accion": "Marcar los mods malos y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Undying Hide si el ítem ya es caro. Solo hay una reforja."
+   }
+  ],
+  "supuestos": [
+   "El segundo prefijo de ES como objetivo obligatorio sale del resultado final, no de un mínimo que diga el autor."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "magica",
+   "regal",
+   "hueso_antes",
+   "forja"
+  ],
+  "nota": "Muestra tres intentos con resultados distintos. El elemento de la resistencia de partida es indiferente."
+ },
+ {
+  "id": "chaleco-evasion-chiba",
+  "titulo": "Craft de EVASION com +3000: de 18 para 100 DIVINES",
+  "url": "https://www.youtube.com/watch?v=giriVDMU3eY",
+  "autor": "ChibaTTV",
+  "version": "1.0",
+  "fecha": "2026-12-23",
+  "base": "Slipstrike Vest",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(101-110)% increased Evasion Rating"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(235-261) to Evasion Rating"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(33-38)% increased Evasion Rating\n+(54-70) to Evasion Rating"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(36-40)% to Fire Resistance",
+     "+(36-40)% to Cold Resistance",
+     "+(36-40)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Gain Deflection Rating equal to (24-26)% of Evasion Rating"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "(101-110)% increased Evasion Rating",
+    "+(41-45)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "Un mod malo se marca más tarde."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Ancient Rib",
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Busca evasión plana. Si sale mala, marcarla en el paso siguiente."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Lo malo se marca."
+   },
+   {
+    "uso": [
+     "Incurable Hide"
+    ],
+    "accion": "Marcar el mod profanado malo y el sufijo malo",
+    "si_falla": "Marcar el mod profanado libera el límite de uno por ítem. Marcar también el sufijo malo."
+   },
+   {
+    "uso": [],
+    "accion": "Reforjar las marcas en el Reforging Bench",
+    "si_falla": "Solo hay una reforja."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Ancient Rib",
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Segundo hueso para el híbrido de evasión. Si no sale, el autor se queda con el ítem."
+   },
+   {
+    "uso": [
+     "Chilling Flux"
+    ],
+    "accion": "Cambiar el elemento de una resistencia",
+    "opcional": true,
+    "si_falla": ""
+   }
+  ],
+  "supuestos": [],
+  "fuera_de_la_app": [
+   "Marcar el propio mod profanado",
+   "Volver a profanar después de marcar el primer mod profanado"
+  ],
+  "tecnicas": [
+   "magica",
+   "regal",
+   "hueso_antes",
+   "forja_des",
+   "repetir_hueso",
+   "flux"
+  ],
+  "nota": "Desaconseja Omen of Sanctification por el riesgo."
+ },
+ {
+  "id": "varita-maldicion-chiba",
+  "titulo": "Craft de WAND para CASTER: de 20 para 70 DIVINES",
+  "url": "https://www.youtube.com/watch?v=Gyu-fHR8u8w",
+  "autor": "ChibaTTV",
+  "version": "1.0",
+  "fecha": "2026-12-23",
+  "base": "Dueling Wand",
+  "ilvl": 80,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(19-25)% increased Curse Magnitudes"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+4 to Level of all Cold Spell Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(142-188) to maximum Mana\n+1 to Level of all Spell Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(40-50)% increased Exposure Effect"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Gain (25-27)% of Damage as Extra Lightning Damage",
+     "(47-51)% more Spell Damage"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": [
+    "(19-25)% increased Curse Magnitudes"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Fracturing Orb"
+    ],
+    "si_falla": "Con 4 mods acierta 1 de 4. Necesitó 4 bases."
+   },
+   {
+    "uso": [
+     "Orb of Annulment"
+    ],
+    "si_falla": "Repetir hasta dejar un mod además del fracturado."
+   },
+   {
+    "uso": [
+     "Chaos Orb"
+    ],
+    "si_falla": "Repetir hasta +4 de hechizos de frío o de rayo."
+   },
+   {
+    "uso": [
+     "Astrid's Creativity"
+    ],
+    "accion": "Permite un segundo mod crafteado",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Exalted Orb"
+    ],
+    "si_falla": "Sufijo de relleno a propósito."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Crystallisation",
+     "Celestial Alloy"
+    ],
+    "si_falla": "No falla: quita el sufijo de relleno y añade el prefijo."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Exalted Orb"
+    ],
+    "si_falla": "Otro sufijo de relleno."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Crystallisation",
+     "Prismatic Alloy"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Usa además un omen de señor que no pude identificar por la traducción automática."
+   },
+   {
+    "uso": [
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Último sufijo, azar."
+   }
+  ],
+  "supuestos": [
+   "Subtítulos en portugués: un omen de señor queda sin identificar y no aparece en los pasos.",
+   "partida.mods solo lista el mod que importa; la base real tiene 4."
+  ],
+  "fuera_de_la_app": [
+   "Segundo mod crafteado con Astrid's Creativity"
+  ],
+  "tecnicas": [
+   "orbe_fractura",
+   "chaos",
+   "astrid",
+   "relleno",
+   "especial_sufijo",
+   "especial_prefijo"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "baston-hechizos-bigdaddy",
+  "titulo": "Easy Staff Crafting Guide for Budget setups",
+  "url": "https://www.youtube.com/watch?v=SiIg9DeyLJ4",
+  "autor": "Bigdaddy",
+  "version": "1.0",
+  "fecha": "2026-12-17",
+  "base": "Ravenous Staff",
+  "ilvl": 80,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+4 to Level of all Spell Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(67-76)% more Spell Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Gain (11-16)% of Elemental Damage as Extra Cold Damage\n(39-47)% increased Cast Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Gain (49-54)% of Damage as Extra Fire Damage",
+     "Gain (49-54)% of Damage as Extra Cold Damage",
+     "Gain (49-54)% of Damage as Extra Lightning Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "+4 to Level of all Spell Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Sorcery"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Astrid's Creativity"
+    ],
+    "accion": "Permite un segundo mod crafteado",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Omen of Dextral Crystallisation",
+     "Transcendent Alloy"
+    ],
+    "si_falla": "Con omen no puede quitar los prefijos."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Preserved Jawbone"
+    ],
+    "si_falla": "Se revela al final."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Los dos sufijos son azar."
+   },
+   {
+    "uso": [],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Omen of Abyssal Echoes solo si los sufijos son buenos."
+   },
+   {
+    "uso": [
+     "Sanguine Iron"
+    ],
+    "accion": "Marcar los mods malos y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Marca también el mod profanado si es malo. Solo hay una reforja."
+   }
+  ],
+  "supuestos": [
+   "El autor dice que el tipo de bastón da igual; he elegido Ravenous Staff."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Marcar el propio mod profanado",
+   "Segundo mod crafteado con Astrid's Creativity"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "astrid",
+   "especial_sufijo",
+   "hueso_antes",
+   "forja_craft",
+   "forja_des"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "baston-hechizos-princess",
+  "titulo": "This Endgame Caster Staff Is Cheaper Than You Think",
+  "url": "https://www.youtube.com/watch?v=Ro_Hyttxlrg",
+  "autor": "anime princess",
+  "version": "1.0",
+  "fecha": "2026-12-16",
+  "base": "Ravenous Staff",
+  "ilvl": 80,
+  "leido": "completo",
+  "fiabilidad": "alta",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+4 to Level of all Spell Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(67-76)% more Spell Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Gain (11-16)% of Elemental Damage as Extra Cold Damage\n(39-47)% increased Cast Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Gain (49-54)% of Damage as Extra Fire Damage",
+     "Gain (49-54)% of Damage as Extra Cold Damage",
+     "Gain (49-54)% of Damage as Extra Lightning Damage",
+     "(31-34)% more Spell Damage\n+(75-82) to maximum Mana"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "+4 to Level of all Spell Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Orb of Augmentation"
+    ],
+    "opcional": true,
+    "si_falla": "Solo si la base mágica tiene un único mod."
+   },
+   {
+    "uso": [
+     "Greater Essence of Sorcery"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Omen of Greater Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Da igual qué sufijos salgan: solo hay que llenar el lado."
+   },
+   {
+    "uso": [
+     "Astrid's Creativity"
+    ],
+    "accion": "Permite un segundo mod crafteado",
+    "si_falla": ""
+   },
+   {
+    "uso": [
+     "Transcendent Alloy"
+    ],
+    "si_falla": "Con los 3 sufijos llenos solo puede quitar un sufijo; no hace falta Omen of Dextral Crystallisation."
+   },
+   {
+    "uso": [
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Solo queda hueco de prefijo. Echoes si el ítem ya es bueno. Orden: fuego, frío, rayo, híbrido."
+   },
+   {
+    "uso": [
+     "Bloodvial of Komaki"
+    ],
+    "accion": "Marcar un sufijo malo y reforjar las marcas en el Reforging Bench",
+    "opcional": true,
+    "si_falla": "Una por ítem. Es un extra al azar."
+   }
+  ],
+  "supuestos": [
+   "El autor dice que el tipo de bastón da igual; he elegido Ravenous Staff."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Segundo mod crafteado con Astrid's Creativity",
+   "Bloodvial sin un objetivo concreto"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "lado",
+   "astrid",
+   "especial_sufijo",
+   "hueso_final",
+   "bloodvial",
+   "forja_craft"
+  ],
+  "nota": "Usa los sufijos llenos en lugar de dos omens. Es la versión más clara de esa técnica."
+ },
+ {
+  "id": "lanza-precision-opulent",
+  "titulo": "How to Craft an Accuracy/Crit Spear",
+  "url": "https://www.youtube.com/watch?v=XXq3BD7czdA",
+  "autor": "Opulent Exile",
+  "version": "1.0",
+  "fecha": "2026-12-13",
+  "base": "Flying Spear",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "baja",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+(451-550) to Accuracy Rating"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Adds (21-31) to (36-53) Physical Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+2 to Level of all Attack Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(20-22)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 2,
+   "mods": [
+    "+(451-550) to Accuracy Rating",
+    "Adds (21-31) to (36-53) Physical Damage",
+    "(20-22)% increased Attack Speed"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Preserved Jawbone"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Elegir el mejor de tres; sin rescate."
+   },
+   {
+    "uso": [
+     "Perfect Essence of Battle"
+    ],
+    "si_falla": "Pierde un mod al azar si no se usa Omen of Dextral Crystallisation."
+   },
+   {
+    "uso": [
+     "Bloodvial of Komaki"
+    ],
+    "accion": "Marcar el sufijo sobrante y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Resultado al azar. Solo hay una reforja."
+   }
+  ],
+  "supuestos": [
+   "Tiers mínimos tomados de la base mostrada."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado",
+   "Bloodvial sin un objetivo concreto"
+  ],
+  "tecnicas": [
+   "especial_sufijo",
+   "bloodvial",
+   "forja_craft"
+  ],
+  "nota": "Parte de una rara casi hecha, así que prueba poco el planificador."
+ },
+ {
+  "id": "botas-ms-conquestcapped",
+  "titulo": "PoE 2 Crafting Guide (ejemplo de botas)",
+  "url": "https://conquestcapped.com/guides/path-of-exile-2/crafting/",
+  "autor": "ConquestCapped (Dmitro)",
+  "version": "1.0",
+  "fecha": "2026-12-13",
+  "base": "Sandsworn Sandals",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "30% increased Movement Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "cuantos": 2,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(48-60) to maximum Energy Shield",
+     "(68-79)% increased Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "30% increased Movement Speed",
+    "+(31-35)% to Fire Resistance"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Thawing"
+    ],
+    "si_falla": "No falla. La essence es la de la resistencia que falta."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Exaltation",
+     "Exalted Orb"
+    ],
+    "si_falla": "Azar; quitar con Orb of Annulment si estorba."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Exalted Orb"
+    ],
+    "si_falla": "Azar; quitar con Orb of Annulment si estorba."
+   }
+  ],
+  "supuestos": [
+   "La guía no nombra base; he elegido Sandsworn Sandals."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "magica",
+   "essence"
+  ],
+  "nota": "Ejemplo de guía general."
+ },
+ {
+  "id": "varita-mas2-conquestcapped",
+  "titulo": "PoE 2 Crafting Guide (ejemplo de varita)",
+  "url": "https://conquestcapped.com/guides/path-of-exile-2/crafting/",
+  "autor": "ConquestCapped (Dmitro)",
+  "version": "1.0",
+  "fecha": "2026-12-13",
+  "base": "Dueling Wand",
+  "ilvl": 81,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+2 to Level of all Spell Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(22-24)% increased Cast Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(42-46)% more Spell Damage",
+     "Gain (25-27)% of Damage as Extra Lightning Damage"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Orb of Transmutation"
+    ],
+    "si_falla": "Cambiar de base o repetir hasta el sufijo de velocidad de lanzamiento."
+   },
+   {
+    "uso": [
+     "Greater Orb of Augmentation"
+    ],
+    "si_falla": "Repetir hasta el sufijo de velocidad de lanzamiento."
+   },
+   {
+    "uso": [
+     "Regal Orb"
+    ],
+    "si_falla": "Como mucho un prefijo antes de la essence."
+   },
+   {
+    "uso": [
+     "Omen of Dextral Exaltation",
+     "Exalted Orb"
+    ],
+    "si_falla": "Llena sufijos."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Crystallisation",
+     "Perfect Essence of Sorcery"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Exaltation",
+     "Exalted Orb"
+    ],
+    "si_falla": "Alternativa: Omen of Sinistral Necromancy + Preserved Jawbone."
+   }
+  ],
+  "supuestos": [
+   "La guía no nombra base; he elegido Dueling Wand."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "especial_prefijo"
+  ],
+  "nota": "Ejemplo de guía general."
+ },
+ {
+  "id": "carcaj-rankedboost",
+  "titulo": "How to craft quivers (ruta de ejemplo)",
+  "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-quivers/",
+  "autor": "RankedBoost",
+  "version": "1.0",
+  "fecha": "2026-12-12",
+  "base": "Volant Quiver",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "baja",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "Adds (1-3) to (48-59) Lightning damage to Attacks",
+     "Adds (12-19) to (22-32) Physical Damage to Attacks",
+     "(36-40)% increased Projectile Speed"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(14-16)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Orb of Transmutation"
+    ],
+    "si_falla": "Seguir si es un mod útil; si no, otra base."
+   },
+   {
+    "uso": [
+     "Perfect Orb of Augmentation"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Parar aquí si aún no hay prefijo de rayo, físico o velocidad de proyectil."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Fin de la ruta: se usa o se vende lo que salga."
+   }
+  ],
+  "supuestos": [
+   "La guía describe tipos de mod, no tiers. Los tiers son una estimación mía."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "parar"
+  ],
+  "nota": "Ruta genérica, repetida en varias páginas del mismo sitio. No es un craft hecho en pantalla."
+ },
+ {
+  "id": "foco-hechizos-rankedboost",
+  "titulo": "How to craft foci (ruta de ejemplo)",
+  "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-foci/",
+  "autor": "RankedBoost",
+  "version": "1.0",
+  "fecha": "2026-12-12",
+  "base": "Tasalian Focus",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "baja",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(80-91)% increased Energy Shield",
+     "+(61-73) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+1 to Level of all Spell Skills"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   },
+   {
+    "textos": [
+     "(25-27)% increased Cast Speed"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Orb of Transmutation"
+    ],
+    "si_falla": "Seguir si es un mod útil; si no, otra base."
+   },
+   {
+    "uso": [
+     "Perfect Orb of Augmentation"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Parar aquí si aún no hay más daño de hechizos o +1 a niveles de hechizo."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Fin de la ruta: se usa o se vende lo que salga."
+   }
+  ],
+  "supuestos": [
+   "La guía describe tipos de mod, no tiers. Los tiers son una estimación mía."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "parar"
+  ],
+  "nota": "Ruta genérica, repetida en varias páginas del mismo sitio. No es un craft hecho en pantalla."
+ },
+ {
+  "id": "escudo-torre-rankedboost",
+  "titulo": "How to craft shields (ruta de ejemplo)",
+  "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-shields/",
+  "autor": "RankedBoost",
+  "version": "1.0",
+  "fecha": "2026-12-12",
+  "base": "Tawhoan Tower Shield",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "baja",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "(101-110)% increased Armour",
+     "+(249-277) to Armour"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(180-199) to maximum Life"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Orb of Transmutation"
+    ],
+    "si_falla": "Seguir si es un mod útil; si no, otra base."
+   },
+   {
+    "uso": [
+     "Perfect Orb of Augmentation"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Parar aquí si aún no hay prefijo de armadura."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Fin de la ruta: se usa o se vende lo que salga."
+   }
+  ],
+  "supuestos": [
+   "La guía describe tipos de mod, no tiers. Los tiers son una estimación mía."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "parar"
+  ],
+  "nota": "Ruta genérica, repetida en varias páginas del mismo sitio. No es un craft hecho en pantalla."
+ },
+ {
+  "id": "cinturon-vida-rankedboost",
+  "titulo": "How to craft belts (ruta de ejemplo)",
+  "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-belts/",
+  "autor": "RankedBoost",
+  "version": "1.0",
+  "fecha": "2026-12-12",
+  "base": "Heavy Belt",
+  "ilvl": 82,
+  "leido": "completo",
+  "fiabilidad": "baja",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+(160-179) to maximum Life"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "+(31-33) to Strength"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Perfect Orb of Transmutation"
+    ],
+    "si_falla": "Seguir si es un mod útil; si no, otra base."
+   },
+   {
+    "uso": [
+     "Perfect Orb of Augmentation"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Regal Orb"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Parar aquí si aún no hay sufijo de resistencia."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Perfect Exalted Orb"
+    ],
+    "si_falla": "Fin de la ruta: se usa o se vende lo que salga."
+   }
+  ],
+  "supuestos": [
+   "La guía describe tipos de mod, no tiers. Los tiers son una estimación mía."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "parar"
+  ],
+  "nota": "Ruta genérica, repetida en varias páginas del mismo sitio. No es un craft hecho en pantalla."
+ },
+ {
+  "id": "foco-minions-rankedboost",
+  "titulo": "How to craft foci (ruta de minions)",
+  "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-foci/",
+  "autor": "RankedBoost",
+  "version": "1.0",
+  "fecha": "2026-12-12",
+  "base": "Sacred Focus",
+  "ilvl": 75,
+  "leido": "completo",
+  "fiabilidad": "baja",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+1 to Level of all Minion Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(80-91)% increased Energy Shield",
+     "+(61-73) to maximum Energy Shield"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   }
+  ],
+  "partida": {
+   "rareza": 0,
+   "mods": []
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Orb of Transmutation"
+    ],
+    "si_falla": "Se busca un prefijo de ES."
+   },
+   {
+    "uso": [
+     "Orb of Augmentation"
+    ],
+    "si_falla": "Acepta el resultado."
+   },
+   {
+    "uso": [
+     "Regal Orb"
+    ],
+    "si_falla": "Si sale +1 a todos los hechizos, empezar de nuevo: comparte familia con el +1 de minions."
+   },
+   {
+    "uso": [
+     "Omen of Sinistral Necromancy",
+     "Preserved Rib"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Empezar de nuevo si no aparece el +1 de minions."
+   },
+   {
+    "uso": [
+     "Exalted Orb"
+    ],
+    "si_falla": "Acepta el resultado."
+   }
+  ],
+  "supuestos": [
+   "Los tiers de ES son una estimación mía."
+  ],
+  "fuera_de_la_app": [],
+  "tecnicas": [
+   "blanca",
+   "hueso_antes"
+  ],
+  "nota": "Ejemplo de guía general. Útil para comprobar el choque de familias."
+ },
+ {
+  "id": "cetro-minions-casualmaster",
+  "titulo": "How to Craft a +4 Minion Sceptre",
+  "url": "https://www.youtube.com/watch?v=KhGQEpqxSK4",
+  "autor": "MinionCasualMaster",
+  "version": "1.0",
+  "fecha": "2026-12-16",
+  "base": "Shrine Sceptre",
+  "ilvl": 78,
+  "leido": "completo",
+  "fiabilidad": "media",
+  "valido_1_0_1": true,
+  "objetivos": [
+   {
+    "textos": [
+     "+4 to Level of all Minion Skills"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Allies in your Presence deal (75-89)% increased Damage"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "(27-30)% increased Spirit\n+(34-37) to maximum Mana"
+    ],
+    "cuantos": 1,
+    "opcional": false
+   },
+   {
+    "textos": [
+     "Allies in your Presence have (11-13)% increased Attack Speed"
+    ],
+    "cuantos": 1,
+    "opcional": true
+   }
+  ],
+  "partida": {
+   "rareza": 1,
+   "mods": [
+    "+4 to Level of all Minion Skills"
+   ]
+  },
+  "pasos": [
+   {
+    "uso": [
+     "Greater Essence of Command"
+    ],
+    "si_falla": "No falla."
+   },
+   {
+    "uso": [
+     "Omen of Greater Exaltation",
+     "Omen of Dextral Exaltation",
+     "Greater Exalted Orb"
+    ],
+    "si_falla": "Llena los sufijos para que el hueso caiga en prefijo sin omen de Necromancy. Un sufijo malo se marca al final."
+   },
+   {
+    "uso": [
+     "Preserved Jawbone",
+     "Omen of Abyssal Echoes"
+    ],
+    "accion": "Revelar en el Well of Souls",
+    "si_falla": "Busca Spirit. Sacó un 28% y lo aceptó."
+   },
+   {
+    "uso": [
+     "Sanguine Iron"
+    ],
+    "accion": "Marcar el sufijo malo y reforjar las marcas en el Reforging Bench",
+    "si_falla": "Solo hay una reforja. Usó una marca Greater."
+   }
+  ],
+  "supuestos": [
+   "El vídeo no nombra la base ni la essence ni el hueso con su nombre completo: son los que encajan con el texto de los mods.",
+   "La marca del vídeo es Greater; aquí figura la normal."
+  ],
+  "fuera_de_la_app": [
+   "Marcar y reforjar un ítem que ya tiene un mod crafteado"
+  ],
+  "tecnicas": [
+   "magica",
+   "essence",
+   "lado",
+   "hueso_final",
+   "forja_craft"
+  ],
+  "nota": "El autor gana algo de valor, pero no llega al Spirit que quería."
+ }
+]

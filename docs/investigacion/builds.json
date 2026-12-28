@@ -1,0 +1,3764 @@
+{
+ "fuente": "Planificadores públicos de PoE Vault (1.0.0.2 y 1.0.1.1) y guías de Overgear con cuotas del ladder. poe.ninja rechazó la lectura automática de personajes (HTTP 403).",
+ "fecha": "2026-12-28",
+ "version": "1.0.1",
+ "personajes": 0,
+ "personajes_nota": "No se agregó ningún personaje de poe.ninja. La muestra son montajes de guías.",
+ "muestra": {
+  "guias": 13,
+  "montajes_fin_de_juego": 25,
+  "items_raros": 205
+ },
+ "plantillas": [
+  {
+   "id": "vile-robe-es-caster",
+   "nombre": "Vile Robe de energy shield para caster o invocador",
+   "build": "Infernalist / Raise Spectre",
+   "hueco": "cuerpo",
+   "base": "Vile Robe",
+   "ilvl": 82,
+   "uso": "Adaptada: ningún montaje de la muestra cumple todos los imprescindibles a la vez. El Vile Robe de la guía de Raise Spectre lleva vida, Spirit y el híbrido de energy shield.",
+   "evidencia": "adaptada",
+   "objetivos": [
+    {
+     "textos": [
+      "+(74-80) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(51-53) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(20-23)% increased Energy Shield Recharge Rate"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Vile Robe",
+     "mods": [
+      "+(120-139) to maximum Life",
+      "(33-38)% increased Energy Shield\n+(21-25) to maximum Energy Shield",
+      "+(43-46) to Spirit",
+      "+(6-10)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance",
+      "+(13-17)% to Cold and Chaos Resistances"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "conjurer-mantle-hibrida",
+   "nombre": "Conjurer Mantle de vida, Spirit y defensas híbridas",
+   "build": "Lich / Comet e Ice Nova",
+   "hueco": "cuerpo",
+   "base": "Conjurer Mantle",
+   "ilvl": 82,
+   "uso": "7 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (3 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(180-199) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(51-53) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Armour and Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-23)% increased Energy Shield Recharge Rate"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Conjurer Mantle",
+     "mods": [
+      "+(57-61) to Spirit",
+      "+(225-250) to maximum Life",
+      "(101-110)% increased Armour and Energy Shield",
+      "+(41-45)% to Lightning Resistance",
+      "(24-27)% increased Energy Shield Recharge Rate",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "corvus-mantle-invocador",
+   "nombre": "Corvus Mantle de Spirit para invocador",
+   "build": "Infernalist / Raise Spectre",
+   "hueco": "cuerpo",
+   "base": "Corvus Mantle",
+   "ilvl": 82,
+   "uso": "2 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(51-53) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(180-199) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Armour and Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Corvus Mantle",
+     "mods": [
+      "+(57-61) to Spirit",
+      "(80-91)% increased Armour and Energy Shield",
+      "+(140-159) to maximum Life",
+      "+(31-35)% to Cold Resistance",
+      "(6-12)% increased Spirit Reservation Efficiency of Skills"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Runeforged Corvus Mantle",
+     "mods": [
+      "+(180-199) to maximum Life",
+      "+(36-40)% to Cold Resistance",
+      "+(31-35)% to Fire Resistance",
+      "+(57-61) to Spirit",
+      "(6-12)% increased Spirit Reservation Efficiency of Skills"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "slipstrike-vest-evasion",
+   "nombre": "Slipstrike Vest de evasión y Spirit",
+   "build": "Acolyte of Chayula / esbirros de Breach",
+   "hueco": "cuerpo",
+   "base": "Slipstrike Vest",
+   "ilvl": 82,
+   "uso": "1 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "(80-91)% increased Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(180-199) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(51-53) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Gain Deflection Rating equal to (18-20)% of Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Slipstrike Vest",
+     "mods": [
+      "(92-100)% increased Evasion Rating",
+      "+(180-199) to maximum Life",
+      "+(54-56) to Spirit",
+      "Gain Deflection Rating equal to (21-23)% of Evasion Rating"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Belted Coat",
+     "mods": [
+      "(92-100)% increased Evasion Rating",
+      "+(54-56) to Spirit",
+      "(39-42)% increased Evasion Rating\n+(71-90) to Evasion Rating",
+      "+(31-33) to Dexterity",
+      "Gain Deflection Rating equal to (21-23)% of Evasion Rating",
+      "+(36-40)% to Cold Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "sleek-jacket-evasion-es",
+   "nombre": "Sleek Jacket de evasión y energy shield",
+   "build": "Pathfinder / flechas de veneno",
+   "hueco": "cuerpo",
+   "base": "Sleek Jacket",
+   "ilvl": 82,
+   "uso": "1 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "(80-91)% increased Evasion and Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(51-53) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(95-119) to Evasion Rating\n+(30-36) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sleek Jacket",
+     "mods": [
+      "(101-110)% increased Evasion and Energy Shield",
+      "+(142-161) to Evasion Rating\n+(43-48) to maximum Energy Shield",
+      "+(57-61) to Spirit",
+      "+(41-45)% to Fire Resistance",
+      "+(41-45)% to Cold Resistance",
+      "+(9-15) to Strength and Dexterity"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "assassin-garb-vida",
+   "nombre": "Assassin Garb de vida y evasión/energy shield",
+   "build": "Infiltrator / Shrapnel Trap",
+   "hueco": "cuerpo",
+   "base": "Assassin Garb",
+   "ilvl": 82,
+   "uso": "Combinación de mods según la prioridad de la guía de Overgear (15-12-2026), que dice que ningún único pasa del 7 % en Shrapnel Trap Infiltrator. Sin recuento por ítem.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "+(180-199) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Evasion and Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(95-119) to Evasion Rating\n+(30-36) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "overclad-armour-spirit",
+   "nombre": "Overclad Armour de Spirit para invocador de Armour y Evasion",
+   "build": "Gemling Legionnaire / Unearth",
+   "hueco": "cuerpo",
+   "base": "Overclad Armour",
+   "ilvl": 82,
+   "uso": "2 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(51-53) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(180-199) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Armour and Evasion"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(32-37)% of Armour also applies to Elemental Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Overclad Armour",
+     "mods": [
+      "+(57-61) to Spirit",
+      "+(200-224) to maximum Life",
+      "(92-100)% increased Armour and Evasion",
+      "+(38-43)% of Armour also applies to Elemental Damage",
+      "+(36-40)% to Fire Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "death-mail-melee",
+   "nombre": "Death Mail de vida para melee",
+   "build": "Master at Arms / Eviscerate",
+   "hueco": "cuerpo",
+   "base": "Death Mail",
+   "ilvl": 82,
+   "uso": "El 87 % de los Eviscerate Master at Arms lleva espadas raras a dos manos y más del 90 % lleva guantes, anillos y amuletos raros (11.394 personajes, ladder del 15-12-2026, según Overgear). La combinación de mods es la prioridad de la guía.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "+(180-199) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Armour and Evasion"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(27-32)% increased Armour and Evasion\n+(26-32) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "soldier-cuirass-armour",
+   "nombre": "Soldier Cuirass de armour y vida",
+   "build": "Titan / Stampede",
+   "hueco": "cuerpo",
+   "base": "Soldier Cuirass",
+   "ilvl": 82,
+   "uso": "1 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(180-199) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Armour"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(222-248) to Armour"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(32-37)% of Armour also applies to Elemental Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Soldier Cuirass",
+     "mods": [
+      "+(249-277) to Armour",
+      "+(225-250) to maximum Life",
+      "(101-110)% increased Armour",
+      "+(44-50)% of Armour also applies to Elemental Damage",
+      "+(28-30) to Strength",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "ornate-plate-totems",
+   "nombre": "Ornate Plate de armour y Spirit",
+   "build": "Shaman / Rage Totems",
+   "hueco": "cuerpo",
+   "base": "Ornate Plate",
+   "ilvl": 82,
+   "uso": "2 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "(80-91)% increased Armour"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(51-53) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(32-37)% of Armour also applies to Elemental Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(222-248) to Armour"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(23.1-29) Life Regeneration per second"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Ornate Plate",
+     "mods": [
+      "(92-100)% increased Armour",
+      "+(43-46) to Spirit",
+      "+(222-248) to Armour",
+      "(18.1-23) Life Regeneration per second",
+      "+(26-30)% to Cold Resistance",
+      "+(38-43)% of Armour also applies to Elemental Damage"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Ornate Plate",
+     "mods": [
+      "+(249-277) to Armour",
+      "+(51-53) to Spirit",
+      "(92-100)% increased Armour",
+      "+(16-20)% to Fire Resistance",
+      "+(16-20)% to Cold Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "ancestral-tiara-vida-caster",
+   "nombre": "Ancestral Tiara de vida y resistencias para caster",
+   "build": "Lich / Comet e Ice Nova",
+   "hueco": "casco",
+   "base": "Ancestral Tiara",
+   "ilvl": 82,
+   "uso": "6 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(28-30) to Intelligence"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Ancestral Tiara",
+     "mods": [
+      "+(160-179) to maximum Life",
+      "+(41-45)% to Fire Resistance",
+      "+(41-45)% to Cold Resistance",
+      "+(34-36) to Intelligence"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "ancestral-tiara-mana",
+   "nombre": "Ancestral Tiara de maná y energy shield",
+   "build": "Infernalist / Pyromantic Pact",
+   "hueco": "casco",
+   "base": "Ancestral Tiara",
+   "ilvl": 82,
+   "uso": "1 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(90-104) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(42-47) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Ancestral Tiara",
+     "mods": [
+      "+(125-149) to maximum Mana",
+      "(92-100)% increased Energy Shield",
+      "+(61-73) to maximum Energy Shield",
+      "+(41-45)% to Fire Resistance",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "ancestral-tiara-esbirros",
+   "nombre": "Ancestral Tiara con niveles de esbirros",
+   "build": "Infernalist / Raise Spectre",
+   "hueco": "casco",
+   "base": "Ancestral Tiara",
+   "ilvl": 82,
+   "uso": "4 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Minion Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(42-47) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Ancestral Tiara",
+     "mods": [
+      "+(61-73) to maximum Energy Shield",
+      "(80-91)% increased Energy Shield",
+      "+(160-179) to maximum Life",
+      "+2 to Level of all Minion Skills",
+      "+(31-35)% to Cold Resistance"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Twilight Tiara",
+     "mods": [
+      "+(60-79) to maximum Life",
+      "(21-26)% increased Energy Shield\n+(17-20) to maximum Mana",
+      "(68-79)% increased Energy Shield",
+      "+2 to Level of all Minion Skills",
+      "+(21-25)% to Fire Resistance",
+      "+(17-20) to Intelligence"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "freebooter-cap-esbirros",
+   "nombre": "Freebooter Cap con niveles de esbirros",
+   "build": "Acolyte of Chayula / esbirros de Breach",
+   "hueco": "casco",
+   "base": "Freebooter Cap",
+   "ilvl": 82,
+   "uso": "1 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Minion Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Gain Deflection Rating equal to (15-17)% of Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Freebooter Cap",
+     "mods": [
+      "+(177-207) to Evasion Rating",
+      "(92-100)% increased Evasion Rating",
+      "+2 to Level of all Minion Skills",
+      "Gain Deflection Rating equal to (21-23)% of Evasion Rating",
+      "(27-32)% increased Evasion Rating\n+(21-26) to maximum Mana",
+      "(13.1-18) Life Regeneration per second"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Freebooter Cap",
+     "mods": [
+      "+2 to Level of all Minion Skills",
+      "+(140-159) to maximum Life",
+      "+(31-35)% to Cold Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "sorcerous-tiara-critico",
+   "nombre": "Sorcerous Tiara de energy shield y crítico",
+   "build": "Invoker / Ice Strike",
+   "hueco": "casco",
+   "base": "Sorcerous Tiara",
+   "ilvl": 82,
+   "uso": "1 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(42-47) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-24)% increased Critical Hit Chance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(27-32)% increased Energy Shield\n+(21-26) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sorcerous Tiara",
+     "mods": [
+      "+(48-60) to maximum Energy Shield",
+      "(80-91)% increased Energy Shield",
+      "(27-32)% increased Energy Shield\n+(21-26) to maximum Mana",
+      "(30-34)% increased Critical Hit Chance",
+      "+(36-40)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "gladiatorial-helm-esbirros",
+   "nombre": "Gladiatorial Helm con niveles de esbirros",
+   "build": "Gemling Legionnaire / Unearth",
+   "hueco": "casco",
+   "base": "Gladiatorial Helm",
+   "ilvl": 82,
+   "uso": "7 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (3 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Minion Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(26-31)% of Armour also applies to Elemental Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(68-79)% increased Armour and Evasion"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Gladiatorial Helm",
+     "mods": [
+      "+2 to Level of all Minion Skills",
+      "+(160-179) to maximum Life",
+      "+(36-40)% to Cold Resistance",
+      "+(38-43)% of Armour also applies to Elemental Damage"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "champion-helm-resistencias",
+   "nombre": "Champion Helm de vida y resistencias",
+   "build": "Tactician / Galvanic Shards",
+   "hueco": "casco",
+   "base": "Champion Helm",
+   "ilvl": 82,
+   "uso": "1 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Armour and Evasion"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(27-32)% increased Armour and Evasion\n+(21-26) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Champion Helm",
+     "mods": [
+      "(92-100)% increased Armour and Evasion",
+      "(39-42)% increased Armour and Evasion\n+(33-39) to maximum Mana",
+      "+(160-179) to maximum Life",
+      "+(41-45)% to Fire Resistance",
+      "+(41-45)% to Cold Resistance",
+      "+(41-45)% to Lightning Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "imperial-greathelm-armour",
+   "nombre": "Imperial Greathelm de armour y vida",
+   "build": "Titan / Stampede",
+   "hueco": "casco",
+   "base": "Imperial Greathelm",
+   "ilvl": 82,
+   "uso": "2 de 22 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Armour"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(27-32)% increased Armour\n+(26-32) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(26-31)% of Armour also applies to Elemental Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Imperial Greathelm",
+     "mods": [
+      "(39-42)% increased Armour\n+(42-49) to maximum Life",
+      "+(160-179) to maximum Life",
+      "(80-91)% increased Armour",
+      "+(38-43)% of Armour also applies to Elemental Damage",
+      "+(21-25)% to Lightning Resistance",
+      "+(31-35)% to Cold Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "sirenscale-gloves-vida",
+   "nombre": "Sirenscale Gloves de vida y energy shield",
+   "build": "Lich / Comet e Ice Nova",
+   "hueco": "guantes",
+   "base": "Sirenscale Gloves",
+   "ilvl": 82,
+   "uso": "7 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (4 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(28-30) to Dexterity"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(36-41) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sirenscale Gloves",
+     "mods": [
+      "+(140-159) to maximum Life",
+      "(92-100)% increased Energy Shield",
+      "+(48-60) to maximum Energy Shield",
+      "+(24-27)% to Chaos Resistance",
+      "+(41-45)% to Fire Resistance",
+      "+(34-36) to Dexterity"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sirenscale Gloves",
+     "mods": [
+      "+(140-159) to maximum Life",
+      "(92-100)% increased Energy Shield",
+      "+(48-60) to maximum Energy Shield",
+      "+(41-45)% to Fire Resistance",
+      "+(24-27)% to Chaos Resistance",
+      "+(34-36) to Dexterity"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "sirenscale-gloves-mana",
+   "nombre": "Sirenscale Gloves de maná y energy shield",
+   "build": "Infernalist / Pyromantic Pact",
+   "hueco": "guantes",
+   "base": "Sirenscale Gloves",
+   "ilvl": 82,
+   "uso": "2 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(80-89) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(36-41) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sirenscale Gloves",
+     "mods": [
+      "+(105-124) to maximum Mana",
+      "(92-100)% increased Energy Shield",
+      "+(48-60) to maximum Energy Shield",
+      "+(41-45)% to Cold Resistance",
+      "+(24-27)% to Chaos Resistance",
+      "+(41-45)% to Fire Resistance"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sirenscale Gloves",
+     "mods": [
+      "+(105-124) to maximum Mana",
+      "(92-100)% increased Energy Shield",
+      "+(48-60) to maximum Energy Shield",
+      "+(41-45)% to Cold Resistance",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "blacksteel-gauntlets-fisico",
+   "nombre": "Blacksteel Gauntlets de daño físico y velocidad",
+   "build": "Master at Arms / Eviscerate",
+   "hueco": "guantes",
+   "base": "Blacksteel Gauntlets",
+   "ilvl": 82,
+   "uso": "El 87 % de los Eviscerate Master at Arms lleva espadas raras a dos manos y más del 90 % lleva guantes, anillos y amuletos raros (11.394 personajes, ladder del 15-12-2026, según Overgear). La combinación de mods es la prioridad de la guía.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(8-10)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(237-346) to Accuracy Rating"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "vaal-mitts-slam",
+   "nombre": "Vaal Mitts de daño y niveles melee",
+   "build": "Titan / Stampede",
+   "hueco": "guantes",
+   "base": "Vaal Mitts",
+   "ilvl": 82,
+   "uso": "1 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (13-19) to (27-32) Fire damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+1 to Level of all Melee Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(8-10)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Vaal Mitts",
+     "mods": [
+      "Adds (12-19) to (22-32) Physical Damage to Attacks",
+      "Adds (13-19) to (27-32) Fire damage to Attacks",
+      "+2 to Level of all Melee Skills",
+      "(8-10)% increased Attack Speed",
+      "+(31-35)% to Fire Resistance",
+      "+(100-119) to maximum Life"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "barbed-bracers-veneno",
+   "nombre": "Barbed Bracers de físico y crítico",
+   "build": "Pathfinder / flechas de veneno",
+   "hueco": "guantes",
+   "base": "Barbed Bracers",
+   "ilvl": 82,
+   "uso": "1 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-24)% increased Critical Hit Chance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Barbed Bracers",
+     "mods": [
+      "Adds (12-19) to (22-32) Physical Damage to Attacks",
+      "(30-34)% increased Critical Hit Chance",
+      "+(140-159) to maximum Life",
+      "(92-100)% increased Evasion Rating",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "polished-bracers-trampas",
+   "nombre": "Polished Bracers de físico y velocidad para trampas",
+   "build": "Infiltrator / Shrapnel Trap",
+   "hueco": "guantes",
+   "base": "Polished Bracers",
+   "ilvl": 82,
+   "uso": "Combinación de mods según la prioridad de la guía de Overgear (15-12-2026), que dice que ningún único pasa del 7 % en Shrapnel Trap Infiltrator. Sin recuento por ítem.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(8-10)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (1-2) to (41-47) Lightning damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "secured-wraps-elemental",
+   "nombre": "Secured Wraps de daño elemental y niveles melee",
+   "build": "Invoker / Ice Strike",
+   "hueco": "guantes",
+   "base": "Secured Wraps",
+   "ilvl": 82,
+   "uso": "1 de 21 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (14-15) to (22-24) Cold damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (1-2) to (41-47) Lightning damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+1 to Level of all Melee Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-24)% increased Critical Hit Chance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(80-89) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Secured Wraps",
+     "mods": [
+      "+(65-79) to maximum Mana",
+      "Adds (11-13) to (18-21) Cold damage to Attacks",
+      "+2 to Level of all Melee Skills",
+      "(25-29)% increased Critical Hit Chance",
+      "Adds (1-2) to (41-47) Lightning damage to Attacks",
+      "Gain (69-84) Life per enemy killed"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "sekhema-sandals-caster",
+   "nombre": "Sekhema Sandals de movimiento, vida y energy shield",
+   "build": "Lich / Comet e Ice Nova",
+   "hueco": "botas",
+   "base": "Sekhema Sandals",
+   "ilvl": 82,
+   "uso": "6 de 19 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "30% increased Movement Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sekhema Sandals",
+     "mods": [
+      "35% increased Movement Speed",
+      "+(140-159) to maximum Life",
+      "(92-100)% increased Energy Shield",
+      "+(41-45)% to Cold Resistance",
+      "+(41-45)% to Lightning Resistance",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sekhema Sandals",
+     "mods": [
+      "35% increased Movement Speed",
+      "+(140-159) to maximum Life",
+      "(92-100)% increased Energy Shield",
+      "+(41-45)% to Cold Resistance",
+      "+(41-45)% to Lightning Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "drakeskin-boots-evasion",
+   "nombre": "Drakeskin Boots de movimiento, vida y evasión",
+   "build": "Spirit Walker / bestia domada",
+   "hueco": "botas",
+   "base": "Drakeskin Boots",
+   "ilvl": 82,
+   "uso": "1 de 19 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "30% increased Movement Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "Gain Deflection Rating equal to (15-17)% of Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Drakeskin Boots",
+     "mods": [
+      "30% increased Movement Speed",
+      "+(120-139) to maximum Life",
+      "(92-100)% increased Evasion Rating",
+      "Gain Deflection Rating equal to (18-20)% of Evasion Rating"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "noble-sabatons-vida",
+   "nombre": "Noble Sabatons de movimiento, vida y resistencias",
+   "build": "Tactician / Galvanic Shards",
+   "hueco": "botas",
+   "base": "Noble Sabatons",
+   "ilvl": 82,
+   "uso": "9 de 19 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (5 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "30% increased Movement Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Armour and Evasion"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Noble Sabatons",
+     "mods": [
+      "35% increased Movement Speed",
+      "(92-100)% increased Armour and Evasion",
+      "+(140-159) to maximum Life",
+      "+(41-45)% to Fire Resistance",
+      "+(41-45)% to Lightning Resistance",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "bulwark-greaves-armour",
+   "nombre": "Bulwark Greaves de movimiento, vida y armour",
+   "build": "Titan / Stampede",
+   "hueco": "botas",
+   "base": "Bulwark Greaves",
+   "ilvl": 82,
+   "uso": "9 de 19 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (5 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "30% increased Movement Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(99-127) to Armour"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(26-31)% of Armour also applies to Elemental Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Bulwark Greaves",
+     "mods": [
+      "+(140-159) to maximum Life",
+      "+(99-127) to Armour",
+      "35% increased Movement Speed",
+      "+(26-30)% to Cold Resistance",
+      "+(21-25)% to Lightning Resistance",
+      "+(38-43)% of Armour also applies to Elemental Damage"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "quickslip-shoes-evasion-es",
+   "nombre": "Quickslip Shoes de movimiento y defensas híbridas",
+   "build": "Pathfinder / flechas de veneno",
+   "hueco": "botas",
+   "base": "Quickslip Shoes",
+   "ilvl": 82,
+   "uso": "2 de 19 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "30% increased Movement Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(68-79)% increased Evasion and Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance",
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "Gain Deflection Rating equal to (15-17)% of Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Quickslip Shoes",
+     "mods": [
+      "(80-91)% increased Evasion and Energy Shield",
+      "+(65-78) to Evasion Rating\n+(22-25) to maximum Energy Shield",
+      "+(20-23)% to Chaos Resistance",
+      "+(26-30)% to Cold Resistance",
+      "Gain Deflection Rating equal to (18-20)% of Evasion Rating",
+      "35% increased Movement Speed"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "heavy-belt-vida-armour",
+   "nombre": "Heavy Belt de vida, armour y resistencias",
+   "build": "Titan / Stampede",
+   "hueco": "cinturón",
+   "base": "Heavy Belt",
+   "ilvl": 82,
+   "uso": "4 de 20 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (3 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance",
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(226-267) to Armour"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(40-60) to (61-92) Physical Thorns damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Heavy Belt",
+     "mods": [
+      "+(140-159) to maximum Life",
+      "+(268-311) to Armour",
+      "(64-97) to (98-145) Physical Thorns damage",
+      "+(36-40)% to Fire Resistance",
+      "+(13-17)% to Fire and Chaos Resistances",
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Heavy Belt",
+     "mods": [
+      "+(140-159) to maximum Life",
+      "+(187-225) to Armour",
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "utility-belt-atributos",
+   "nombre": "Utility Belt de vida, maná y Strength",
+   "build": "Tactician / Galvanic Shards",
+   "hueco": "cinturón",
+   "base": "Utility Belt",
+   "ilvl": 82,
+   "uso": "3 de 20 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(120-139) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(80-89) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(28-30) to Strength"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(226-267) to Armour"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Utility Belt",
+     "mods": [
+      "+(160-179) to maximum Life",
+      "+(105-124) to maximum Mana",
+      "+(312-351) to Armour",
+      "+(34-36) to Strength",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Utility Belt",
+     "mods": [
+      "+(160-179) to maximum Life",
+      "+(105-124) to maximum Mana",
+      "+(268-311) to Armour",
+      "+(34-36) to Strength"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "linen-belt-mana",
+   "nombre": "Linen Belt de maná y recuperación de flask",
+   "build": "Infernalist / Pyromantic Pact",
+   "hueco": "cinturón",
+   "base": "Linen Belt",
+   "ilvl": 82,
+   "uso": "1 de 20 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(80-89) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(23-28)% increased Flask Mana Recovery rate"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Linen Belt",
+     "mods": [
+      "+(105-124) to maximum Mana",
+      "(35-40)% increased Flask Mana Recovery rate",
+      "+(41-45)% to Cold Resistance",
+      "+(41-45)% to Lightning Resistance"
+     ],
+     "sin_emparejar": 2
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Linen Belt",
+     "mods": [
+      "+(105-124) to maximum Mana",
+      "(35-40)% increased Flask Mana Recovery rate",
+      "+(41-45)% to Cold Resistance"
+     ],
+     "sin_emparejar": 3
+    }
+   ]
+  },
+  {
+   "id": "amethyst-ring-caster-vida",
+   "nombre": "Amethyst Ring de vida y cast speed",
+   "build": "Lich / Comet e Ice Nova",
+   "hueco": "anillo",
+   "base": "Amethyst Ring",
+   "ilvl": 82,
+   "uso": "6 de 24 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(80-99) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(15-16)% increased Cast Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(9-11)% to all Elemental Resistances"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(40-49)% increased Mana Regeneration Rate"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Amethyst Ring",
+     "mods": [
+      "(19-20)% increased Cast Speed",
+      "+(120-139) to maximum Life",
+      "(60-69)% increased Mana Regeneration Rate",
+      "+(15-16)% to all Elemental Resistances"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "amethyst-ring-caster-mana",
+   "nombre": "Amethyst Ring de maná y cast speed",
+   "build": "Infernalist / Pyromantic Pact",
+   "hueco": "anillo",
+   "base": "Amethyst Ring",
+   "ilvl": 82,
+   "uso": "2 de 24 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(125-149) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(15-16)% increased Cast Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(40-49)% increased Mana Regeneration Rate"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(9-11)% to all Elemental Resistances"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Amethyst Ring",
+     "mods": [
+      "+(165-179) to maximum Mana",
+      "(60-69)% increased Mana Regeneration Rate",
+      "(19-20)% increased Cast Speed",
+      "+(15-16)% to all Elemental Resistances"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "prismatic-ring-fisico-rayo",
+   "nombre": "Prismatic Ring de físico y lightning",
+   "build": "Tactician / Galvanic Shards y Stormblast Bolts",
+   "hueco": "anillo",
+   "base": "Prismatic Ring",
+   "ilvl": 82,
+   "uso": "2 de 24 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (1-2) to (41-47) Lightning damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(80-99) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Gain (10-14) Mana per enemy killed"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Prismatic Ring",
+     "mods": [
+      "Adds (1-4) to (60-71) Lightning damage to Attacks",
+      "Adds (12-19) to (22-32) Physical Damage to Attacks",
+      "+(120-139) to maximum Life",
+      "+(24-27)% to Chaos Resistance",
+      "Gain (21-27) Mana per enemy killed",
+      "+(31-33) to Dexterity"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Unset Ring",
+     "mods": [
+      "Adds (12-19) to (22-32) Physical Damage to Attacks",
+      "Adds (1-4) to (60-71) Lightning damage to Attacks",
+      "+(165-179) to maximum Mana",
+      "+(31-33) to Strength",
+      "+(41-45)% to Cold Resistance",
+      "+(24-27)% to Chaos Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "ruby-ring-fisico-fuego",
+   "nombre": "Ruby Ring de físico y fuego",
+   "build": "Titan / Stampede",
+   "hueco": "anillo",
+   "base": "Ruby Ring",
+   "ilvl": 82,
+   "uso": "1 de 24 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (13-19) to (27-32) Fire damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(80-99) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance",
+      "+(16-19)% to Chaos Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Leech (6-6.9)% of Physical Attack Damage as Life"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Ruby Ring",
+     "mods": [
+      "Adds (20-24) to (33-36) Fire damage to Attacks",
+      "Adds (10-15) to (18-26) Physical Damage to Attacks",
+      "+(80-99) to maximum Life",
+      "+(20-23)% to Chaos Resistance",
+      "+(31-35)% to Lightning Resistance",
+      "Leech (7-7.9)% of Physical Attack Damage as Life"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Amethyst Ring",
+     "mods": [
+      "Adds (25-29) to (37-45) Fire damage to Attacks",
+      "+(100-119) to maximum Life",
+      "Adds (7-11) to (14-20) Physical Damage to Attacks",
+      "+(36-40)% to Cold Resistance",
+      "+(41-45)% to Lightning Resistance",
+      "+(13-17)% to Fire and Chaos Resistances"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "topaz-ring-fisico-atributos",
+   "nombre": "Topaz Ring de vida, físico y atributos",
+   "build": "Shaman / Rage Totems",
+   "hueco": "anillo",
+   "base": "Topaz Ring",
+   "ilvl": 82,
+   "uso": "3 de 24 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(80-99) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(25-27) to Strength",
+      "+(25-27) to Intelligence",
+      "+(25-27) to Dexterity"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(125-149) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Topaz Ring",
+     "mods": [
+      "+(100-119) to maximum Life",
+      "+(15-24) to maximum Mana",
+      "Adds (10-15) to (18-26) Physical Damage to Attacks",
+      "+(21-24) to Intelligence",
+      "+(25-27) to Strength",
+      "+(36-40)% to Cold Resistance"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Ruby Ring",
+     "mods": [
+      "Adds (10-15) to (18-26) Physical Damage to Attacks",
+      "+(90-104) to maximum Mana",
+      "+(100-119) to maximum Life",
+      "+(28-30) to Dexterity",
+      "+(12-14)% to all Elemental Resistances",
+      "+(28-30) to Strength"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "iron-ring-fisico-leech",
+   "nombre": "Iron Ring de físico con mana leech",
+   "build": "Master at Arms / Eviscerate",
+   "hueco": "anillo",
+   "base": "Iron Ring",
+   "ilvl": 82,
+   "uso": "El 87 % de los Eviscerate Master at Arms lleva espadas raras a dos manos y más del 90 % lleva guantes, anillos y amuletos raros (11.394 personajes, ladder del 15-12-2026, según Overgear). La combinación de mods es la prioridad de la guía.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(80-99) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Leech (5-5.9)% of Physical Attack Damage as Mana"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "unset-ring-elemental",
+   "nombre": "Unset Ring de cold y lightning",
+   "build": "Invoker / Ice Strike",
+   "hueco": "anillo",
+   "base": "Unset Ring",
+   "ilvl": 82,
+   "uso": "1 de 24 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (14-15) to (22-24) Cold damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (1-2) to (41-47) Lightning damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(9-11)% to all Elemental Resistances"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Leech (5-5.9)% of Physical Attack Damage as Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(125-149) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Unset Ring",
+     "mods": [
+      "Adds (16-20) to (25-31) Cold damage to Attacks",
+      "Adds (1-3) to (48-59) Lightning damage to Attacks",
+      "+(12-14)% to all Elemental Resistances",
+      "+(150-164) to maximum Mana",
+      "Leech (5-5.9)% of Physical Attack Damage as Mana",
+      "(29-34)% increased Fire Damage"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "solar-amulet-hechizos",
+   "nombre": "Solar Amulet con niveles de hechizos y Spirit",
+   "build": "Lich / Comet e Ice Nova",
+   "hueco": "amuleto",
+   "base": "Solar Amulet",
+   "ilvl": 82,
+   "uso": "8 de 23 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (3 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Spell Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(38-42) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(17-18)% increased Cast Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(12-14)% to all Elemental Resistances",
+      "(40-49)% increased Mana Regeneration Rate"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Solar Amulet",
+     "mods": [
+      "+(47-50) to Spirit",
+      "+2 to Level of all Spell Skills",
+      "(21-24)% increased Cast Speed",
+      "(60-69)% increased Mana Regeneration Rate",
+      "+(17-18)% to all Elemental Resistances"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "solar-amulet-mana",
+   "nombre": "Solar Amulet con niveles de hechizos y maná",
+   "build": "Infernalist / Pyromantic Pact",
+   "hueco": "amuleto",
+   "base": "Solar Amulet",
+   "ilvl": 82,
+   "uso": "2 de 23 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Spell Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(38-42) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(150-164) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(5-6)% increased maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(40-49)% increased Mana Regeneration Rate"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Solar Amulet",
+     "mods": [
+      "+(47-50) to Spirit",
+      "+2 to Level of all Spell Skills",
+      "+(180-189) to maximum Mana",
+      "(60-69)% increased Mana Regeneration Rate",
+      "(7-8)% increased maximum Mana",
+      "(21-24)% increased Cast Speed"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "solar-amulet-esbirros",
+   "nombre": "Solar Amulet con niveles de esbirros y Spirit",
+   "build": "Gemling Legionnaire / Unearth",
+   "hueco": "amuleto",
+   "base": "Solar Amulet",
+   "ilvl": 82,
+   "uso": "5 de 23 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (3 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Minion Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(38-42) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(12-14)% to all Elemental Resistances"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Solar Amulet",
+     "mods": [
+      "(7-8)% increased maximum Life",
+      "+3 to Level of all Minion Skills",
+      "+(36-40)% to Cold Resistance",
+      "+(36-40)% to Fire Resistance",
+      "+(47-50) to Spirit"
+     ],
+     "sin_emparejar": 3
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Solar Amulet",
+     "mods": [
+      "+(47-50) to Spirit",
+      "+(62-70) to maximum Energy Shield",
+      "+(31-33) to Dexterity",
+      "+(31-33) to Intelligence",
+      "+3 to Level of all Minion Skills"
+     ],
+     "sin_emparejar": 3
+    }
+   ]
+  },
+  {
+   "id": "solar-amulet-proyectiles",
+   "nombre": "Solar Amulet con niveles de proyectil y Spirit",
+   "build": "Tactician / Galvanic Shards y Stormblast Bolts",
+   "hueco": "amuleto",
+   "base": "Solar Amulet",
+   "ilvl": 82,
+   "uso": "2 de 23 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Projectile Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(38-42) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(33-38)% increased Evasion Rating",
+      "+(150-164) to maximum Mana"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Solar Amulet",
+     "mods": [
+      "(29.1-33) Life Regeneration per second",
+      "+(140-159) to maximum Life",
+      "(45-50)% increased Evasion Rating",
+      "+3 to Level of all Projectile Skills",
+      "+(47-50) to Spirit"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Solar Amulet",
+     "mods": [
+      "+(140-159) to maximum Life",
+      "+(180-189) to maximum Mana",
+      "+(47-50) to Spirit",
+      "+3 to Level of all Projectile Skills"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "stellar-amulet-melee",
+   "nombre": "Stellar Amulet con niveles melee y vida",
+   "build": "Titan / Stampede",
+   "hueco": "amuleto",
+   "base": "Stellar Amulet",
+   "ilvl": 82,
+   "uso": "1 de 23 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Melee Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(33-38)% increased Armour"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(25-27) to Intelligence"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Stellar Amulet",
+     "mods": [
+      "+(140-159) to maximum Life",
+      "(45-50)% increased Armour",
+      "+3 to Level of all Melee Skills",
+      "+(31-33) to Intelligence",
+      "+(31-35)% to Cold Resistance"
+     ],
+     "sin_emparejar": 3
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Azure Amulet",
+     "mods": [
+      "+(38-42) to Spirit",
+      "+(120-139) to maximum Life",
+      "+3 to Level of all Melee Skills",
+      "(60-69)% increased Mana Regeneration Rate"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "jade-amulet-trampas",
+   "nombre": "Jade Amulet con niveles de trampas",
+   "build": "Infiltrator / Shrapnel Trap",
+   "hueco": "amuleto",
+   "base": "Jade Amulet",
+   "ilvl": 82,
+   "uso": "Combinación de mods según la prioridad de la guía de Overgear (15-12-2026), que dice que ningún único pasa del 7 % en Shrapnel Trap Infiltrator. Sin recuento por ítem.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "+2 to Level of all Trap Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(100-119) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(19-20) to all Attributes"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(38-42) to Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "chiming-staff-frio",
+   "nombre": "Chiming Staff con niveles de hechizos de frío",
+   "build": "Lich / Comet e Ice Nova",
+   "hueco": "arma",
+   "base": "Chiming Staff",
+   "ilvl": 82,
+   "uso": "1 de 8 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+4 to Level of all Cold Spell Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(67-76)% more Spell Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Gain (43-48)% of Damage as Extra Lightning Damage",
+      "Gain (43-48)% of Damage as Extra Cold Damage",
+      "Gain (43-48)% of Damage as Extra Fire Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(34-37)% increased Cast Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(60-74)% increased Mana Regeneration Rate"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Chiming Staff",
+     "mods": [
+      "+5 to Level of all Cold Spell Skills",
+      "(88-99)% more Spell Damage",
+      "Gain (55-60)% of Damage as Extra Cold Damage",
+      "Gain (55-60)% of Damage as Extra Lightning Damage",
+      "(43-48)% increased Cast Speed"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Chiming Staff",
+     "mods": [
+      "+4 to Level of all Spell Skills",
+      "(88-99)% more Spell Damage",
+      "Gain (55-60)% of Damage as Extra Lightning Damage",
+      "(90-104)% increased Mana Regeneration Rate"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "bone-wand-fisico",
+   "nombre": "Bone Wand con niveles de hechizos físicos",
+   "build": "Gemling Legionnaire / Unearth",
+   "hueco": "arma",
+   "base": "Bone Wand",
+   "ilvl": 82,
+   "uso": "2 de 2 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+3 to Level of all Physical Spell Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(25-27) to Intelligence"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(42-46)% more Spell Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(22-24)% increased Cast Speed"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Bone Wand",
+     "mods": [
+      "+4 to Level of all Physical Spell Skills",
+      "+(31-33) to Intelligence",
+      "Minions deal (55-64)% increased Damage\n(33-37)% more Spell Damage"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "rattling-sceptre-esbirros",
+   "nombre": "Rattling Sceptre con niveles de esbirros",
+   "build": "Infernalist / Raise Spectre",
+   "hueco": "arma",
+   "base": "Rattling Sceptre",
+   "ilvl": 82,
+   "uso": "6 de 12 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (4 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+3 to Level of all Minion Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Allies in your Presence deal (75-89)% increased Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Allies in your Presence have (11-13)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(51-55)% increased Spirit"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "Allies in your Presence have +(12-14)% to all Elemental Resistances"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Rattling Sceptre",
+     "mods": [
+      "(56-60)% increased Spirit",
+      "Minions have (46-50)% increased maximum Life",
+      "Allies in your Presence have (14-16)% increased Attack Speed",
+      "(50-59)% increased Mana Regeneration Rate",
+      "+4 to Level of all Minion Skills",
+      "Allies in your Presence deal (75-89)% increased Damage"
+     ],
+     "sin_emparejar": 0
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Rattling Sceptre",
+     "mods": [
+      "+4 to Level of all Minion Skills",
+      "(10-14)% increased Spirit\n+(17-20) to maximum Mana",
+      "(56-65)% increased Presence Area of Effect",
+      "Allies in your Presence have (17-20)% increased Cast Speed",
+      "(40-49)% increased Mana Regeneration Rate",
+      "Allies in your Presence deal (75-89)% increased Damage"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "obliterator-bow-veneno",
+   "nombre": "Obliterator Bow físico con niveles de proyectil",
+   "build": "Pathfinder / flechas de veneno",
+   "hueco": "arma",
+   "base": "Obliterator Bow",
+   "ilvl": 82,
+   "uso": "1 de 1 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "(135-154)% increased Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (16-24) to (28-42) Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+3 to Level of all Projectile Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-30)% increased Magnitude of Damaging Ailments you inflict"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(37-46)% increased Critical Hit Chance"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Obliterator Bow",
+     "mods": [
+      "(170-179)% increased Physical Damage",
+      "Adds (26-39) to (44-66) Physical Damage",
+      "+4 to Level of all Projectile Skills",
+      "(31-45)% increased Magnitude of Damaging Ailments you inflict",
+      "(57-66)% increased Critical Hit Chance"
+     ],
+     "sin_emparejar": 1
+    }
+   ]
+  },
+  {
+   "id": "obliterator-bow-rayo",
+   "nombre": "Obliterator Bow de físico y lightning",
+   "build": "Deadeye / Lightning Arrow",
+   "hueco": "arma",
+   "base": "Obliterator Bow",
+   "ilvl": 82,
+   "uso": "Combinación de mods según la prioridad de la guía de Overgear, de la 0.5.5 (02-09-2026). Dudoso en 1.0. Sin recuento por ítem.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "(135-154)% increased Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (1-8) to (111-152) Lightning Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(11-13)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(37-46)% increased Critical Hit Chance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+3 to Level of all Projectile Skills"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "desolate-crossbow-rayo",
+   "nombre": "Desolate Crossbow de físico y lightning",
+   "build": "Tactician / Stormblast Bolts",
+   "hueco": "arma",
+   "base": "Desolate Crossbow",
+   "ilvl": 82,
+   "uso": "2 de 2 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (2 guías de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "(135-154)% increased Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (1-12) to (154-212) Lightning Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+4 to Level of all Projectile Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (21-32) to (36-54) Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(11-13)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Desolate Crossbow",
+     "mods": [
+      "(170-179)% increased Physical Damage",
+      "Adds (34-51) to (58-86) Physical Damage",
+      "Adds (1-18) to (283-328) Lightning Damage",
+      "+5 to Level of all Projectile Skills",
+      "(17-19)% increased Attack Speed"
+     ],
+     "sin_emparejar": 1
+    },
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Extravagant Crossbow",
+     "mods": [
+      "(170-179)% increased Physical Damage",
+      "Adds (34-51) to (58-86) Physical Damage",
+      "Adds (1-18) to (283-328) Lightning Damage",
+      "+5 to Level of all Projectile Skills"
+     ],
+     "sin_emparejar": 2
+    }
+   ]
+  },
+  {
+   "id": "sinister-quarterstaff-elemental",
+   "nombre": "Sinister Quarterstaff elemental",
+   "build": "Invoker / Ice Strike",
+   "hueco": "arma",
+   "base": "Sinister Quarterstaff",
+   "ilvl": 82,
+   "uso": "1 de 1 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (55-74) to (84-111) Cold Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (1-12) to (154-212) Lightning Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-22)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(37-46)% increased Critical Hit Chance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(86-99)% increased Elemental Damage with Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Sinister Quarterstaff",
+     "mods": [
+      "Adds (77-98) to (115-148) Cold Damage",
+      "Adds (1-12) to (154-212) Lightning Damage",
+      "+3 to Level of all Melee Skills",
+      "(37-46)% increased Critical Hit Chance",
+      "(86-99)% increased Elemental Damage with Attacks",
+      "(20-22)% increased Attack Speed"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "massive-greathammer-fisico",
+   "nombre": "Massive Greathammer físico",
+   "build": "Titan / Stampede",
+   "hueco": "arma",
+   "base": "Massive Greathammer",
+   "ilvl": 82,
+   "uso": "1 de 2 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (21-32) to (36-54) Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+4 to Level of all Melee Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(135-154)% increased Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(20-22)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Massive Greathammer",
+     "mods": [
+      "Adds (34-51) to (58-86) Physical Damage",
+      "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating",
+      "+4 to Level of all Melee Skills",
+      "+(28-30) to Strength",
+      "(23-25)% increased Attack Speed",
+      "(110-154)% increased Physical Damage\n15% reduced Attack Speed"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "espada-dos-manos-fisica",
+   "nombre": "Balanced Longsword físico para melee",
+   "build": "Master at Arms / Eviscerate y Cyclone",
+   "hueco": "arma",
+   "base": "Balanced Longsword",
+   "ilvl": 82,
+   "uso": "El 87 % de los Eviscerate Master at Arms lleva espadas raras a dos manos y más del 90 % lleva guantes, anillos y amuletos raros (11.394 personajes, ladder del 15-12-2026, según Overgear). La combinación de mods es la prioridad de la guía.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "(135-154)% increased Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (21-32) to (36-54) Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-22)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+(25-27) to Strength",
+      "+(25-27) to Dexterity"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "akoyan-spear-critico",
+   "nombre": "Akoyan Spear de daño, velocidad y crítico",
+   "build": "Spirit Walker / Twister",
+   "hueco": "arma",
+   "base": "Akoyan Spear",
+   "ilvl": 82,
+   "uso": "Base y prioridad de la guía de Overgear, de la 0.5.5 (01-09-2026). Dudoso en 1.0, donde Twister recibió un nerf. Sin recuento por ítem.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "(135-154)% increased Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (40-53) to (62-80) Cold Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(20-22)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(37-46)% increased Critical Hit Chance"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+3 to Level of all Projectile Skills"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "refined-trap-fisica",
+   "nombre": "Refined Trap física con niveles de trampas",
+   "build": "Infiltrator / Shrapnel Trap",
+   "hueco": "arma",
+   "base": "Refined Trap",
+   "ilvl": 82,
+   "uso": "Combinación de mods según la prioridad de la guía de Overgear (15-12-2026), que dice que ningún único pasa del 7 % en Shrapnel Trap Infiltrator. Sin recuento por ítem.",
+   "evidencia": "guia",
+   "objetivos": [
+    {
+     "textos": [
+      "(135-154)% increased Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Adds (21-32) to (36-54) Physical Damage"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+4 to Level of all Trap Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "(11-13)% increased Attack Speed"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": []
+  },
+  {
+   "id": "toxic-quiver-veneno",
+   "nombre": "Toxic Quiver de físico y crítico",
+   "build": "Pathfinder / flechas de veneno",
+   "hueco": "offhand",
+   "base": "Toxic Quiver",
+   "ilvl": 82,
+   "uso": "1 de 1 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "Adds (7-11) to (14-20) Physical Damage to Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(31-35)% increased Damage with Bow Skills"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(25-29)% increased Critical Hit Chance for Attacks"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(25-29)% increased Critical Damage Bonus for Attack Damage"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    },
+    {
+     "textos": [
+      "+1 to Level of all Projectile Skills"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Toxic Quiver",
+     "mods": [
+      "Adds (12-19) to (22-32) Physical Damage to Attacks",
+      "(41-45)% increased Damage with Bow Skills",
+      "(35-39)% increased Critical Damage Bonus for Attack Damage",
+      "(35-38)% increased Critical Hit Chance for Attacks",
+      "+1 to Level of all Projectile Skills",
+      "Increases and Reductions to Projectile Speed also apply to Damage with Bows"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "gutspike-buckler-evasion",
+   "nombre": "Gutspike Buckler de vida, evasión y deflection",
+   "build": "Acolyte of Chayula / esbirros de Breach",
+   "hueco": "offhand",
+   "base": "Gutspike Buckler",
+   "ilvl": 82,
+   "uso": "1 de 1 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "+(140-159) to maximum Life"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "(80-91)% increased Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "Gain Deflection Rating equal to (18-20)% of Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(177-207) to Evasion Rating"
+     ],
+     "cuantos": 1,
+     "opcional": true
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Array Buckler",
+     "mods": [
+      "+(180-199) to maximum Life",
+      "+(117-146) to Evasion Rating",
+      "(68-79)% increased Evasion Rating",
+      "Gain Deflection Rating equal to (24-26)% of Evasion Rating",
+      "+(26-30)% to Fire Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  },
+  {
+   "id": "tasalian-focus-es",
+   "nombre": "Tasalian Focus de energy shield y resistencias",
+   "build": "Acolyte of Chayula / esbirros de Breach",
+   "hueco": "offhand",
+   "base": "Tasalian Focus",
+   "ilvl": 82,
+   "uso": "1 de 1 montajes de fin de juego con un raro de esta clase cumplen todos los imprescindibles (1 guía de PoE Vault)",
+   "evidencia": "planificador",
+   "objetivos": [
+    {
+     "textos": [
+      "(68-79)% increased Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(61-73) to maximum Energy Shield"
+     ],
+     "cuantos": 1,
+     "opcional": false
+    },
+    {
+     "textos": [
+      "+(31-35)% to Fire Resistance",
+      "+(31-35)% to Cold Resistance",
+      "+(31-35)% to Lightning Resistance"
+     ],
+     "cuantos": 2,
+     "opcional": false
+    }
+   ],
+   "ejemplos": [
+    {
+     "origen": "planificador de PoE Vault (ítem ideal del autor, no una copia del juego)",
+     "base": "Tasalian Focus",
+     "mods": [
+      "(92-100)% increased Energy Shield",
+      "+(61-73) to maximum Energy Shield",
+      "+(26-30)% to Fire Resistance",
+      "+(21-25)% to Lightning Resistance",
+      "+1 to Level of all Minion Skills",
+      "+(31-35)% to Cold Resistance"
+     ],
+     "sin_emparejar": 0
+    }
+   ]
+  }
+ ]
+}

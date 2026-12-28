@@ -1,7 +1,7 @@
 import type { Action, Item, Problem, Side } from './types';
 import { buildActions, effort } from './actions';
 import { Pool } from './pool';
-import { expand, ItemWorld, SketchWorld, type Next, type Sketch } from './world';
+import { expand, ItemWorld, restOf, SketchWorld, type Next, type Sketch } from './world';
 import { acceleratedFixedPoint } from './anderson';
 
 export const DEAD = 1e7;
@@ -77,7 +77,7 @@ export class Solver {
     if (s.st.some((x, i) => x === 2 && !slots[i].optional && s.frac & (1 << i))) return true;
     // Con un mod fracturado ya no se puede usar un Bloodvial.
     if (this.blood.some((i) => s.st[i] !== 1) && this.sketch.facts(s).frac) return true;
-    return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + slots.filter((x, i) => x.side === side && (!x.optional || s.frac & (1 << i))).length > this.pool.limit + slots.filter((x) => x.room === side).length);
+    return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + slots.filter((x, i) => x.side === side && (!x.optional || s.frac & (1 << i))).length > this.pool.cap(2, side) + slots.filter((x) => x.room === side).length);
   }
 
   private id(s: Sketch): number {
@@ -99,11 +99,11 @@ export class Solver {
         return store({ k: 'mix', p: Float64Array.from(n.parts, (x) => x[0]), ref });
       }
       case 'choose': return store({ k: 'choose', ref: Int32Array.from(n.options, (o) => this.compileNext(o.next, own)) });
-      case 'add': return cached(`${this.sketch.key(n.s)}+${n.add.floor}${n.add.side ?? ''}${n.add.count ?? 1}${n.add.frac ? 'f' : ''}${n.add.blood ?? ''}`, () => {
+      case 'add': return cached(`${this.sketch.key(n.s)}+${JSON.stringify(n.add)}`, () => {
         const d = this.sketch.adds(n.s, n.add);
         if (!d.length) return this.id(n.s);
-        const left = (n.add.count ?? 1) - 1;
-        return this.compileNext({ k: 'mix', parts: d.map(([p, s]) => [p, left ? { k: 'add', s, add: { ...n.add, count: left } } : { k: 'state', s }]) }, own);
+        const rest = restOf(n.add);
+        return this.compileNext({ k: 'mix', parts: d.map(([p, s]) => [p, rest ? { k: 'add', s, add: rest } : { k: 'state', s }]) }, own);
       });
       case 'reveal': return cached(`${this.sketch.key(n.s)}?${n.side}${n.floor}${n.lord ?? ''}${n.echoes}`, () => {
         const d = this.sketch.offers(n.s, n.side, n.floor);
@@ -239,11 +239,6 @@ export class Solver {
   }
 
   private find(s: Item) { const k = this.item.sketch(s); return this.ids.get(this.isStuck(k) ? 'stuck' : this.sketch.key(k)); }
-  /** Lo que espera el plan de una jugada, sin mirar el ítem exacto. */
-  expects(s: Item, action: number): number {
-    const i = this.find(s), m = i === undefined ? undefined : this.moves[i].find((x) => x.a === action);
-    return m ? this.read(m.n) : DEAD;
-  }
   knows(s: Item) { return this.find(s) !== undefined; }
   worth(s: Item): number { const i = this.find(s); return i === undefined ? DEAD : this.value[i]; }
 }

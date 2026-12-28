@@ -151,7 +151,7 @@ async function main() {
   const uniq = [...new Map(index.map((b) => [`${b.cls}|${b.name}`, b])).values()].sort((a, b) => a.cls.localeCompare(b.cls) || b.req - a.req || a.name.localeCompare(b.name));
 
   const scarcity = {}, icons = {};
-  for (const type of ['Currency', 'Ritual', 'Essences', 'Abyss', 'Verisium', 'Expedition', 'Forgemarks', 'Delirium']) {
+  for (const type of ['Currency', 'Ritual', 'Essences', 'Abyss', 'Verisium', 'Expedition', 'Forgemarks', 'Delirium', 'Breach']) {
     const url = `https://poe.ninja/poe2/api/economy/exchange/current/overview?league=${encodeURIComponent(LEAGUE)}&type=${type}`;
     const d = JSON.parse(await cached(`ninja-${type}.json`, url));
     const byId = new Map(d.items.map((i) => [i.id, i]));

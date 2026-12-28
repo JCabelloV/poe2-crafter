@@ -1,0 +1,2282 @@
+{
+ "descripcion": "Ítems raros para probar src/engine/parse.ts. Sin cuentas, personajes ni precios.",
+ "fecha": "2026-12-28",
+ "notas": [
+  "formato avanzado o simple: texto copiado del juego, tomado de los tests públicos de otras herramientas. La versión del juego no consta.",
+  "formato api-trade: ítem de la API oficial de comercio, guardado como dato de prueba en otro repositorio. El texto se ha reconstruido y las marcas son las de la API. Los nombres ya venían como Test Item.",
+  "lector: resultado del parse.ts del 2026-12-28. No es la respuesta correcta esperada."
+ ],
+ "items": [
+  {
+   "rareza": "Rare",
+   "clase": "Body Armours",
+   "base": "Reckoner Jacket",
+   "ilvl": 80,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Body Armours\nRarity: Rare\nBehemoth Suit\nReckoner Jacket\n--------\nQuality: +20% (augmented)\nEvasion Rating: 924 (augmented)\nEnergy Shield: 293 (augmented)\n--------\nRequires: Level 62, 62 Dex, 62 Int\n--------\nSockets: S S\n--------\nItem Level: 80\n--------\n+36% to Cold Resistance (rune)\n--------\n{ Implicit Modifier }\nGain 1 Tailwind when you enter Stealth\n--------\n{ Prefix Modifier \"Stalker's\" (Tier: 1) — Evasion, Energy Shield }\n+40(40-50) to Evasion Rating\n+15(13-15) to maximum Energy Shield\n40(39-42)% increased Evasion and Energy Shield\n{ Desecrated Prefix Modifier \"Illusory\" (Tier: 2) — Evasion, Energy Shield }\n99(92-100)% increased Evasion and Energy Shield\n{ Prefix Modifier \"Maestro's\" (Tier: 1) — Life, Evasion, Energy Shield }\n42(39-42)% increased Evasion and Energy Shield\n+43(42-49) to maximum Life\n{ Suffix Modifier \"of Immortality\" (Tier: 2) — Life }\n32(29.1-33) Life Regeneration per second\n{ Suffix Modifier \"of Bending\" (Tier: 5) — Evasion }\nGain Deflection Rating equal to 14(12-14)% of Evasion Rating\n{ Crafted Suffix Modifier \"of the Maelstrom\" (Tier: 3) — Elemental, Lightning, Resistance }\n+32(31-35)% to Lightning Resistance",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-01",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Crossbows",
+   "base": "Bleak Crossbow",
+   "ilvl": 69,
+   "formato": "simple",
+   "marcas": [],
+   "texto": "Item Class: Crossbows\nRarity: Rare\nBlood Core\nBleak Crossbow\n--------\nPhysical Damage: 23-92\nElemental Damage: 20-31 (fire), 2-91 (lightning)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.60\nReload Time: 0.80\n--------\nRequirements:\nLevel: 62\nStr: 78\nDex: 78\n--------\nItem Level: 69\n--------\nAdds 20 to 31 Fire Damage\nAdds 2 to 91 Lightning Damage\nGrants 3 Life per Enemy Hit",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 3,
+    "sin_reconocer": []
+   },
+   "id": "real-02",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Bows",
+   "base": "Composite Bow",
+   "ilvl": 76,
+   "formato": "simple",
+   "marcas": [],
+   "texto": "Item Class: Bows\nRarity: Rare\nBrood Fletch\nExpert Composite Bow\n--------\nQuality: +14% (augmented)\nPhysical Damage: 177-289 (augmented)\nCold Damage: 39-75 (augmented)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.20\n--------\nRequirements:\nLevel: 72\nDex: 125 (augmented)\n--------\nSockets: S S\n--------\nItem Level: 76\n--------\n40% increased Physical Damage (rune)\n--------\n73% increased Physical Damage\nAdds 24 to 37 Physical Damage\nAdds 39 to 75 Cold Damage\n35% reduced Attribute Requirements\n+3 to Level of all Projectile Skills\nLeeches 4.02% of Physical Damage as Mana",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": [
+     "Adds 39 to 75 Cold Damage",
+     "Leeches 4.02% of Physical Damage as Mana"
+    ]
+   },
+   "id": "real-03",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Amulets",
+   "base": "Gold Amulet",
+   "ilvl": 81,
+   "formato": "avanzado",
+   "marcas": [
+    "fractured",
+    "desecrated"
+   ],
+   "texto": "Item Class: Amulets\nRarity: Rare\nBrood Locket\nGold Amulet\n--------\nRequires: Level 60\n--------\nItem Level: 81\n--------\nAllocates Cooked (enchant)\n--------\n{ Implicit Modifier }\n18(12-20)% increased Rarity of Items found\n--------\n{ Prefix Modifier \"Lady's\" (Tier: 5) }\n+30(30-33) to Spirit\n{ Prefix Modifier \"Gentian\" (Tier: 6) — Mana }\n+90(90-104) to maximum Mana\n{ Prefix Modifier \"Incanter's\" (Tier: 1) — Damage, Caster }\n29(27-30)% increased Spell Damage\n{ Fractured Suffix Modifier \"of the Ice\" (Tier: 2) — Elemental, Cold, Resistance }\n+37(36-40)% to Cold Resistance\n{ Suffix Modifier \"of the Sorcerer\" (Tier: 1) — Caster, Gem }\n+3 to Level of all Spell Skills\n{ Desecrated Suffix Modifier \"of Amanamu\" (Tier: 1) — Elemental, Fire, Chaos, Resistance }\n+17(13-17)% to Fire and Chaos Resistances\n--------\nFractured Item",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-04",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Daggers",
+   "base": "Obsidian Dagger",
+   "ilvl": 47,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Daggers\nRarity: Rare\nCarrion Slicer\nObsidian Dagger\n--------\nPhysical Damage: 35-92 (augmented)\nLightning Damage: 1-20 (lightning)\nCritical Hit Chance: 16.00%\nAttacks per Second: 1.80\n--------\nRequires: Level 36, 39 Dex, 29 Int\n--------\nSockets: S\n--------\nItem Level: 47\n--------\nAdds 1 to 20 Lightning Damage (rune)\n--------\n{ Implicit Modifier }\nAmbushing Hits with this weapon inflict Bleeding\n--------\n{ Prefix Modifier \"Bloodthirsty\" (Tier: 4) — Damage, Physical, Attack }\n130(110-134)% increased Physical Damage\n{ Prefix Modifier \"Burnished\" (Tier: 8) — Damage, Physical, Attack }\nAdds 5(4-6) to 11(7-11) Physical Damage\n{ Suffix Modifier \"of the Prodigy\" (Tier: 6) — Attribute }\n+14(13-16) to Intelligence\n{ Suffix Modifier \"of Regrowth\" (Tier: 2) — Life, Attack }\nGrants 4 Life per Enemy Hit",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": []
+   },
+   "id": "real-05",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Belts",
+   "base": "Ornate Belt",
+   "ilvl": 80,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Belts\nRarity: Rare\nCorpse Snare\nOrnate Belt\n--------\nRequires: Level 59\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n14(15-10)% reduced Charm Charges used\n{ Implicit Modifier — Charm }\nHas 2(1-3) Charm Slots\n--------\n{ Prefix Modifier \"Transformative\" (Tier: 4) }\n11(10-15)% increased Charm Effect Duration\n{ Prefix Modifier \"Fecund\" (Tier: 1) — Life }\n+161(150-174) to maximum Life\n{ Suffix Modifier \"of the Volcano\" (Tier: 3) — Elemental, Fire, Resistance }\n+32(31-35)% to Fire Resistance\n{ Suffix Modifier \"of the Titan\" (Tier: 2) — Attribute }\n+33(31-33) to Strength\n{ Suffix Modifier \"of Steel Skin\" (Tier: 6) }\n+94(73-97) to Stun Threshold",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": []
+   },
+   "id": "real-06",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Wands",
+   "base": "Withered Wand",
+   "ilvl": 82,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Wands\nRarity: Rare\nDoom Bite\nWithered Wand\n--------\nRequires: Level 90 (unmet), 125 (augmented) Int\n--------\nItem Level: 82\n--------\nGrants Skill: Level 20 Chaos Bolt\n--------\n{ Prefix Modifier \"Malignant\" (Tier: 4) — Damage, Chaos }\n71(65-74)% increased Chaos Damage\n{ Prefix Modifier \"Frostbound\" (Tier: 1) — Damage, Elemental, Cold }\nGain 28(28-30)% of Damage as Extra Cold Damage\n{ Suffix Modifier \"of the Hearth\" (Tier: 1) — Mana }\n22(18-22)% increased Mana Regeneration Rate\n15% increased Light Radius\n{ Suffix Modifier \"of the Apt\" (Tier: 4) }\n20% reduced Attribute Requirements",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 3,
+    "sin_reconocer": [
+     "71% increased Chaos Damage"
+    ]
+   },
+   "id": "real-07",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Crossbows",
+   "base": "Siege Crossbow",
+   "ilvl": 82,
+   "formato": "avanzado",
+   "marcas": [
+    "fractured",
+    "desecrated"
+   ],
+   "texto": "Item Class: Crossbows\nRarity: Rare\nDragon Core\nSiege Crossbow\n--------\nQuality: +29% (augmented)\nPhysical Damage: 414-1,043 (augmented)\nCritical Hit Chance: 5.00%\nAttacks per Second: 2.07 (augmented)\nReload Time: 0.60 (augmented)\n--------\nRequires: Level 79, 89 (unmet) Str, 89 Dex\n--------\nSockets: S S\n--------\nItem Level: 82\n--------\n36% increased Physical Damage (rune)\n--------\n{ Implicit Modifier }\nGrenade Skills Fire an additional Projectile\n--------\n{ Prefix Modifier \"Merciless\" (Tier: 1) — Damage, Physical, Attack }\n173(170-179)% increased Physical Damage\n{ Prefix Modifier \"Dictator's\" (Tier: 1) — Damage, Physical, Attack }\n78(75-79)% increased Physical Damage\n+175(175-200) to Accuracy Rating\n{ Prefix Modifier \"Flaring\" (Tier: 1) — Damage, Physical, Attack }\nAdds 54(37-55) to 94(63-94) Physical Damage (desecrated)\n{ Suffix Modifier \"of Infamy\" — Attack, Speed }\n25(23-25)% increased Attack Speed (fractured)\n{ Suffix Modifier \"of the Sniper\" (Tier: 1) }\n+7 to Level of all Projectile Skills\n{ Suffix Modifier \"of Bursting\" (Tier: 1) — Attack }\nLoads 2 additional bolts\n--------\nFractured Item",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 3,
+    "sin_reconocer": [
+     "Adds 54 to 94 Physical Damage",
+     "25% increased Attack Speed",
+     "+7 to Level of all Projectile Skills"
+    ]
+   },
+   "id": "real-08",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Bows",
+   "base": "Obliterator Bow",
+   "ilvl": 82,
+   "formato": "avanzado",
+   "marcas": [
+    "fractured",
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Bows\nRarity: Rare\nDread Nock\nObliterator Bow\n--------\nQuality: +20% (augmented)\nPhysical Damage: 208-385 (augmented)\nElemental Damage: 96-151 (fire), 10-228 (lightning)\nCritical Hit Chance: 9.88% (augmented)\nAttacks per Second: 1.10\n--------\nRequires: Level 78, 163 Dex\n--------\nSockets: S S\n--------\nItem Level: 82\n--------\nBow Attacks fire an additional Arrow (rune)\nGain 5% of Damage as Extra Damage of all Elements (rune)\n--------\n{ Implicit Modifier }\n50% reduced Projectile Range\n--------\n{ Fractured Prefix Modifier \"Merciless\" (Tier: 1) — Damage, Physical, Attack }\n179(170-179)% increased Physical Damage\n{ Prefix Modifier \"Carbonising\" (Tier: 1) — Damage, Elemental, Fire, Attack }\nAdds 96(88-101) to 151(133-154) Fire Damage\n{ Prefix Modifier \"Vapourising\" (Tier: 1) — Damage, Elemental, Lightning, Attack }\nAdds 10(1-12) to 228(202-234) Lightning Damage\n{ Suffix Modifier \"of Unmaking\" (Tier: 1) — Attack, Critical }\n+4.88(4.41-5)% to Critical Hit Chance\n{ Desecrated Suffix Modifier \"of Destruction\" (Tier: 1) — Damage, Attack, Critical }\n+24(23-25)% to Critical Damage Bonus\n{ Crafted Suffix Modifier \"of the Essence\" — Attack }\n+2 to Level of all Attack Skills\n--------\nFractured Item",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": [
+     "+4.88% to Critical Hit Chance"
+    ]
+   },
+   "id": "real-09",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Crossbows",
+   "base": "Desolate Crossbow",
+   "ilvl": 77,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Crossbows\nRarity: Rare\nEagle Core\nDesolate Crossbow\n--------\nPhysical Damage: 28-113\nElemental Damage: 9-9 (augmented), 2-38 (augmented)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.55\nReload Time: 1.00\n--------\nRequires: Level 75, 89 Str, 89 Dex\n--------\nItem Level: 77\n--------\n{ Implicit Modifier }\n16(15-25)% increased Cooldown Recovery Rate (implicit)\n--------\n{ Prefix Modifier \"Smouldering\" (Tier: 9) — Damage, Elemental, Fire, Attack }\nAdds 9(5-9) to 9(9-15) Fire Damage\n{ Prefix Modifier \"Snapping\" (Tier: 8) — Damage, Elemental, Lightning, Attack }\nAdds 2(1-3) to 38(28-40) Lightning Damage\n{ Suffix Modifier \"of the Parched\" (Tier: 4) — Mana, Physical, Attack }\nLeeches 5.49(5-5.9)% of Physical Damage as Mana\n{ Suffix Modifier \"of Devouring\" (Tier: 2) — Mana }\nGain 35(28-35) Mana per enemy killed",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": []
+   },
+   "id": "real-10",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Traps",
+   "base": "Hook Trap",
+   "ilvl": 82,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Traps\nRarity: Rare\nEmpyrean Contraption\nHook Trap\n--------\nQuality: +8% (augmented)\nPhysical Damage: 82-134 (augmented)\nLightning Damage: 6-118 (lightning)\nCritical Hit Chance: 10.00%\nAttacks per Second: 1.70\n--------\nRequires: Level 76, 87 Dex, 87 Int\n--------\nSockets: S S\n--------\nItem Level: 82\n--------\n{ Implicit Modifier }\nSnares targets Hit\n--------\nGrants Skill: Shrapnel Trap\n--------\n{ Prefix Modifier \"Shocking\" (Tier: 4) — Damage, Elemental, Lightning, Attack }\nAdds 6(1-8) to 118(117-149) Lightning Damage\n{ Prefix Modifier \"Conqueror's\" (Tier: 3) — Damage, Physical, Attack }\n59(55-64)% increased Physical Damage\n+126(124-149) to Accuracy Rating\n{ Prefix Modifier \"Burnished\" (Tier: 8) — Damage, Physical, Attack }\nAdds 8(5-8) to 11(9-14) Physical Damage\n{ Suffix Modifier \"of the Desperate\" (Tier: 1) — Mana, Physical, Attack }\nLeeches 8.21(8-8.9)% of Physical Damage as Mana\n{ Suffix Modifier \"of Siphoning\" (Tier: 3) — Mana }\nGain 21(21-27) Mana per enemy killed\n{ Suffix Modifier \"of Pyrotechnics\" (Tier: 1) }\n+5 to Level of all Trap Skills",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-11",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Crossbows",
+   "base": "Elegant Crossbow",
+   "ilvl": 81,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted",
+    "sanctified"
+   ],
+   "texto": "Item Class: Crossbows\nRarity: Rare\nGloom Core\nElegant Crossbow\n--------\nQuality: +20% (augmented)\nPhysical Damage: 37-148 (augmented)\nFire Damage: 373-601 (fire)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.65\nReload Time: 0.85\n--------\nRequires: Level 78, 89 Str, 89 Dex\n--------\nSockets: S S\n--------\nItem Level: 81\n--------\nForged by the Passion of Aldur (rune)\n40% increased Ignite Magnitude (rune)\n--------\n{ Implicit Modifier }\n35(20-30)% chance to Pierce an Enemy\n--------\n{ Prefix Modifier \"Carbonising\" (Tier: 1) — Damage, Elemental, Fire, Attack }\nAdds 174(135-156) to 260(205-236) Fire Damage\n{ Prefix Modifier \"Carbonising\" (Tier: 1) — Damage, Elemental, Fire, Attack }\nAdds 151(135-156) to 250(205-236) Fire Damage\n{ Prefix Modifier \"Incinerating\" (Tier: 4) — Damage, Elemental, Fire, Attack }\nAdds 48(56-70) to 91(84-107) Fire Damage\n{ Desecrated Suffix Modifier \"of Amanamu\" (Tier: 1) }\n8(5-10)% increased Spirit Reservation Efficiency of Skills\n{ Crafted Suffix Modifier \"of the Essence\" — Speed }\n20(20-25)% chance to gain Onslaught on Killing Hits with this Weapon\n{ Crafted Suffix Modifier \"of the Essence\" — Attack }\n+4(3) to Level of all Attack Skills\n--------\nSanctified",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 2,
+    "sin_reconocer": [
+     "Adds 174 to 260 Fire Damage",
+     "Adds 151 to 250 Fire Damage",
+     "Adds 48 to 91 Fire Damage",
+     "+4(3) to Level of all Attack Skills"
+    ]
+   },
+   "id": "real-12",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Belts",
+   "base": "Utility Belt",
+   "ilvl": 81,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Belts\nRarity: Rare\nGloom Lash\nUtility Belt\n--------\nRequires: Level 59\n--------\nItem Level: 81\n--------\n{ Implicit Modifier }\n20% of Flask Recovery applied Instantly\n{ Implicit Modifier — Charm }\nHas 1(1-3) Charm Slot\n--------\n{ Desecrated Prefix Modifier \"Kurgal's\" (Tier: 1) — Mana, Armour }\nGain 9(6-12)% of Maximum Mana as Armour\n{ Prefix Modifier \"Jagged\" (Tier: 1) — Damage, Physical }\n136(101-151) to 154(152-220) Physical Thorns damage\n{ Crafted Prefix Modifier \"Verisium\" }\n22(20-30)% increased Explicit Resistance Modifier magnitudes — Unscalable Value\n{ Suffix Modifier \"of the Maelstrom\" (Tier: 3) — Elemental, Lightning, Resistance — 22% Increased }\n+33(31-35)% to Lightning Resistance\n{ Suffix Modifier \"of the Furnace\" (Tier: 4) — Elemental, Fire, Resistance — 22% Increased }\n+29(26-30)% to Fire Resistance\n{ Suffix Modifier \"of Eviction\" (Tier: 4) — Chaos, Resistance — 22% Increased }\n+13(12-15)% to Chaos Resistance",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-13",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Boots",
+   "base": "Charmed Shoes",
+   "ilvl": 71,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Boots\nRarity: Rare\nGloom March\nCharmed Shoes\n--------\nQuality: +20% (augmented)\nEvasion Rating: 245 (augmented)\nEnergy Shield: 76 (augmented)\n--------\nRequires: Level 70, 51 Dex, 51 Int\n--------\nSockets: S\n--------\nItem Level: 71\n--------\n+18% to Fire Resistance (rune)\n--------\n{ Prefix Modifier \"Aqua\" (Tier: 4) — Mana }\n+77(65-79) to maximum Mana\n{ Prefix Modifier \"Rotund\" (Tier: 3) — Life }\n+108(100-119) to maximum Life\n{ Prefix Modifier \"Cherub's\" (Tier: 1) — Evasion, Energy Shield }\n+76(65-78) to Evasion Rating\n+24(22-25) to maximum Energy Shield\n{ Suffix Modifier \"of Convalescence\" (Tier: 2) — Life }\n17.8(13.1-18) Life Regeneration per second\n{ Suffix Modifier \"of Exile\" (Tier: 2) — Chaos, Resistance }\n+23(20-23)% to Chaos Resistance\n{ Suffix Modifier \"of the Savant\" (Tier: 2) — Attribute }\n+29(28-30) to Intelligence",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-14",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Rings",
+   "base": "Breach Ring",
+   "ilvl": 79,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Rings\nRarity: Rare\nGolem Finger\nBreach Ring\n--------\nRequires: Level 59\n--------\nItem Level: 79\n--------\n{ Implicit Modifier }\nMaximum Quality is 50(40)%\n--------\n{ Prefix Modifier \"Humming\" (Tier: 9) — Damage, Elemental, Lightning, Attack }\nAdds 1 to 5(4-6) Lightning damage to Attacks\n{ Prefix Modifier \"Gentian\" (Tier: 5) — Mana }\n+92(90-104) to maximum Mana\n{ Suffix Modifier \"of the Titan\" (Tier: 1) — Attribute }\n+31(31-33) to Strength\n{ Suffix Modifier \"of the Philosopher\" (Tier: 4) — Attribute }\n+24(21-24) to Intelligence\n{ Suffix Modifier \"of Euphoria\" (Tier: 2) — Mana }\n59(50-59)% increased Mana Regeneration Rate",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": []
+   },
+   "id": "real-15",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Crossbows",
+   "base": "Trarthan Cannon",
+   "ilvl": 71,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Crossbows\nRarity: Rare\nGrim Core\nTrarthan Cannon\n--------\nPhysical Damage: 79-170 (augmented)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.40\n--------\nRequires: Level 65, 72 (augmented) Str, 36 (augmented) Dex\n--------\nItem Level: 71\n--------\n{ Implicit Modifier }\nCannot load or fire Ammunition\n{ Implicit Modifier }\n33(25-35)% increased Cooldown Recovery Rate for Grenade Skills\n--------\n{ Prefix Modifier \"Precise\" (Tier: 10) — Attack }\n+30(11-32) to Accuracy Rating\n{ Prefix Modifier \"Razor-sharp\" (Tier: 3) — Damage, Physical, Attack }\nAdds 26(21-32) to 47(36-54) Physical Damage\n{ Suffix Modifier \"of the Skilled\" (Tier: 2) }\n30% reduced Attribute Requirements\n{ Suffix Modifier \"of the Sharpshooter\" (Tier: 3) }\n+3 to Level of all Projectile Skills",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": []
+   },
+   "id": "real-16",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Two Hand Swords",
+   "base": "Regalia Longsword",
+   "ilvl": 63,
+   "formato": "avanzado",
+   "marcas": [
+    "fractured"
+   ],
+   "texto": "Item Class: Two Hand Swords\nRarity: Rare\nGrim Saw\nRegalia Longsword\n--------\nQuality: +19% (augmented)\nPhysical Damage: 208-349 (augmented)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.45 (augmented)\n--------\nRequires: Level 58, 68 (unmet) Str, 48 Dex\n--------\nSockets: S S\n--------\nItem Level: 63\n--------\n32% increased Physical Damage (rune)\n--------\n{ Implicit Modifier }\nPurifies on Killing Blow\n--------\n{ Fractured Prefix Modifier \"Consistent\" (Tier: 5) — Attack }\n+155(124-167) to Accuracy Rating\n{ Prefix Modifier \"Bloodthirsty\" (Tier: 4) — Damage, Physical, Attack }\n125(110-134)% increased Physical Damage\n{ Prefix Modifier \"Burnished\" (Tier: 8) — Damage, Physical, Attack }\nAdds 5(5-8) to 10(9-14) Physical Damage\n{ Suffix Modifier \"of Renown\" (Tier: 5) — Attack, Speed }\n16(14-16)% increased Attack Speed\n{ Suffix Modifier \"of Rage\" (Tier: 4) — Damage, Attack, Critical }\n+14(14-16)% to Critical Damage Bonus\n{ Suffix Modifier \"of Vanquishing\" (Tier: 4) — Life }\nGain 37(29-40) Life per enemy killed\n--------\nFractured Item",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-17",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Body Armours",
+   "base": "Soldier Cuirass",
+   "ilvl": 80,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated"
+   ],
+   "texto": "Item Class: Body Armours\nRarity: Rare\nHate Pelt\nSoldier Cuirass\n--------\nQuality: +20% (augmented)\nArmour: 3075 (augmented)\n--------\nRequires: Level 65, 121 (unmet) Str\n--------\nSockets: S S S\n--------\nItem Level: 80\n--------\n54% increased Armour, Evasion and Energy Shield (rune)\n--------\n{ Prefix Modifier \"Impenetrable\" (Tier: 1) — Defences }\n103(101-110)% increased Armour\n{ Prefix Modifier \"Hardened\" (Tier: 1) — Defences }\n+70(70-86) to Armour\n41(39-42)% increased Armour\n{ Prefix Modifier \"Unmoving\" (Tier: 2) — Defences }\n+256(226-256) to Armour (desecrated)\n{ Suffix Modifier \"of the Titan\" (Tier: 1) — Attribute }\n+32(31-33) to Strength\n{ Suffix Modifier \"of Allaying\" (Tier: 3) — Physical, Ailment }\n48(50-46)% reduced Duration of Bleeding on You\n{ Suffix Modifier \"of the Essence\" (Tier: 1) }\nHits against you have 44(40-50)% reduced Critical Damage Bonus",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": [
+     "+70 to Armour / 41% increased Armour"
+    ]
+   },
+   "id": "real-18",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Bows",
+   "base": "Obliterator Bow",
+   "ilvl": 81,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Bows\nRarity: Rare\nHorror Bane\nObliterator Bow\n--------\nQuality: +20% (augmented)\nPhysical Damage: 266-499 (augmented)\nLightning Damage: 3-82 (lightning)\nCritical Hit Chance: 8.48% (augmented)\nAttacks per Second: 1.10\n--------\nRequires: Level 78, 163 Dex\n--------\nSockets: S S\n--------\nItem Level: 81\n--------\n38% increased Physical Damage (rune)\n--------\n{ Implicit Modifier }\n50% reduced Projectile Range\n--------\n{ Prefix Modifier \"Tyrannical\" (Tier: 2) — Damage, Physical, Attack }\n157(155-169)% increased Physical Damage\n{ Prefix Modifier \"Arcing\" (Tier: 5) — Damage, Elemental, Lightning, Attack }\nAdds 3(1-4) to 82(63-82) Lightning Damage\n{ Desecrated Prefix Modifier \"Gleaming\" (Tier: 5) — Damage, Physical, Attack }\nAdds 13(10-15) to 26(18-26) Physical Damage\n{ Suffix Modifier \"of the Phantom\" (Tier: 1) — Attribute }\n+31(31-33) to Dexterity\n{ Suffix Modifier \"of the Marksman\" (Tier: 2) }\n+3 to Level of all Projectile Skills\n{ Crafted Suffix Modifier \"of Calamity\" (Tier: 3) — Attack, Critical }\n+3.48(3.11-3.8)% to Critical Hit Chance",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Goo6i/khaloni-poe2",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": [
+     "+3.48% to Critical Hit Chance"
+    ]
+   },
+   "id": "real-19",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Spears",
+   "base": "Forked Spear",
+   "ilvl": 32,
+   "formato": "simple",
+   "marcas": [],
+   "texto": "Item Class: Spears\nRarity: Rare\nHypnotic Edge\nForked Spear\n--------\nQuality: +11% (augmented)\nPhysical Damage: 31-52 (augmented)\nElemental Damage: 2-4 (cold), 3-67 (lightning)\nCritical Hit Chance: 6.40% (augmented)\nAttacks per Second: 1.84 (augmented)\n--------\nRequires: Level 26, 20 Str, 48 Dex\n--------\nSockets: S\n--------\nItem Level: 32\n--------\nAdds 1 to 20 Lightning Damage (rune)\n--------\nGrants Skill: Spear Throw\n--------\nAdds 11 to 15 Physical Damage\nAdds 2 to 4 Cold Damage\nAdds 2 to 47 Lightning Damage\n+1.4% to Critical Hit Chance\n15% increased Attack Speed\nGrants 3 Life per Enemy Hit",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": [
+     "+1.4% to Critical Hit Chance"
+    ]
+   },
+   "id": "real-20",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Boots",
+   "base": "Sekhema Sandals",
+   "ilvl": 83,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Boots\nRarity: Rare\nInvasion Urge\nSekhema Sandals\n--------\nQuality: +21% (augmented)\nEnergy Shield: 153 (augmented)\n--------\nRequires: Level 80, 104 (augmented) Int\n--------\nSockets: S\n--------\nItem Level: 83\n--------\n18% increased Armour, Evasion and Energy Shield (rune)\n--------\n{ Prefix Modifier \"Hellion's\" (Tier: 1) — Speed }\n35% increased Movement Speed\n{ Desecrated Prefix Modifier \"Chalybeous\" (Tier: 1) — Mana }\n+113(105-124) to maximum Mana\n{ Prefix Modifier \"Djinn's\" (Tier: 2) }\n34(33-38)% increased Energy Shield\n+64(64-94) to Stun Threshold\n{ Suffix Modifier \"of Ephij\" (Tier: 1) — Elemental, Lightning, Resistance }\n+44(41-45)% to Lightning Resistance\n{ Suffix Modifier \"of the Tempest\" (Tier: 4) — Elemental, Lightning, Resistance }\n+29(26-30)% to Lightning Resistance\n{ Crafted Suffix Modifier \"of the Stars\" }\n+14(10-15) to Spirit",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/mttzzz/poe2-oracle",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-21",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Quarterstaves",
+   "base": "Slicing Quarterstaff",
+   "ilvl": 35,
+   "formato": "simple",
+   "marcas": [
+    "corrupted"
+   ],
+   "texto": "Item Class: Quarterstaves\nRarity: Rare\nKraken Pillar\nSlicing Quarterstaff\n--------\nQuality: +20% (augmented)\nPhysical Damage: 45-94 (augmented)\nElemental Damage: 14-21 (fire), 14-27 (cold), 1-46 (lightning)\nCritical Hit Chance: 10.00%\nAttacks per Second: 1.65 (augmented)\n--------\nRequires: Level 33, 60 Dex, 25 Int\n--------\nSockets: S S\n--------\nItem Level: 35\n--------\n7% increased Attack Speed (enchant)\n--------\n30% increased Physical Damage (rune)\n--------\nAdds 14 to 21 Fire Damage\nAdds 14 to 27 Cold Damage\nAdds 1 to 46 Lightning Damage\n11% increased Attack Speed\n+3 to Level of all Melee Skills\nLeeches 5.21% of Physical Damage as Life\n--------\nCorrupted",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "cabecera": "El ítem está corrupto y ya no admite crafteo."
+   },
+   "id": "real-22",
+   "aviso": "El ítem está corrupto: el lector debe rechazarlo."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Foci",
+   "base": "Oracular Focus",
+   "ilvl": 73,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Foci\nRarity: Rare\nLoath Spell\nOracular Focus\n--------\nEnergy Shield: 63 (augmented)\n--------\nRequires: Level 61, 86 Int\n--------\nItem Level: 73\n--------\n{ Prefix Modifier \"Scholar's\" (Tier: 3) }\n16(16-17)% more Spell Damage\n{ Prefix Modifier \"Serene\" (Tier: 5) — Mana, Energy Shield }\n16(14-20)% increased Energy Shield\n+10(9-16) to maximum Mana\n{ Suffix Modifier \"of Sortilege\" (Tier: 3) — Caster, Speed }\n21(19-21)% increased Cast Speed\n{ Suffix Modifier \"of the Maelstrom\" (Tier: 3) — Elemental, Lightning, Resistance }\n+35(31-35)% to Lightning Resistance\n{ Suffix Modifier \"of Fury\" (Tier: 2) — Caster, Critical }\n25(25-29)% increased Critical Spell Damage Bonus",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": []
+   },
+   "id": "real-23",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Boots",
+   "base": "Sekhema Sandals",
+   "ilvl": 82,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Boots\nRarity: Rare\nLoath Tread\nRuneforged Sekhema Sandals\n--------\nQuality: +20% (augmented)\nEnergy Shield: 203 (augmented)\nRunic Ward: 221 (augmented)\n--------\nRequires: Level 80, 108 Int\n--------\nSockets: S\n--------\nItem Level: 82\n--------\n18% increased Armour, Evasion and Energy Shield (rune)\n--------\n{ Prefix Modifier \"Cheetah's\" (Tier: 2) — Speed }\n30% increased Movement Speed\n{ Prefix Modifier \"Indomitable\" (Tier: 2) — Energy Shield }\n91(80-91)% increased Energy Shield\n{ Desecrated Prefix Modifier \"Pulsing\" (Tier: 2) — Energy Shield }\n+47(42-47) to maximum Energy Shield\n{ Suffix Modifier \"of Tzteosh\" (Tier: 1) — Elemental, Fire, Resistance }\n+42(41-45)% to Fire Resistance\n{ Suffix Modifier \"of the Thunderhead\" (Tier: 5) — Elemental, Lightning, Resistance }\n+21(21-25)% to Lightning Resistance\n{ Crafted Suffix Modifier \"of the Stars\" }\n+11(10-15) to Spirit",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-24",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Bows",
+   "base": "Obliterator Bow",
+   "ilvl": 81,
+   "formato": "avanzado",
+   "marcas": [
+    "fractured"
+   ],
+   "texto": "Item Class: Bows\nRarity: Rare\nMiracle Siege\nObliterator Bow\n--------\nQuality: +25% (augmented)\nPhysical Damage: 381-705 (augmented)\nCritical Hit Chance: 9.40% (augmented)\nAttacks per Second: 1.15\n--------\nRequires: Level 78, 163 (unmet) Dex\n--------\nSockets: S S\n--------\nItem Level: 81\n--------\n36% increased Physical Damage (rune)\n--------\n{ Implicit Modifier }\n50% reduced Projectile Range\n--------\n{ Prefix Modifier \"Flaring\" (Tier: 1) — Damage, Physical, Attack }\nAdds 32(26-39) to 59(44-66) Physical Damage (fractured)\n\n{ Prefix Modifier \"Bloodthirsty\" (Tier: 4) — Damage, Physical, Attack }\n134(110-134)% increased Physical Damage\n\n{ Prefix Modifier \"Champion's\" (Tier: 4) — Damage, Physical, Attack }\n54(45-54)% increased Physical Damage\n+113(98-123) to Accuracy Rating\n\n{ Suffix Modifier \"of the Essence\" — Speed }\n20(20-25)% chance to gain Onslaught on Killing Hits with this Weapon\n\n{ Suffix Modifier \"of the Essence\" — Attack }\n+3 to Level of all Attack Skills\n\n{ Suffix Modifier \"of Ruin\" (Tier: 2) — Attack, Critical }\n+4.4(3.81-4.4)% to Critical Hit Chance\n\n--------\nFractured Item",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": [
+     "+3 to Level of all Attack Skills",
+     "+4.4% to Critical Hit Chance"
+    ]
+   },
+   "id": "real-25",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Bows",
+   "base": "Obliterator Bow",
+   "ilvl": 80,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted",
+    "corrupted"
+   ],
+   "texto": "Item Class: Bows\nRarity: Rare\nOblivion Branch\nObliterator Bow\n--------\nQuality: +20% (augmented)\nPhysical Damage: 288-534 (augmented)\nFire Damage: 47-92 (fire)\nCritical Hit Chance: 8.45% (augmented)\nAttacks per Second: 1.27 (augmented)\n--------\nRequires: Level 78, 163 Dex\n--------\nSockets: S S S\n--------\nItem Level: 80\n--------\n38% increased Physical Damage (rune)\nBow Attacks fire an additional Arrow (rune)\n--------\n{ Implicit Modifier }\n50% reduced Projectile Range\n--------\n{ Prefix Modifier \"Cruel\" (Tier: 3) — Damage, Physical, Attack }\n151(135-154)% increased Physical Damage\n{ Desecrated Prefix Modifier \"Razor-sharp\" (Tier: 3) — Damage, Physical, Attack }\nAdds 21(16-24) to 39(28-42) Physical Damage\n{ Prefix Modifier \"Blasting\" (Tier: 3) — Damage, Elemental, Fire, Attack }\nAdds 47(47-59) to 92(74-97) Fire Damage\n{ Suffix Modifier \"of Renown\" (Tier: 2) — Attack, Speed }\n15(14-16)% increased Attack Speed\n{ Suffix Modifier \"of the Vampire\" (Tier: 1) — Life, Physical, Attack }\nLeeches 9.6(9-9.9)% of Physical Damage as Life\n{ Crafted Suffix Modifier \"of Calamity\" (Tier: 3) — Attack, Critical }\n+3.45(3.11-3.8)% to Critical Hit Chance\n--------\nCorrupted",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "cabecera": "El ítem está corrupto y ya no admite crafteo."
+   },
+   "id": "real-26",
+   "aviso": "El ítem está corrupto: el lector debe rechazarlo."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Helmets",
+   "base": "Kamasan Tiara",
+   "ilvl": 81,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Helmets\nRarity: Rare\nOblivion Guardian\nKamasan Tiara\n--------\nQuality: +24% (augmented)\nEnergy Shield: 203 (augmented)\n--------\nRequires: Level 75, 107 Int\n--------\nSockets: S S\n--------\nItem Level: 81\n--------\n{ Prefix Modifier \"Dazzling\" (Tier: 1) — Energy Shield }\n+61(61-73) to maximum Energy Shield\n{ Prefix Modifier \"Hunter's\" (Tier: 3) — Attack }\n+275(237-346) to Accuracy Rating\n{ Suffix Modifier \"of the Lightning\" (Tier: 2) — Elemental, Lightning, Resistance }\n+38(36-40)% to Lightning Resistance\n{ Suffix Modifier \"of the Virtuoso\" (Tier: 2) — Attribute }\n+33(31-33) to Intelligence\n{ Crafted Suffix Modifier \"of Archaeology\" (Tier: 1) }\n15(15-18)% increased Rarity of Items found\n{ Prefix Modifier \"Veiled\" }\nDesecrated Prefix",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": [
+     "Desecrated Prefix"
+    ]
+   },
+   "id": "real-27",
+   "aviso": "Mod sin revelar."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Bows",
+   "base": "Rider Bow",
+   "ilvl": 80,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Bows\nRarity: Rare\nOblivion Strike\nRider Bow\n--------\nPhysical Damage: 36-61\nElemental Damage: 27-36 (fire), 9-13 (cold), 5-82 (lightning)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.20\n--------\nRequires: Level 51, 103 (augmented) Dex\n--------\nItem Level: 80\n--------\n{ Prefix Modifier \"Shocking\" (Tier: 4) — Damage, Elemental, Lightning, Attack }\nAdds 5(1-5) to 82(62-89) Lightning Damage\n{ Prefix Modifier \"Scorching\" (Tier: 5) — Damage, Elemental, Fire, Attack }\nAdds 27(20-30) to 36(31-46) Fire Damage\n{ Prefix Modifier \"Icy\" (Tier: 8) — Damage, Elemental, Cold, Attack }\nAdds 9(6-9) to 13(10-15) Cold Damage\n{ Suffix Modifier \"of Radiance\" (Tier: 1) — Attack }\n+57(41-60) to Accuracy Rating\n15% increased Light Radius",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 2,
+    "sin_reconocer": [
+     "Adds 5 to 82 Lightning Damage",
+     "Adds 27 to 36 Fire Damage"
+    ]
+   },
+   "id": "real-28",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Rings",
+   "base": "Ruby Ring",
+   "ilvl": 81,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Rings\nRarity: Rare\nOblivion Turn\nRuby Ring\n--------\nRequires: Level 64\n--------\nItem Level: 81\n--------\n{ Implicit Modifier — Elemental, Fire, Resistance }\n+23(20-30)% to Fire Resistance (implicit)\n--------\n{ Prefix Modifier \"Dragon's\" (Tier: 1) }\n23(23-25)% increased Rarity of Items found\n{ Prefix Modifier \"Gentian\" (Tier: 5) — Mana }\n+104(90-104) to maximum Mana\n{ Suffix Modifier \"of Sortilege\" (Tier: 1) — Caster, Speed }\n21(21-24)% increased Cast Speed",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 1,
+    "sin_reconocer": [
+     "23% increased Rarity of Items found",
+     "21% increased Cast Speed"
+    ]
+   },
+   "id": "real-29",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Body Armours",
+   "base": "Sacramental Robe",
+   "ilvl": 79,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Body Armours\nRarity: Rare\nPain Guardian\nSacramental Robe\n--------\nQuality: +20% (augmented)\nEnergy Shield: 600 (augmented)\nRunic Ward: 30 (augmented)\n--------\nRequires: Level 75, 84 (augmented) Int\n--------\nSockets: S S\n--------\nItem Level: 79\n--------\n+25 to maximum Runic Ward (rune)\n18% increased Armour, Evasion and Energy Shield (rune)\n--------\n{ Implicit Modifier — Energy Shield }\n20(20-25)% increased Energy Shield Recharge Rate\n--------\n{ Desecrated Prefix Modifier \"Pope's\" (Tier: 1) — Life, Energy Shield }\n42(39-42)% increased Energy Shield\n+46(42-49) to maximum Life\n{ Prefix Modifier \"Archon's\" (Tier: 2) — Energy Shield }\n+24(21-25) to maximum Energy Shield\n37(33-38)% increased Energy Shield\n{ Prefix Modifier \"Scintillating\" (Tier: 3) — Energy Shield }\n+77(74-80) to maximum Energy Shield\n{ Suffix Modifier \"of the Starfish\" (Tier: 8) — Life }\n4.7(4.1-6) Life Regeneration per second\n{ Suffix Modifier \"of the Skilled\" (Tier: 2) }\n30% reduced Attribute Requirements\n{ Crafted Suffix Modifier \"of the Essence\" }\nHits against you have 43(40-50)% reduced Critical Damage Bonus",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-30",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Amulets",
+   "base": "Stellar Amulet",
+   "ilvl": 82,
+   "formato": "simple",
+   "marcas": [],
+   "texto": "Item Class: Amulets\nRarity: Rare\nPain Locket\nStellar Amulet\n--------\nRequires: Level 54\n--------\nItem Level: 82\n--------\n+5 to all Attributes (implicit)\n--------\n24% increased Armour\n+59 to maximum Mana\n+28% to Fire Resistance\n24.7 Life Regeneration per second",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Goo6i/khaloni-poe2",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": []
+   },
+   "id": "real-31",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Amulets",
+   "base": "Jade Amulet",
+   "ilvl": 79,
+   "formato": "avanzado",
+   "marcas": [
+    "fractured",
+    "desecrated",
+    "crafted"
+   ],
+   "texto": "Item Class: Amulets\nRarity: Rare\nRift Pendant\nJade Amulet\n--------\nRequires: Level 52\n--------\nItem Level: 79\n--------\n{ Implicit Modifier — Attribute }\n+15(10-15) to Dexterity\n--------\n{ Fractured Prefix Modifier \"Countess'\" (Tier: 1) }\n+49(47-50) to Spirit\n{ Prefix Modifier \"Shining\" (Tier: 10) — Energy Shield }\n+9(8-14) to maximum Energy Shield\n{ Suffix Modifier \"of Elation\" (Tier: 4) — Mana }\n38(30-39)% increased Mana Regeneration Rate\n{ Desecrated Suffix Modifier \"of Kurgal\" (Tier: 1) — Mana }\nRecover 2(2-3)% of maximum Mana on Kill\n{ Crafted Suffix Modifier \"of Archaeology\" (Tier: 1) }\n15(15-18)% increased Rarity of Items found\n--------\nFractured Item",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/mttzzz/poe2-oracle",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": []
+   },
+   "id": "real-32",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Rings",
+   "base": "Prismatic Ring",
+   "ilvl": 79,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Rings\nRarity: Rare\nRune Loop\nPrismatic Ring\n--------\nRequires: Level 45\n--------\nItem Level: 79\n--------\n{ Implicit Modifier — Elemental, Fire, Cold, Lightning, Resistance }\n+8(7-10)% to all Elemental Resistances\n--------\n{ Prefix Modifier \"Vaporous\" (Tier: 3) — Defences }\n+143(124-151) to Evasion Rating\n{ Suffix Modifier \"of the Wrestler\" (Tier: 7) — Attribute }\n+12(9-12) to Strength\n{ Suffix Modifier \"of Warmth\" (Tier: 3) — Mana }\n8(8-12)% increased Mana Regeneration Rate\n5% increased Light Radius\n{ Suffix Modifier \"of the Penguin\" (Tier: 7) — Elemental, Cold, Resistance }\n+15(11-15)% to Cold Resistance",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": []
+   },
+   "id": "real-33",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Sceptres",
+   "base": "Shrine Sceptre",
+   "ilvl": 79,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Sceptres\nRarity: Rare\nSkull Song\nShrine Sceptre\n--------\nSpirit: 152 (augmented)\n--------\nRequires: Level 72, 39 Str, 98 Int\n--------\nSockets: S\n--------\nItem Level: 79\n--------\nGrants Skill: Level 17 Purity of Lightning\n--------\n{ Prefix Modifier \"Duke's\" (Tier: 3) }\n52(51-55)% increased Spirit\n{ Prefix Modifier \"Arcing\" (Tier: 4) — Damage, Elemental, Lightning, Attack }\nAllies in your Presence deal 2(1-2) to 34(33-40) added Attack Lightning Damage\n{ Prefix Modifier \"Opalescent\" (Tier: 5) — Mana }\n+83(80-89) to maximum Mana\n{ Suffix Modifier \"of Excitement\" (Tier: 6) — Mana }\n18(10-19)% increased Mana Regeneration Rate\n{ Suffix Modifier \"of the Tutor\" (Tier: 5) — Life, Minion }\nMinions have 28(26-30)% increased maximum Life\n{ Suffix Modifier \"of the Sage\" (Tier: 3) — Attribute }\n+27(25-27) to Intelligence",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-34",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Crossbows",
+   "base": "Gemini Crossbow",
+   "ilvl": 80,
+   "formato": "avanzado",
+   "marcas": [
+    "fractured",
+    "desecrated",
+    "corrupted"
+   ],
+   "texto": "Item Class: Crossbows\nRarity: Rare\nStorm Core\nGemini Crossbow\n--------\nQuality: +20% (augmented)\nPhysical Damage: 74-231 (augmented)\nLightning Damage: 10-273 (lightning)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.89 (augmented)\nReload Time: 0.93 (augmented)\n--------\nRequires: Level 78, 89 Str, 89 Dex\n--------\nSockets: S S\n--------\nItem Level: 80\n--------\n45% increased Elemental Damage with Attacks (enchant)\n--------\n18% increased Physical Damage (rune)\nGain 30 Mana per enemy killed (rune)\n--------\n{ Implicit Modifier — Attack }\nLoads an additional bolt\n--------\nGrants Skill: Level 18 Cackling Companions\n--------\n{ Fractured Prefix Modifier \"Electrocuting\" (Tier: 2) — Damage, Elemental, Lightning, Attack }\nAdds 10(1-16) to 273(239-300) Lightning Damage\n{ Prefix Modifier \"Razor-sharp\" (Tier: 3) — Damage, Physical, Attack }\nAdds 24(23-35) to 51(39-59) Physical Damage\n{ Prefix Modifier \"Overpowering\" (Tier: 2) — Damage, Elemental, Attack }\n109(100-119)% increased Elemental Damage with Attacks\n{ Suffix Modifier \"of the Drought\" (Tier: 1) — Mana, Physical, Attack }\nLeeches 7.59(7-7.9)% of Physical Damage as Mana\n{ Desecrated Suffix Modifier \"of Siphoning\" (Tier: 3) — Mana }\nGain 21(21-27) Mana per enemy killed\n{ Suffix Modifier \"of Acclaim\" (Tier: 1) — Attack, Speed }\n18(17-19)% increased Attack Speed\n--------\nCorrupted\n--------\nFractured Item",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Kvan7/Exiled-Exchange-2",
+   "lector": {
+    "cabecera": "El ítem está corrupto y ya no admite crafteo."
+   },
+   "id": "real-35",
+   "aviso": "El ítem está corrupto: el lector debe rechazarlo."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Daggers",
+   "base": "Ritual Dagger",
+   "ilvl": 80,
+   "formato": "avanzado",
+   "marcas": [
+    "desecrated",
+    "corrupted"
+   ],
+   "texto": "Item Class: Daggers\nRarity: Rare\nTorment Slicer\nRitual Dagger\n--------\nPhysical Damage: 35-92 (augmented)\nElemental Damage: 54-94 (fire), 25-36 (cold)\nCritical Hit Chance: 16.00%\nAttacks per Second: 1.92 (augmented)\n--------\nRequires: Level 78, 80 (augmented) Dex, 64 (augmented) Int\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\nAmbushing Hits with this Weapon inflict Corrupted Blood on\nHit equal to 23(21-37)% of Damage dealt\n--------\n{ Desecrated Prefix Modifier \"Frozen\" (Tier: 5) — Damage, Elemental, Cold, Attack }\nAdds 25(22-29) to 36(34-44) Cold Damage\n{ Desecrated Prefix Modifier \"Emperor's\" (Tier: 2) — Damage, Physical, Attack }\n73(65-74)% increased Physical Damage\n+161(150-174) to Accuracy Rating\n{ Desecrated Prefix Modifier \"Blasting\" (Tier: 3) — Damage, Elemental, Fire, Attack }\nAdds 54(47-59) to 94(74-97) Fire Damage\n{ Desecrated Suffix Modifier \"of Mastery\" (Tier: 6) — Attack, Speed }\n13(11-13)% increased Attack Speed\n{ Desecrated Suffix Modifier \"of the Parched\" (Tier: 4) — Mana, Physical, Attack }\nLeeches 5.36(5-5.9)% of Physical Damage as Mana\n{ Desecrated Suffix Modifier \"of the Apt\" (Tier: 4) }\n20% reduced Attribute Requirements\n--------\nCorrupted",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "cabecera": "El ítem está corrupto y ya no admite crafteo."
+   },
+   "id": "real-36",
+   "aviso": "El ítem está corrupto: el lector debe rechazarlo."
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Boots",
+   "base": "Bastion Sabatons",
+   "ilvl": 66,
+   "formato": "simple",
+   "marcas": [
+    "desecrated"
+   ],
+   "texto": "Item Class: Boots\nRarity: Rare\nVictory Hoof\nBastion Sabatons\n--------\nQuality: +20% (augmented)\nArmour: 149 (augmented)\nEvasion Rating: 118 (augmented)\n--------\nRequires: Level 59, 44 Str, 44 Dex\n--------\nSockets: S\n--------\nItem Level: 66\n--------\n+14% to Fire Resistance (rune)\n--------\n25% increased Movement Speed\n+83 to maximum Life\n+20% to Fire Resistance\n+22% to Cold Resistance\n+34% to Lightning Resistance\n+32 to Armour (desecrated)\n+14 to Evasion Rating (desecrated)",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/Sidekick-Poe/Sidekick",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-37",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Gloves",
+   "base": "Utility Wraps",
+   "ilvl": 71,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Gloves\nRarity: Rare\nVortex Grip\nUtility Wraps\n--------\nQuality: +20% (augmented)\nEvasion Rating: 402 (augmented)\nEnergy Shield: 127 (augmented)\n--------\nRequires: Level 61, 42 Dex, 42 Int\n--------\nSockets: S\n--------\nItem Level: 71\n--------\n+18% to Lightning Resistance (rune)\n--------\n{ Prefix Modifier \"Minstrel's\" (Tier: 2) — Life, Evasion, Energy Shield }\n37(33-38)% increased Evasion and Energy Shield\n+36(33-41) to maximum Life\n{ Prefix Modifier \"Unreal\" (Tier: 2) — Evasion, Energy Shield }\n88(80-91)% increased Evasion and Energy Shield\n{ Prefix Modifier \"Cherub's\" (Tier: 1) — Evasion, Energy Shield }\n+72(65-78) to Evasion Rating\n+23(22-25) to maximum Energy Shield\n{ Suffix Modifier \"of the Kiln\" (Tier: 5) — Elemental, Fire, Resistance }\n+24(21-25)% to Fire Resistance\n{ Suffix Modifier \"of Raiding\" (Tier: 2) }\n12(11-14)% increased Rarity of Items found\n{ Suffix Modifier \"of the Parched\" (Tier: 4) — Mana, Physical, Attack }\nLeech 5.88(5-5.9)% of Physical Attack Damage as Mana",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-38",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Boots",
+   "base": "Apostle Leggings",
+   "ilvl": 82,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Boots\nRarity: Rare\nWoe Pace\nApostle Leggings\n--------\nQuality: +20% (augmented)\nArmour: 220 (augmented)\nEnergy Shield: 61 (augmented)\n--------\nRequires: Level 70, 47 (augmented) Str, 47 (augmented) Int\n--------\nSockets: S\n--------\nItem Level: 82\n--------\n5% increased Movement Speed (rune)\n--------\n{ Prefix Modifier \"Athlete's\" (Tier: 1) — Life }\n+154(140-159) to maximum Life\n{ Prefix Modifier \"Hellion's\" (Tier: 1) — Speed }\n35% increased Movement Speed\n{ Prefix Modifier \"Warden's\" (Tier: 2) }\n37(33-38)% increased Armour and Energy Shield\n+68(64-94) to Stun Threshold\n{ Suffix Modifier \"of Expulsion\" (Tier: 3) — Chaos, Resistance }\n+19(16-19)% to Chaos Resistance\n{ Suffix Modifier \"of the Ice\" (Tier: 2) — Elemental, Cold, Resistance }\n+36(36-40)% to Cold Resistance\n{ Suffix Modifier \"of Ephij\" (Tier: 1) — Elemental, Lightning, Resistance }\n+41(41-45)% to Lightning Resistance",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-39",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": "Traps",
+   "base": "Snare Trap",
+   "ilvl": 53,
+   "formato": "avanzado",
+   "marcas": [],
+   "texto": "Item Class: Traps\nRarity: Rare\nYou cannot use this item. Its stats will be ignored\n--------\nDread Tool\nSnare Trap\n--------\nPhysical Damage: 78-136 (augmented)\nCold Damage: 6-9 (cold)\nCritical Hit Chance: 12.00% (augmented)\nAttacks per Second: 1.70\n--------\nRequires: Level 45, 33 (augmented) Dex, 33 (augmented) Int\n--------\nSockets: S S\n--------\nItem Level: 53\n--------\n34% increased Physical Damage (rune)\n--------\n{ Implicit Modifier }\nSnares targets Hit\n--------\nGrants Skill: Shrapnel Trap\n--------\n{ Prefix Modifier \"Honed\" (Tier: 6) — Damage, Physical, Attack }\nAdds 14(10-16) to 26(18-28) Physical Damage\n{ Prefix Modifier \"Serrated\" (Tier: 7) — Damage, Physical, Attack }\n52(50-64)% increased Physical Damage\n{ Prefix Modifier \"Chilled\" (Tier: 9) — Damage, Elemental, Cold, Attack }\nAdds 6(5-8) to 9(8-13) Cold Damage\n{ Suffix Modifier \"of the Lynx\" (Tier: 7) — Attribute }\n+12(9-12) to Dexterity\n{ Suffix Modifier \"of the Talented\" (Tier: 3) }\n25% reduced Attribute Requirements\n{ Suffix Modifier \"of Havoc\" (Tier: 5) — Attack, Critical }\n20(17-26)% increased Critical Hit Chance",
+   "texto_reconstruido": false,
+   "fuente": "https://github.com/zahduk/guia-do-exilado",
+   "lector": {
+    "cabecera": "No reconozco la base de ese ítem. Los frascos y los charms no están incluidos."
+   },
+   "id": "real-40",
+   "aviso": "Aviso del juego antes del nombre: hoy el lector no reconoce la base."
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Slipstrike Vest",
+   "ilvl": 79,
+   "formato": "api-trade",
+   "marcas": [
+    "fractured"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nSlipstrike Vest\n--------\nItem Level: 79\n--------\n47% reduced Duration of Bleeding on You (fractured)\n+286 to Evasion Rating\n116% increased Evasion Rating\n+12% to Chaos Resistance\nGain Deflection Rating equal to 19% of Evasion Rating",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "47% reduced Duration of Bleeding on You",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "of Allaying",
+       "tier": "S3",
+       "nivel": 50,
+       "rangos": [
+        [
+         "-50",
+         "-46"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+286 to Evasion Rating",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Antelope's",
+       "tier": "P1",
+       "nivel": 78,
+       "rangos": [
+        [
+         "71",
+         "90"
+        ]
+       ]
+      },
+      {
+       "nombre": "Adroit",
+       "tier": "P3",
+       "nivel": 65,
+       "rangos": [
+        [
+         "208",
+         "234"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "116% increased Evasion Rating",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Antelope's",
+       "tier": "P1",
+       "nivel": 78,
+       "rangos": [
+        [
+         "39",
+         "42"
+        ]
+       ]
+      },
+      {
+       "nombre": "Phantasm's",
+       "tier": "P4",
+       "nivel": 54,
+       "rangos": [
+        [
+         "68",
+         "79"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+12% to Chaos Resistance",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Eviction",
+       "tier": "S4",
+       "nivel": 44,
+       "rangos": [
+        [
+         "12",
+         "15"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Gain Deflection Rating equal to 19% of Evasion Rating",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Diversion",
+       "tier": "S3",
+       "nivel": 48,
+       "rangos": [
+        [
+         "18",
+         "20"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": [
+     "116% increased Evasion Rating"
+    ]
+   },
+   "id": "real-41",
+   "aviso": "Hay mods sin correspondencia en los datos de 1.0.1. Probable ítem de una versión anterior, o con magnitud alterada."
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Vaal Mitts",
+   "ilvl": 78,
+   "formato": "api-trade",
+   "marcas": [
+    "fractured"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nVaal Mitts\n--------\nItem Level: 78\n--------\n+176 to Armour (fractured)\nAdds 27 to 41 Fire damage to Attacks\n+147 to maximum Life\n+31 to Dexterity\n+29% to Fire Resistance\nGain 30 Mana per enemy killed",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "+176 to Armour",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "Encased",
+       "tier": "P1",
+       "nivel": 54,
+       "rangos": [
+        [
+         "160",
+         "190"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Adds 27 to 41 Fire damage to Attacks",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Cremating",
+       "tier": "P1",
+       "nivel": 75,
+       "rangos": [
+        [
+         "25",
+         "29"
+        ],
+        [
+         "37",
+         "45"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+147 to maximum Life",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Athlete's",
+       "tier": "P1",
+       "nivel": 60,
+       "rangos": [
+        [
+         "140",
+         "159"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+31 to Dexterity",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Phantom",
+       "tier": "S2",
+       "nivel": 74,
+       "rangos": [
+        [
+         "31",
+         "33"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+29% to Fire Resistance",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Furnace",
+       "tier": "S4",
+       "nivel": 48,
+       "rangos": [
+        [
+         "26",
+         "30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Gain 30 Mana per enemy killed",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Devouring",
+       "tier": "S2",
+       "nivel": 67,
+       "rangos": [
+        [
+         "28",
+         "35"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-42",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Maji Talisman",
+   "ilvl": 81,
+   "formato": "api-trade",
+   "marcas": [
+    "fractured"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nMaji Talisman\n--------\nItem Level: 81\n--------\n+9 to Maximum Rage (implicit)\n--------\nStrikes deal Splash Damage (fractured)\n95% increased Physical Damage\nAdds 87 to 125 Fire Damage\nAdds 11 to 245 Lightning Damage\n+3 to Level of all Melee Skills\n+29 to Strength",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "Strikes deal Splash Damage",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "of Blood",
+       "tier": "S1",
+       "nivel": 65,
+       "rangos": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "95% increased Physical Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Vicious",
+       "tier": "P5",
+       "nivel": 33,
+       "rangos": [
+        [
+         "85",
+         "109"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Adds 87 to 125 Fire Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Blasting",
+       "tier": "P3",
+       "nivel": 65,
+       "rangos": [
+        [
+         "67",
+         "89"
+        ],
+        [
+         "102",
+         "137"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Adds 11 to 245 Lightning Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Electrocuting",
+       "tier": "P2",
+       "nivel": 75,
+       "rangos": [
+        [
+         "1",
+         "15"
+        ],
+        [
+         "219",
+         "275"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+3 to Level of all Melee Skills",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Conflict",
+       "tier": "S3",
+       "nivel": 36,
+       "rangos": [
+        [
+         "3",
+         "3"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+29 to Strength",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Leviathan",
+       "tier": "S2",
+       "nivel": 66,
+       "rangos": [
+        [
+         "28",
+         "30"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 5,
+    "sin_reconocer": []
+   },
+   "id": "real-43",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Masterwork Trap",
+   "ilvl": 84,
+   "formato": "api-trade",
+   "marcas": [
+    "crafted",
+    "desecrated",
+    "fractured"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nMasterwork Trap\n--------\nItem Level: 84\n--------\n+1 to Trap Limit (implicit)\n--------\n45% increased Physical Damage (fractured)\nAdds 5 to 121 Lightning Damage (fractured)\n+116 to Accuracy Rating (fractured)\n+5 to Level of all Trap Skills\nLeeches 6.16% of Physical Damage as Mana\n15% of Skill Mana Costs Converted to Life Costs (desecrated)\nAdds 30 to 46 Physical Damage (crafted)",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "45% increased Physical Damage",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "Champion's",
+       "tier": "P4",
+       "nivel": 54,
+       "rangos": [
+        [
+         "45",
+         "54"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Adds 5 to 121 Lightning Damage",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "Shocking",
+       "tier": "P4",
+       "nivel": 60,
+       "rangos": [
+        [
+         "1",
+         "8"
+        ],
+        [
+         "117",
+         "149"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+116 to Accuracy Rating",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "Champion's",
+       "tier": "P4",
+       "nivel": 54,
+       "rangos": [
+        [
+         "98",
+         "123"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+5 to Level of all Trap Skills",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Pyrotechnics",
+       "tier": "S1",
+       "nivel": 81,
+       "rangos": [
+        [
+         "5",
+         "5"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Leeches 6.16% of Physical Damage as Mana",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Arid",
+       "tier": "S3",
+       "nivel": 38,
+       "rangos": [
+        [
+         "6",
+         "6.9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "15% of Skill Mana Costs Converted to Life Costs",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "of Ulaman",
+       "tier": "S1",
+       "nivel": 65,
+       "rangos": [
+        [
+         "15",
+         "20"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Adds 30 to 46 Physical Damage",
+     "marca": "crafted",
+     "afijos": [
+      {
+       "nombre": "Razor-sharp",
+       "tier": "P3",
+       "nivel": 60,
+       "rangos": [
+        [
+         "21",
+         "32"
+        ],
+        [
+         "36",
+         "54"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-44",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Rending Staff",
+   "ilvl": 82,
+   "formato": "api-trade",
+   "marcas": [
+    "desecrated"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nRending Staff\n--------\nItem Level: 82\n--------\nGain 54% of Damage as Extra Cold Damage\n30% reduced Attribute Requirements\n+4 to Level of all Chaos Spell Skills\n40% increased Cast Speed\n83% increased Mana Regeneration Rate\n22% more Spell Damage (desecrated)\n+65 to maximum Mana (desecrated)",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "Gain 54% of Damage as Extra Cold Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Ruthless",
+       "tier": "P2",
+       "nivel": 60,
+       "rangos": [
+        [
+         "49",
+         "54"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "30% reduced Attribute Requirements",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Skilled",
+       "tier": "S2",
+       "nivel": 52,
+       "rangos": [
+        [
+         "-30",
+         "-30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+4 to Level of all Chaos Spell Skills",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Annihilating",
+       "tier": "P2",
+       "nivel": 55,
+       "rangos": [
+        [
+         "4",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "40% increased Cast Speed",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Prestidigitation",
+       "tier": "S2",
+       "nivel": 70,
+       "rangos": [
+        [
+         "38",
+         "42"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "83% increased Mana Regeneration Rate",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Euphoria",
+       "tier": "S2",
+       "nivel": 55,
+       "rangos": [
+        [
+         "75",
+         "89"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "22% more Spell Damage",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "Warlock's",
+       "tier": "P4",
+       "nivel": 38,
+       "rangos": [
+        [
+         "22",
+         "25"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+65 to maximum Mana",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "Warlock's",
+       "tier": "P4",
+       "nivel": 38,
+       "rangos": [
+        [
+         "57",
+         "66"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-45",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Ritual Dagger",
+   "ilvl": 81,
+   "formato": "api-trade",
+   "marcas": [
+    "crafted",
+    "desecrated",
+    "fractured"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nRitual Dagger\n--------\nItem Level: 81\n--------\nAmbushing Hits with this Weapon inflict Corrupted Blood on\nHit equal to 34% of Damage dealt (implicit)\n--------\n30% reduced Attribute Requirements (fractured)\nAmbushing Hits inflict Corrupted Blood equal to 45% of Damage (fractured)\n147% increased Physical Damage\nAdds 52 to 73 Cold Damage\n41% increased Critical Hit Chance (desecrated)\nAdds 22 to 28 Physical Damage (crafted)",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "30% reduced Attribute Requirements",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "of the Skilled",
+       "tier": "S2",
+       "nivel": 52,
+       "rangos": [
+        [
+         "-30",
+         "-30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Ambushing Hits inflict Corrupted Blood equal to 45% of Damage",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "of Blood",
+       "tier": "S1",
+       "nivel": 65,
+       "rangos": [
+        [
+         "30",
+         "50"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "147% increased Physical Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Cruel",
+       "tier": "P3",
+       "nivel": 60,
+       "rangos": [
+        [
+         "135",
+         "154"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Adds 52 to 73 Cold Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Polar",
+       "tier": "P3",
+       "nivel": 65,
+       "rangos": [
+        [
+         "40",
+         "53"
+        ],
+        [
+         "62",
+         "80"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "41% increased Critical Hit Chance",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "of Calamity",
+       "tier": "S3",
+       "nivel": 44,
+       "rangos": [
+        [
+         "37",
+         "46"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Adds 22 to 28 Physical Damage",
+     "marca": "crafted",
+     "afijos": [
+      {
+       "nombre": "Razor-sharp",
+       "tier": "P3",
+       "nivel": 60,
+       "rangos": [
+        [
+         "16",
+         "24"
+        ],
+        [
+         "28",
+         "42"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-46",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Grand Bracers",
+   "ilvl": 81,
+   "formato": "api-trade",
+   "marcas": [
+    "desecrated",
+    "fractured",
+    "corrupted"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nGrand Bracers\n--------\nItem Level: 81\n--------\n24% increased Projectile Speed (fractured)\n+15 to Strength and Intelligence (desecrated)\n+103 to maximum Life\n+1 to Level of all Projectile Skills\n40% increased Projectile Damage\nProjectiles have 73% chance for an additional Projectile when Forking\n--------\nCorrupted",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "24% increased Projectile Speed",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "Kolr's",
+       "tier": "P2",
+       "nivel": 65,
+       "rangos": [
+        [
+         "21",
+         "30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+15 to Strength and Intelligence",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "of Amanamu",
+       "tier": "S1",
+       "nivel": 65,
+       "rangos": [
+        [
+         "9",
+         "15"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+103 to maximum Life",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Rotund",
+       "tier": "P3",
+       "nivel": 46,
+       "rangos": [
+        [
+         "100",
+         "119"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+1 to Level of all Projectile Skills",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Hunt",
+       "tier": "S2",
+       "nivel": 45,
+       "rangos": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "40% increased Projectile Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Kolr's",
+       "tier": "P1",
+       "nivel": 75,
+       "rangos": [
+        [
+         "31",
+         "40"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Projectiles have 73% chance for an additional Projectile when Forking",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Hunt",
+       "tier": "S1",
+       "nivel": 75,
+       "rangos": [
+        [
+         "51",
+         "100"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "cabecera": "El ítem está corrupto y ya no admite crafteo."
+   },
+   "id": "real-47",
+   "aviso": "El ítem está corrupto: el lector debe rechazarlo."
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Sinister Quarterstaff",
+   "ilvl": 78,
+   "formato": "api-trade",
+   "marcas": [
+    "crafted",
+    "desecrated",
+    "fractured",
+    "corrupted"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nSinister Quarterstaff\n--------\nItem Level: 78\n--------\n+174 to Accuracy Rating (fractured)\n+33 to Dexterity (fractured)\n115% increased Elemental Damage with Attacks\n+4 to Level of all Melee Skills\n99% increased Lightning Damage (desecrated)\n18% increased Magnitude of Shock you inflict (desecrated)\n24% increased Attack Speed (crafted)\n--------\nCorrupted",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "+174 to Accuracy Rating",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "Steady",
+       "tier": "P4",
+       "nivel": 48,
+       "rangos": [
+        [
+         "168",
+         "236"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+33 to Dexterity",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "of the Phantom",
+       "tier": "S1",
+       "nivel": 74,
+       "rangos": [
+        [
+         "31",
+         "33"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "115% increased Elemental Damage with Attacks",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Overpowering",
+       "tier": "P2",
+       "nivel": 60,
+       "rangos": [
+        [
+         "100",
+         "119"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+4 to Level of all Melee Skills",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Battle",
+       "tier": "S2",
+       "nivel": 55,
+       "rangos": [
+        [
+         "4",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "99% increased Lightning Damage",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "Ulaman's",
+       "tier": "P1",
+       "nivel": 65,
+       "rangos": [
+        [
+         "86",
+         "99"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "18% increased Magnitude of Shock you inflict",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "Ulaman's",
+       "tier": "P1",
+       "nivel": 65,
+       "rangos": [
+        [
+         "14",
+         "23"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "24% increased Attack Speed",
+     "marca": "crafted",
+     "afijos": [
+      {
+       "nombre": "of Infamy",
+       "tier": "S2",
+       "nivel": 60,
+       "rangos": [
+        [
+         "23",
+         "25"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "cabecera": "El ítem está corrupto y ya no admite crafteo."
+   },
+   "id": "real-48",
+   "aviso": "El ítem está corrupto: el lector debe rechazarlo."
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Bloodstone Amulet",
+   "ilvl": 81,
+   "formato": "api-trade",
+   "marcas": [],
+   "texto": "Rarity: Rare\nTest Item\nBloodstone Amulet\n--------\nItem Level: 81\n--------\n+33 to maximum Life (implicit)\n--------\n48% increased Armour\n27% increased maximum Energy Shield\n38% increased Critical Damage Bonus\n+28% to Cold Resistance",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "48% increased Armour",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Impregnable",
+       "tier": "P1",
+       "nivel": 75,
+       "rangos": [
+        [
+         "45",
+         "50"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "27% increased maximum Energy Shield",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Fearless",
+       "tier": "P4",
+       "nivel": 46,
+       "rangos": [
+        [
+         "27",
+         "32"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "38% increased Critical Damage Bonus",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Destruction",
+       "tier": "S1",
+       "nivel": 74,
+       "rangos": [
+        [
+         "35",
+         "39"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+28% to Cold Resistance",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Walrus",
+       "tier": "S4",
+       "nivel": 50,
+       "rangos": [
+        [
+         "26",
+         "30"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 4,
+    "sin_reconocer": []
+   },
+   "id": "real-49",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Gold Ring",
+   "ilvl": 81,
+   "formato": "api-trade",
+   "marcas": [],
+   "texto": "Rarity: Rare\nTest Item\nGold Ring\n--------\nItem Level: 81\n--------\n14% increased Rarity of Items found (implicit)\n--------\nAdds 23 to 35 Cold damage to Attacks\n+163 to maximum Mana\n+33 to Strength",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "Adds 23 to 35 Cold damage to Attacks",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Entombing",
+       "tier": "P1",
+       "nivel": 75,
+       "rangos": [
+        [
+         "21",
+         "24"
+        ],
+        [
+         "32",
+         "37"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+163 to maximum Mana",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Blue",
+       "tier": "P2",
+       "nivel": 70,
+       "rangos": [
+        [
+         "150",
+         "164"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+33 to Strength",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Titan",
+       "tier": "S1",
+       "nivel": 74,
+       "rangos": [
+        [
+         "31",
+         "33"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 3,
+    "sin_reconocer": []
+   },
+   "id": "real-50",
+   "aviso": null
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Stalking Bracers",
+   "ilvl": 82,
+   "formato": "api-trade",
+   "marcas": [
+    "desecrated",
+    "fractured",
+    "corrupted"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nRuneforged Stalking Bracers\n--------\nItem Level: 82\n--------\n+25% to Cold Resistance (fractured)\n28% increased Projectile Speed\n+1 to Level of all Melee Skills\n+26% to Lightning Resistance\n32% increased Projectile Damage\n33% increased Evasion Rating (desecrated)\n+36 to maximum Life (desecrated)\n--------\nCorrupted",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "+25% to Cold Resistance",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "of the Yeti",
+       "tier": "S5",
+       "nivel": 38,
+       "rangos": [
+        [
+         "21",
+         "25"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "28% increased Projectile Speed",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Kolr's",
+       "tier": "P2",
+       "nivel": 65,
+       "rangos": [
+        [
+         "21",
+         "30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+1 to Level of all Melee Skills",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Combat",
+       "tier": "S2",
+       "nivel": 5,
+       "rangos": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+26% to Lightning Resistance",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Tempest",
+       "tier": "S4",
+       "nivel": 49,
+       "rangos": [
+        [
+         "26",
+         "30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "32% increased Projectile Damage",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Kolr's",
+       "tier": "P1",
+       "nivel": 75,
+       "rangos": [
+        [
+         "31",
+         "40"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "33% increased Evasion Rating",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "Ibex's",
+       "tier": "P2",
+       "nivel": 60,
+       "rangos": [
+        [
+         "33",
+         "38"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+36 to maximum Life",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "Ibex's",
+       "tier": "P2",
+       "nivel": 60,
+       "rangos": [
+        [
+         "33",
+         "41"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "cabecera": "El ítem está corrupto y ya no admite crafteo."
+   },
+   "id": "real-51",
+   "aviso": "El ítem está corrupto: el lector debe rechazarlo."
+  },
+  {
+   "rareza": "Rare",
+   "clase": null,
+   "base": "Vaal Greaves",
+   "ilvl": 82,
+   "formato": "api-trade",
+   "marcas": [
+    "desecrated",
+    "fractured"
+   ],
+   "texto": "Rarity: Rare\nTest Item\nVaal Greaves\n--------\nItem Level: 82\n--------\n30% reduced Attribute Requirements (fractured)\n30% increased Movement Speed\n+119 to Armour\n+38% to Fire Resistance\n+23% to Cold Resistance\n+109 to maximum Life (desecrated)",
+   "texto_reconstruido": true,
+   "mods": [
+    {
+     "texto": "30% reduced Attribute Requirements",
+     "marca": "fractured",
+     "afijos": [
+      {
+       "nombre": "of the Skilled",
+       "tier": "S2",
+       "nivel": 52,
+       "rangos": [
+        [
+         "-30",
+         "-30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "30% increased Movement Speed",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Cheetah's",
+       "tier": "P2",
+       "nivel": 65,
+       "rangos": [
+        [
+         "30",
+         "30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+119 to Armour",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "Plated",
+       "tier": "P3",
+       "nivel": 33,
+       "rangos": [
+        [
+         "99",
+         "127"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+38% to Fire Resistance",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of Magma",
+       "tier": "S2",
+       "nivel": 71,
+       "rangos": [
+        [
+         "36",
+         "40"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+23% to Cold Resistance",
+     "marca": null,
+     "afijos": [
+      {
+       "nombre": "of the Yeti",
+       "tier": "S5",
+       "nivel": 38,
+       "rangos": [
+        [
+         "21",
+         "25"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "+109 to maximum Life",
+     "marca": "desecrated",
+     "afijos": [
+      {
+       "nombre": "Rotund",
+       "tier": "P3",
+       "nivel": 46,
+       "rangos": [
+        [
+         "100",
+         "119"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fuente": "https://github.com/andyanthoine/LazyPoe2",
+   "lector": {
+    "leidos": 6,
+    "sin_reconocer": []
+   },
+   "id": "real-52",
+   "aviso": null
+  }
+ ]
+}

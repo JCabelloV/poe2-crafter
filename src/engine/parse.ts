@@ -1,4 +1,5 @@
-import type { Affix, Item, ItemMod, Rarity } from './types';
+import type { Item, ItemClassData, ItemMod, Rarity } from './types';
+import { capOf } from './pool';
 
 export interface Base { name: string; cls: string; file: string; drop: number; req: number; implicits: string[]; es?: number; ar?: number; ev?: number }
 export interface Header { base: Base; ilvl: number; rarity: Rarity }
@@ -32,7 +33,8 @@ function fits(range: string, actual: string): boolean {
   return shape.toLowerCase() === seen.toLowerCase() && values.length === spans.length && values.every((v, i) => v >= spans[i][0] && v <= spans[i][1]);
 }
 
-export function parseMods(text: string, rarity: Rarity, mods: Affix[], limit = 3): Parsed {
+export function parseMods(text: string, rarity: Rarity, data: ItemClassData): Parsed {
+  const { mods } = data;
   const out: ItemMod[] = [], unknown: string[] = [], all = lines(text);
   const pickBest = (hits: number[], des: boolean) => hits.sort((a, b) => Number(!!mods[a].only) - Number(!!mods[b].only) || (des ? 0 : Number(!!mods[a].des) - Number(!!mods[b].des)))[0];
   const add = (m: number, tag: string) => out.push({ m, ...((mods[m].blood || /fractured/i.test(tag)) && { frac: true }), ...(/desecrated/i.test(tag) && { des: true }), ...(/crafted/i.test(tag) && { craft: true }) });
@@ -62,7 +64,7 @@ export function parseMods(text: string, rarity: Rarity, mods: Affix[], limit = 3
     const found = parts.map((x) => [...left].find((l) => fits(x, clean(l))));
     if (found.some((f) => !f) || new Set(found).size !== parts.length) continue;
     const m = mods[k];
-    if (out.some((o) => mods[o.m].fams.some((f) => m.fams.includes(f))) || out.filter((o) => mods[o.m].side === m.side).length >= (rarity === 2 ? limit : 1)) continue;
+    if (out.some((o) => mods[o.m].fams.some((f) => m.fams.includes(f))) || out.filter((o) => mods[o.m].side === m.side).length >= capOf(data, rarity, m.side)) continue;
     const twins = byLines.filter((j) => mods[j].type === m.type && mods[j].text === m.text);
     add(pickBest(twins, found.some((f) => /desecrated/.test(f!))), found.join(' '));
     found.forEach((f) => left.delete(f!));

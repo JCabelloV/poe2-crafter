@@ -12,11 +12,17 @@ export const modLine = (w: ItemWorld, m: number) => (isMark(w.pool.mods[m]) ? 'M
 export const isOmen = (u: string) => u.startsWith('Omen of');
 
 /** Lo que hay que hacer con las manos, en orden. */
-export function instructions(w: ItemWorld, a: Action, item: Item, pick?: number): string[] {
+export function instructions(w: ItemWorld, a: Action, item: Item, picks?: number[]): string[] {
   if (a.effect.kind === 'restart') return ['Aparta este ítem.', 'Coge otra base blanca igual, con el mismo nivel de ítem o más.'];
-  const omens = a.uses.filter(isOmen), main = a.uses.find((u) => !isOmen(u))!;
+  const omens = a.uses.filter(isOmen), tools = a.uses.filter((u) => !isOmen(u)), main = tools.at(-1)!;
   const out = omens.map((o) => `Activa ${o} con clic derecho en tu inventario.`);
-  if (a.effect.kind === 'forge' && pick !== undefined) out.push(`Usa ${main} y marca «${modLine(w, item.mods[pick].m)}».`, 'Lleva el ítem al Reforging Bench y reforja.');
+  if (a.effect.kind === 'add' && a.effect.add.boost) out.unshift(`Sube la calidad con ${tools[0]} hasta el máximo.`);
+  if (a.effect.kind === 'forge' && picks) {
+    // El vial solo marca sufijos: se queda el primero.
+    const order = a.effect.blood ? [...picks].sort((x, y) => Number(w.sideOf(item.mods[x].m) === 'P') - Number(w.sideOf(item.mods[y].m) === 'P')) : picks;
+    order.forEach((p, i) => out.push(`Usa ${tools[i]} y marca «${modLine(w, item.mods[p].m)}».`));
+    out.push(`Lleva el ítem al Reforging Bench y reforja${order.length > 1 ? ' todas las marcas a la vez' : ''}.`);
+  }
   else out.push(`Usa ${main} sobre el ítem.`);
   if (a.effect.kind === 'bone') out.push('Ve al Pozo de las Almas (Well of Souls), revela y apunta aquí las tres opciones antes de elegir.');
   return out;
@@ -40,7 +46,8 @@ function additionText(add: Addition, hit: number): string {
   const where = add.side ? `, siempre ${sideName(add.side)}` : '';
   const floor = add.floor ? ` Descarta los tiers de nivel menor que ${add.floor}, así que hay menos basura en el sorteo.` : '';
   const aim = hit === 0 && add.side ? ` Aquí no buscas un objetivo: ocupas el hueco de ${sideName(add.side)} para que la siguiente jugada caiga en ${sideName(other(add.side))}.` : '';
-  return `Añade ${what} al azar${where}.${floor}${aim}`;
+  const boost = add.boost ? ' El omen gasta la calidad para que salgan más mods de ese tipo. Nadie ha publicado cuánto: el porcentaje supone que salen el doble.' : '';
+  return `Añade ${what} al azar${where}.${floor}${boost}${aim}`;
 }
 
 export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
@@ -73,8 +80,11 @@ export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
       ].filter(Boolean).join(' ');
     }
     case 'fracture': return `Bloquea para siempre uno de los mods, al azar entre los que no son profanados. Si acierta en un objetivo, ya no podrás perderlo.`;
-    case 'forge': if (e.blood) return 'Tú eliges el sufijo que se cambia y los demás mods no corren peligro. Sale un mod Bloodforged al azar y queda fracturado. Solo tienes un intento por ítem, porque después ya no se puede reforjar.';
-      return 'Tú eliges el mod que se cambia y los demás no corren peligro. El nuevo queda fracturado, es decir, permanente.';
+    case 'forge': {
+      const n = e.marks + (e.blood ? 1 : 0), blood = e.blood ? ' Bloodvial da un mod Bloodforged al azar.' : '';
+      const swap = n > 1 ? `Tú eliges los ${n} mods que se cambian y los demás no corren peligro. Los nuevos quedan fracturados, es decir, permanentes.` : `Tú eliges el ${e.blood ? 'sufijo' : 'mod'} que se cambia y los demás no corren peligro. El nuevo queda fracturado, es decir, permanente.`;
+      return `${swap}${blood} Solo tienes un intento por ítem, porque después ya no se puede reforjar.`;
+    }
     case 'flux': return `Convierte una resistencia que no buscas en la de ${{ Fire: 'fuego', Cold: 'frío', Lightning: 'rayo', Chaos: 'caos' }[e.element]} y conserva el tier equivalente.`;
     case 'restart': {
       const fixed = item.mods.find((m) => m.frac && w.pool.mods[m.m].blood && !w.pool.roles[m.m]?.ok);
@@ -84,5 +94,7 @@ export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
   }
 }
 
-export const actionName = (a: Action) => (a.uses[0] === NEW_BASE ? 'Empieza con otra base' : a.uses.join(' + '));
+/** Currencys de una jugada, juntando las repetidas. */
+export const tally = (uses: string[]): [string, number][] => [...uses.reduce((m, u) => m.set(u, (m.get(u) ?? 0) + 1), new Map<string, number>())];
+export const actionName = (a: Action) => (a.uses[0] === NEW_BASE ? 'Empieza con otra base' : tally(a.uses).map(([u, n]) => (n > 1 ? `${n} × ${u}` : u)).join(' + '));
 export const flags = (m: ItemMod) => [m.frac && 'fracturado', m.des && 'profanado', m.craft && 'crafteado'].filter((x): x is string => !!x);
