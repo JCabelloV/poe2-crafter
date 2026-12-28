@@ -1,0 +1,275 @@
+import type { Action, Addition, Item, ItemMod, Rarity, Removal, Side } from './types';
+import { isMark, type Pool } from './pool';
+import { resistance } from './actions';
+
+export type Dist<S> = [number, S][];
+
+/** Lo que puede pasar tras una jugada, antes de saber el resultado. */
+export type Next<S> =
+  | { k: 'state'; s: S }
+  | { k: 'mix'; parts: [number, Next<S>][] }
+  | { k: 'add'; s: S; add: Addition }
+  | { k: 'reveal'; s: S; side: Side; floor: number; lord?: string; echoes: boolean }
+  | { k: 'choose'; options: { mod: number; next: Next<S> }[] };
+
+export interface Facts { frac: boolean; des: boolean; craft: boolean; mark: Side | null }
+
+/** Las reglas del juego se escriben una vez (`expand`) y corren sobre dos mundos: el resumido y el ítem real. */
+export interface World<S> {
+  rarity(s: S): Rarity;
+  withRarity(s: S, r: Rarity): S;
+  blank(): S;
+  open(s: S, side: Side): boolean;
+  facts(s: S): Facts;
+  removals(s: S, r: Removal): Dist<S>;
+  removeMark(s: S): S;
+  adds(s: S, a: Addition): Dist<S>;
+  fixed(s: S, mod: number): S | null;
+  fractures(s: S): Dist<S>;
+  /** Mods que tiene sentido marcar para reforjar, ya quitados del ítem. */
+  forgeable(s: S): { mod: number; side: Side; s: S }[];
+  offers(s: S, side: Side, floor: number, lord?: string): Dist<S>;
+  offerWeight(s: S, side: Side, floor: number): number;
+  flux(s: S, element: string, from: string[]): Dist<S>;
+}
+
+const BOTH: Side[] = ['P', 'S'];
+const mix = <S>(parts: [number, Next<S>][]): Next<S> | null => (parts.length ? { k: 'mix', parts } : null);
+const states = <S>(d: Dist<S>): Next<S> | null => mix(d.map(([p, s]) => [p, { k: 'state', s }]));
+
+export function expand<S>(w: World<S>, a: Action, from: S): Next<S> | null {
+  if (w.rarity(from) !== a.from) return null;
+  const s = a.from === a.to ? from : w.withRarity(from, a.to);
+  const e = a.effect;
+  const room = (x: S, add: Addition) => (add.side ? w.open(x, add.side) : BOTH.some((side) => w.open(x, side)));
+  const f = w.facts(s);
+  switch (e.kind) {
+    case 'restart': return { k: 'state', s: w.blank() };
+    case 'add': return room(s, e.add) ? { k: 'add', s, add: e.add } : null;
+    case 'remove': return e.remove.onlyDesecrated && !f.des ? null : states(w.removals(s, e.remove));
+    case 'swap': return mix(w.removals(s, e.remove).map(([p, x]) => [p, { k: 'add', s: x, add: e.add }]));
+    case 'fracture': return f.frac || f.mark ? null : states(w.fractures(s));
+    case 'flux': return states(w.flux(s, e.element, e.from));
+    case 'forge': {
+      // Regla sin confirmar: se asume que no admite mods crafteados ni profanados y que el mod nuevo sale en el mismo lado.
+      if (f.frac || f.craft || f.des) return null;
+      const options = w.forgeable(s).map((o) => ({ mod: o.mod, next: { k: 'add', s: o.s, add: { floor: e.floor, side: o.side, frac: true } } as Next<S> }));
+      return options.length ? { k: 'choose', options } : null;
+    }
+    case 'essence': {
+      if (f.craft) return null;
+      if (!e.remove) { const x = w.fixed(s, e.mod); return x === null ? null : { k: 'state', s: x }; }
+      const parts: [number, Next<S>][] = [];
+      for (const [p, x] of essenceRemovals(w, s, e.mod, e.remove)) {
+        const y = w.fixed(x, e.mod);
+        if (y === null) return null;
+        parts.push([p, { k: 'state', s: y }]);
+      }
+      return mix(parts);
+    }
+    case 'bone': {
+      if (f.des) return null;
+      const reveal = (x: S, side: Side): Next<S> => ({ k: 'reveal', s: x, side, floor: e.floor, lord: e.lord, echoes: e.echoes });
+      if (f.mark) return e.side && e.side !== f.mark ? null : reveal(w.removeMark(s), f.mark);
+      const sideOf = (x: S): Next<S> | null => {
+        const sides = (e.side ? [e.side] : BOTH).filter((side) => w.open(x, side)).map((side): [number, Side] => [w.offerWeight(x, side, e.floor), side]).filter(([p]) => p > 0);
+        const total = sides.reduce((t, [p]) => t + p, 0);
+        return mix(sides.map(([p, side]) => [p / total, reveal(x, side)]));
+      };
+      const full = e.side ? !w.open(s, e.side) : BOTH.every((side) => !w.open(s, side));
+      if (!full) return sideOf(s);
+      const parts: [number, Next<S>][] = [];
+      for (const [p, x] of w.removals(s, { side: e.side })) { const n = sideOf(x); if (n) parts.push([p, n]); }
+      return mix(parts);
+    }
+  }
+}
+
+/** Con el lado de la essence lleno, solo puede quitar un mod de ese lado. */
+function essenceRemovals<S>(w: World<S>, s: S, mod: number, r: Removal): Dist<S> {
+  const side = (w as unknown as { sideOf(m: number): Side }).sideOf(mod);
+  if (w.open(s, side)) return w.removals(s, r);
+  return r.side && r.side !== side ? [] : w.removals(s, { side });
+}
+
+const CAP: Record<Rarity, number> = { 0: 0, 1: 1, 2: 3 };
+const merge = <S>(entries: [number, S, string | number][]): Dist<S> => {
+  const total = entries.reduce((t, [p]) => t + p, 0);
+  const by = new Map<string | number, [number, S]>();
+  for (const [p, s, k] of entries) { const old = by.get(k); if (old) old[0] += p / total; else by.set(k, [p / total, s]); }
+  return [...by.values()];
+};
+
+/**
+ * Estado resumido. `st[i]`: 0 falta, 1 conseguido, 2 bloqueado por un tier bajo o un mod de la misma familia.
+ * `des`/`craft`: 0 ninguno, 1 basura prefijo, 2 basura sufijo, 3+i objetivo i. `craft` además usa -1/-2 para la Marca del Abismo.
+ */
+export interface Sketch { r: Rarity; st: number[]; junk: [number, number]; frac: number; fracJunk: [number, number]; des: number; craft: number }
+
+const at = (side: Side) => (side === 'P' ? 0 : 1);
+
+export class SketchWorld implements World<Sketch> {
+  private readonly weights = new Map<string, { ok: number[]; low: number[]; junk: [number, number] }>();
+  constructor(readonly pool: Pool) {}
+
+  static key(s: Sketch): string { return `${s.r}|${s.st.join('')}|${s.junk}|${s.frac}|${s.fracJunk}|${s.des}|${s.craft}`; }
+  sideOf(m: number): Side { return this.pool.mods[m].side; }
+  blank(): Sketch { return { r: 0, st: this.pool.sides.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: 0 }; }
+  rarity(s: Sketch) { return s.r; }
+  withRarity(s: Sketch, r: Rarity): Sketch { return { ...s, r }; }
+  private used(s: Sketch, side: Side) { let n = s.junk[at(side)]; s.st.forEach((x, i) => { if (x && this.pool.sides[i] === side) n++; }); return n; }
+  open(s: Sketch, side: Side) { return this.used(s, side) < CAP[s.r]; }
+  facts(s: Sketch): Facts { return { frac: s.frac > 0 || s.fracJunk[0] + s.fracJunk[1] > 0, des: s.des !== 0, craft: s.craft !== 0, mark: s.craft === -1 ? 'P' : s.craft === -2 ? 'S' : null }; }
+  private junkCraft(s: Sketch, side: 0 | 1) { return s.craft === side + 1 || s.craft === -(side + 1); }
+
+  private units(s: Sketch, keep: (side: Side, des: boolean) => boolean): [number, Sketch, string][] {
+    const out: [number, Sketch, string][] = [];
+    s.st.forEach((x, i) => {
+      if (!x || s.frac & (1 << i) || !keep(this.pool.sides[i], s.des === 3 + i)) return;
+      const st = s.st.slice(); st[i] = 0;
+      out.push([1, { ...s, st, des: s.des === 3 + i ? 0 : s.des, craft: s.craft === 3 + i ? 0 : s.craft }, `t${i}`]);
+    });
+    for (const j of [0, 1] as const) {
+      const side: Side = j ? 'S' : 'P', isDes = s.des === j + 1, isCraft = this.junkCraft(s, j);
+      const junk: [number, number] = [s.junk[0] - (j ? 0 : 1), s.junk[1] - (j ? 1 : 0)];
+      const free = s.junk[j] - s.fracJunk[j] - (isDes ? 1 : 0) - (isCraft ? 1 : 0);
+      if (isDes && keep(side, true)) out.push([1, { ...s, junk, des: 0 }, `d${j}`]);
+      if (isCraft && s.junk[j] - s.fracJunk[j] - (isDes ? 1 : 0) > 0 && keep(side, false)) out.push([1, { ...s, junk, craft: 0 }, `c${j}`]);
+      if (free > 0 && keep(side, false)) out.push([free, { ...s, junk }, `j${j}`]);
+    }
+    return out;
+  }
+  removals(s: Sketch, r: Removal): Dist<Sketch> {
+    if (r.lowest) return [];
+    return merge(this.units(s, (side, des) => (!r.side || r.side === side) && (!r.onlyDesecrated || des)));
+  }
+  removeMark(s: Sketch): Sketch { const j = s.craft === -1 ? 0 : 1; return { ...s, craft: 0, junk: [s.junk[0] - (j ? 0 : 1), s.junk[1] - (j ? 1 : 0)] }; }
+
+  private table(floor: number, des: boolean, lord?: string) {
+    const key = `${floor}|${des}|${lord}`;
+    let t = this.weights.get(key);
+    if (!t) {
+      t = { ok: this.pool.sides.map(() => 0), low: this.pool.sides.map(() => 0), junk: [0, 0] };
+      for (const m of this.pool.rollable(floor, des)) {
+        const a = this.pool.mods[m], role = this.pool.roles[m];
+        if (lord && a.des !== lord) continue;
+        if (!role) t.junk[at(a.side)] += a.w; else (role.ok ? t.ok : t.low)[role.target] += a.w;
+      }
+      this.weights.set(key, t);
+    }
+    return t;
+  }
+  private roll(s: Sketch, floor: number, sides: Side[], tag: 'none' | 'frac' | 'des', lord?: string): Dist<Sketch> {
+    const t = this.table(floor, tag === 'des', lord), out: [number, Sketch, string][] = [];
+    s.st.forEach((x, i) => {
+      if (x || !sides.includes(this.pool.sides[i])) return;
+      for (const [v, w] of [[1, t.ok[i]], [2, t.low[i]]]) {
+        if (!w) continue;
+        const st = s.st.slice(); st[i] = v;
+        out.push([w, { ...s, st, frac: tag === 'frac' ? s.frac | (1 << i) : s.frac, des: tag === 'des' ? 3 + i : s.des }, `${v}${i}`]);
+      }
+    });
+    for (const side of sides) {
+      const j = at(side) as 0 | 1;
+      if (!t.junk[j]) continue;
+      const plus = (x: [number, number]): [number, number] => [x[0] + (j ? 0 : 1), x[1] + (j ? 1 : 0)];
+      out.push([t.junk[j], { ...s, junk: plus(s.junk), fracJunk: tag === 'frac' ? plus(s.fracJunk) : s.fracJunk, des: tag === 'des' ? j + 1 : s.des }, `j${j}`]);
+    }
+    return merge(out);
+  }
+  adds(s: Sketch, a: Addition) { return this.roll(s, a.floor, BOTH.filter((x) => (!a.side || a.side === x) && this.open(s, x)), a.frac ? 'frac' : 'none'); }
+  offers(s: Sketch, side: Side, floor: number, lord?: string) { return this.roll(s, floor, [side], 'des', lord); }
+  offerWeight(s: Sketch, side: Side, floor: number) {
+    const t = this.table(floor, true);
+    return t.junk[at(side)] + s.st.reduce((n, x, i) => (!x && this.pool.sides[i] === side ? n + t.ok[i] + t.low[i] : n), 0);
+  }
+  fixed(s: Sketch, m: number): Sketch | null {
+    const a = this.pool.mods[m], role = this.pool.roles[m], j = at(a.side);
+    if (!this.open(s, a.side)) return null;
+    if (role) { if (s.st[role.target]) return null; const st = s.st.slice(); st[role.target] = role.ok ? 1 : 2; return { ...s, st, craft: 3 + role.target }; }
+    return { ...s, junk: [s.junk[0] + (j ? 0 : 1), s.junk[1] + j], craft: isMark(a) ? -(j + 1) : j + 1 };
+  }
+  fractures(s: Sketch): Dist<Sketch> {
+    const out: [number, Sketch, string][] = [];
+    s.st.forEach((x, i) => { if (x && s.des !== 3 + i) out.push([1, { ...s, frac: s.frac | (1 << i) }, `t${i}`]); });
+    for (const j of [0, 1] as const) {
+      const n = s.junk[j] - (s.des === j + 1 ? 1 : 0);
+      if (n > 0) out.push([n, { ...s, fracJunk: j ? [0, 1] : [1, 0]}, `j${j}`]);
+    }
+    return out.reduce((n, [c]) => n + c, 0) >= 4 ? merge(out) : [];
+  }
+  forgeable(s: Sketch) {
+    return this.units(s, () => true).filter(([, , k]) => k[0] === 'j' || s.st[+k.slice(1)] === 2)
+      .map(([, x, k]) => ({ mod: -1, side: (k[0] === 'j' ? (k === 'j0' ? 'P' : 'S') : this.pool.sides[+k.slice(1)]) as Side, s: x }));
+  }
+  flux(): Dist<Sketch> { return []; }
+}
+
+export class ItemWorld implements World<Item> {
+  constructor(readonly pool: Pool) {}
+  private a(m: ItemMod) { return this.pool.mods[m.m]; }
+  sideOf(m: number): Side { return this.pool.mods[m].side; }
+  blank(): Item { return { rarity: 0, mods: [] }; }
+  rarity(s: Item) { return s.rarity; }
+  withRarity(s: Item, r: Rarity): Item { return { ...s, rarity: r }; }
+  open(s: Item, side: Side) { return s.mods.filter((m) => this.a(m).side === side).length < CAP[s.rarity]; }
+  facts(s: Item): Facts {
+    const mark = s.mods.find((m) => isMark(this.a(m)));
+    return { frac: s.mods.some((m) => m.frac), des: s.mods.some((m) => m.des), craft: s.mods.some((m) => m.craft), mark: mark ? this.a(mark).side : null };
+  }
+  /** Índices (en `s.mods`) de los mods que esa jugada puede quitar. */
+  removable(s: Item, r: Removal): number[] {
+    let idx = s.mods.map((_, i) => i).filter((i) => { const m = s.mods[i]; return !m.frac && (!r.side || this.a(m).side === r.side) && (!r.onlyDesecrated || m.des); });
+    if (r.lowest && idx.length) { const min = Math.min(...idx.map((i) => this.a(s.mods[i]).level)); idx = idx.filter((i) => this.a(s.mods[i]).level === min); }
+    return idx;
+  }
+  without(s: Item, i: number): Item { return { ...s, mods: s.mods.filter((_, j) => j !== i) }; }
+  removals(s: Item, r: Removal): Dist<Item> { const idx = this.removable(s, r); return idx.map((i) => [1 / idx.length, this.without(s, i)]); }
+  removeMark(s: Item): Item { return { ...s, mods: s.mods.filter((m) => !isMark(this.a(m))) }; }
+
+  /** Mods que pueden entrar ahora mismo, con su probabilidad. */
+  candidates(s: Item, sides: Side[], floor: number, desecrating = false, lord?: string): [number, number][] {
+    const taken = new Set(s.mods.flatMap((m) => this.a(m).fams));
+    const list = this.pool.rollable(floor, desecrating).filter((i) => { const a = this.pool.mods[i]; return sides.includes(a.side) && this.open(s, a.side) && (!lord || a.des === lord) && !a.fams.some((f) => taken.has(f)); });
+    const total = list.reduce((t, i) => t + this.pool.mods[i].w, 0);
+    return list.map((i) => [this.pool.mods[i].w / total, i]);
+  }
+  private plus(s: Item, m: ItemMod): Item { return { ...s, mods: [...s.mods, m] }; }
+  adds(s: Item, a: Addition): Dist<Item> { return this.candidates(s, a.side ? [a.side] : BOTH, a.floor).map(([p, m]) => [p, this.plus(s, a.frac ? { m, frac: true } : { m })]); }
+  offers(s: Item, side: Side, floor: number, lord?: string): Dist<Item> { return this.candidates(s, [side], floor, true, lord).map(([p, m]) => [p, this.plus(s, { m, des: true })]); }
+  offerWeight(s: Item, side: Side, floor: number) { return this.candidates(s, [side], floor, true).reduce((t, [, m]) => t + this.pool.mods[m].w, 0); }
+  fixed(s: Item, m: number): Item | null {
+    const a = this.pool.mods[m];
+    if (!this.open(s, a.side) || s.mods.some((x) => this.a(x).fams.some((f) => a.fams.includes(f)))) return null;
+    return this.plus(s, { m, craft: true });
+  }
+  fractures(s: Item): Dist<Item> {
+    const idx = s.mods.map((_, i) => i).filter((i) => !s.mods[i].des);
+    return idx.length < 4 ? [] : idx.map((i) => [1 / idx.length, { ...s, mods: s.mods.map((m, j) => (j === i ? { ...m, frac: true } : m)) }]);
+  }
+  forgeable(s: Item) { return s.mods.map((m, i) => ({ mod: i, side: this.a(m).side, s: this.without(s, i) })).filter((o) => !this.pool.roles[s.mods[o.mod].m]?.ok); }
+  flux(s: Item, element: string, from: string[]): Dist<Item> {
+    const goal = resistance(element);
+    if (s.mods.some((m) => this.a(m).type === goal)) return [];
+    const tiers = (type: string) => this.pool.mods.map((_, i) => i).filter((i) => this.pool.mods[i].type === type && !this.pool.mods[i].only).sort((x, y) => this.pool.mods[x].level - this.pool.mods[y].level);
+    const to = tiers(goal);
+    const idx = s.mods.map((_, i) => i).filter((i) => !s.mods[i].frac && from.some((e) => this.a(s.mods[i]).type === resistance(e)));
+    return idx.map((i) => {
+      const rank = tiers(this.a(s.mods[i]).type).indexOf(s.mods[i].m);
+      return [1 / idx.length, { ...s, mods: s.mods.map((m, j) => (j === i ? { ...m, m: to[rank] } : m)) }];
+    });
+  }
+
+  sketch(s: Item): Sketch {
+    const k: Sketch = { r: s.rarity, st: this.pool.sides.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: 0 };
+    for (const m of s.mods) {
+      const a = this.a(m), role = this.pool.roles[m.m], j = at(a.side);
+      const slot = role && !k.st[role.target] ? role.target : -1;
+      if (slot >= 0) { k.st[slot] = role!.ok ? 1 : 2; if (m.frac) k.frac |= 1 << slot; } else { k.junk[j]++; if (m.frac) k.fracJunk[j]++; }
+      const ref = slot >= 0 ? 3 + slot : j + 1;
+      if (m.des) k.des = ref;
+      if (m.craft) k.craft = isMark(a) ? -(j + 1) : ref;
+    }
+    return k;
+  }
+}

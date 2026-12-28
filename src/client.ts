@@ -1,0 +1,35 @@
+import type { Advice, RouteStep } from './engine/advisor';
+import type { Item, Problem } from './engine/types';
+import type { Next } from './engine/world';
+
+export type Reveal = Extract<Next<Item>, { k: 'reveal' }>;
+export type Request =
+  | { k: 'setup'; problem: Problem }
+  | { k: 'advise'; item: Item }
+  | { k: 'play'; item: Item; limit: number; lucky: boolean }
+  | { k: 'judge'; node: Reveal; offered: number[] };
+export type Reply = Advice | RouteStep[] | { best: number; reroll: boolean } | null;
+
+/** Un worker por problema. `close` cancela lo que esté calculando. */
+export class Client {
+  private readonly worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+  private readonly waiting = new Map<number, { ok: (r: never) => void; no: (e: Error) => void }>();
+  private next = 0;
+  constructor(problem: Problem) {
+    this.worker.onmessage = ({ data }) => {
+      const w = this.waiting.get(data.id)!;
+      this.waiting.delete(data.id);
+      if (data.error) w.no(new Error(data.error)); else w.ok(data.ok as never);
+    };
+    this.worker.onerror = (e) => { for (const w of this.waiting.values()) w.no(new Error(e.message)); this.waiting.clear(); };
+    this.call({ k: 'setup', problem }).catch(() => undefined);
+  }
+  private call<T extends Reply>(call: Request): Promise<T> {
+    const id = this.next++;
+    return new Promise<T>((ok, no) => { this.waiting.set(id, { ok: ok as (r: never) => void, no }); this.worker.postMessage({ id, call }); });
+  }
+  advise(item: Item) { return this.call<Advice>({ k: 'advise', item }); }
+  play(item: Item, limit: number, lucky: boolean) { return this.call<RouteStep[]>({ k: 'play', item, limit, lucky }); }
+  judge(node: Reveal, offered: number[]) { return this.call<{ best: number; reroll: boolean }>({ k: 'judge', node, offered }); }
+  close() { this.worker.terminate(); }
+}

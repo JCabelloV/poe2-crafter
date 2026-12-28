@@ -1,0 +1,154 @@
+import type { Action, Item, Problem } from './types';
+import { expand, type Dist, type Next } from './world';
+import { DEAD, offerOdds, Solver } from './solver';
+
+/** Un resultado posible, agrupado por lo que cambia en los objetivos. */
+export interface Outcome { p: number; gained: number[]; lost: number[]; example: Item }
+export interface Suggestion {
+  action: Action;
+  /** Mod que hay que elegir a mano (índice en `item.mods`). */
+  pick?: number;
+  hit: number;
+  loss: number;
+  outcomes: Outcome[];
+  /** Solo para comparar jugadas entre sí. */
+  worth: number;
+}
+export interface Advice {
+  status: 'done' | 'impossible' | 'go';
+  best?: Suggestion;
+  others: Suggestion[];
+  /** Jugada siguiente en el resultado más probable que no completa ningún objetivo. */
+  recovery?: { example: Item; next: Suggestion };
+  stepsLeft: number;
+  exact: boolean;
+}
+export interface RouteStep { action: Action; pick?: number; before: Item; after: Item; p: number }
+
+export class Advisor {
+  readonly solver: Solver;
+  private readonly ranked = new Map<string, Suggestion[]>();
+  constructor(readonly problem: Problem) { this.solver = new Solver(problem); }
+
+  done(item: Item) { return this.solver.isGoal(this.solver.item.sketch(item)); }
+
+  private achieved(item: Item): boolean[] { return this.solver.item.sketch(item).st.map((x) => x === 1); }
+
+  /** Desarrolla todos los resultados. Donde hay que elegir, elige lo mejor. */
+  private results(n: Next<Item>, scale = 1): { d: Dist<Item>; pick?: number } {
+    const w = this.solver.item;
+    switch (n.k) {
+      case 'state': return { d: [[scale, n.s]] };
+      case 'mix': return { d: n.parts.flatMap(([p, x]) => this.results(x, p * scale).d) };
+      case 'add': {
+        const d = w.adds(n.s, n.add);
+        if (!d.length) return { d: [[scale, n.s]] };
+        if (n.add.count !== 2) return { d: d.map(([p, s]) => [p * scale, s]) };
+        return { d: d.flatMap(([p, s]) => this.results({ k: 'add', s, add: { ...n.add, count: 1 } }, p * scale).d) };
+      }
+      case 'choose': {
+        const all = n.options.map((o) => ({ pick: o.mod, d: this.results(o.next, scale).d }));
+        return all.reduce((a, b) => (this.mean(b.d) < this.mean(a.d) ? b : a));
+      }
+      case 'reveal': {
+        const d = w.offers(n.s, n.side, n.floor);
+        if (!d.length) return { d: [[scale, n.s]] };
+        const lord = n.lord ? new Map(w.offers(n.s, n.side, n.floor, n.lord).map(([p, s]) => [s.mods.at(-1)!.m, p])) : null;
+        const odds = offerOdds(d.map(([, s]) => this.solver.worth(s)), d.map(([p]) => p), lord?.size ? d.map(([, s]) => lord.get(s.mods.at(-1)!.m) ?? 0) : null, n.echoes);
+        return { d: d.map(([, s], i): [number, Item] => [odds[i] * scale, s]).filter(([p]) => p > 0) };
+      }
+    }
+  }
+  private mean(d: Dist<Item>) { return d.reduce((t, [p, s]) => t + p * this.solver.worth(s), 0); }
+
+  /** Pone valor a todo lo que puede salir de este ítem, por si el resumen no lo había visto. */
+  private learn(item: Item) {
+    this.solver.solve([item]);
+    const unknown: Item[] = [];
+    for (const a of this.solver.actions) {
+      const n = expand(this.solver.item, a, item);
+      if (n && !(n.k === 'add' && n.add.count === 2)) for (const [, s] of this.results(n).d) if (!this.solver.knows(s)) unknown.push(s);
+    }
+    if (unknown.length) this.solver.solve(unknown);
+  }
+
+  rank(item: Item): Suggestion[] {
+    // Sin ordenar los mods: `pick` apunta a su posición en el ítem.
+    const key = JSON.stringify(item), known = this.ranked.get(key);
+    if (known) return known;
+    if (this.ranked.size > 5000) this.ranked.clear();
+    const list = this.analyse(item);
+    if (this.solver.converged) this.ranked.set(key, list);
+    return list;
+  }
+
+  private analyse(item: Item): Suggestion[] {
+    this.learn(item);
+    const now = this.achieved(item), list: Suggestion[] = [];
+    this.solver.actions.forEach((action, i) => {
+      const n = expand(this.solver.item, action, item);
+      if (!n) return;
+      const { d, pick } = this.results(n), groups = new Map<string, Outcome & { top: number }>();
+      let hit = 0, loss = 0;
+      for (const [p, s] of d) {
+        const then = this.achieved(s);
+        const gained = then.flatMap((x, t) => (x && !now[t] ? [t] : [])), lost = now.flatMap((x, t) => (x && !then[t] ? [t] : []));
+        if (gained.length) hit += p;
+        if (lost.length) loss += p;
+        const key = `${gained}|${lost}`, g = groups.get(key);
+        if (!g) groups.set(key, { p, gained, lost, example: s, top: p });
+        else { g.p += p; if (p > g.top) { g.top = p; g.example = s; } }
+      }
+      const outcomes = [...groups.values()].sort((a, b) => b.p - a.p).map(({ top: _, ...o }) => o);
+      list.push({ action, pick, hit, loss, outcomes, worth: this.solver.cost[i] + this.mean(d) });
+    });
+    return list.sort((a, b) => a.worth - b.worth);
+  }
+
+  advise(item: Item): Advice {
+    if (this.done(item)) return { status: 'done', others: [], stepsLeft: 0, exact: true };
+    const [best, ...rest] = this.rank(item);
+    if (!best || best.worth >= DEAD * 0.99) return { status: 'impossible', others: [], stepsLeft: 0, exact: true };
+    const miss = best.outcomes.filter((o) => !o.gained.length || o.lost.length)[0];
+    const next = miss && !this.done(miss.example) ? this.rank(miss.example)[0] : undefined;
+    const family = (s: Suggestion) => s.action.uses[0].replace(/^(Greater|Perfect|Preserved|Ancient) /, '');
+    const kinds = new Set([family(best)]), others: Suggestion[] = [];
+    for (const s of rest) if (others.length < 3 && s.worth < DEAD * 0.99 && !kinds.has(family(s))) { kinds.add(family(s)); others.push(s); }
+    return { status: 'go', best, others, recovery: next && { example: miss.example, next }, stepsLeft: this.solver.stepsLeft(item), exact: this.solver.converged };
+  }
+
+  /** Un crafteo completo. `lucky` toma siempre el mejor resultado razonable; si no, tira los dados. */
+  play(item: Item, limit: number, random: (() => number) | 'lucky'): RouteStep[] {
+    const route: RouteStep[] = [];
+    for (let s = item; route.length < limit && !this.done(s); ) {
+      const best = this.rank(s)[0];
+      if (!best || best.worth >= DEAD * 0.99) break;
+      const { d, pick } = this.results(expand(this.solver.item, best.action, s)!);
+      const [p, after] = random === 'lucky' ? this.favourable(best, d) : draw(d, random());
+      route.push({ action: best.action, pick, before: s, after, p });
+      s = after;
+    }
+    return route;
+  }
+  private favourable(best: Suggestion, d: Dist<Item>): [number, Item] {
+    const good = best.outcomes.filter((o) => o.gained.length && !o.lost.length);
+    if (good.length) return [best.hit, good[0].example];
+    const top = d.reduce((a, b) => (this.solver.worth(b[1]) < this.solver.worth(a[1]) ? b : a));
+    const same = d.filter(([, s]) => this.solver.worth(s) <= this.solver.worth(top[1]) * 1.001);
+    return [same.reduce((t, [p]) => t + p, 0), top[1]];
+  }
+
+  /** Pozo de las Almas: cuál de los mods ofrecidos conviene, o si compensa repetir. */
+  judge(n: Extract<Next<Item>, { k: 'reveal' }>, offered: number[]): { best: number; reroll: boolean } {
+    const items = offered.map((m): Item => ({ ...n.s, mods: [...n.s.mods, { m, des: true }] }));
+    this.solver.solve(items);
+    const values = items.map((s) => this.solver.worth(s)), best = values.indexOf(Math.min(...values));
+    return { best: offered[best], reroll: n.echoes && this.mean(this.results({ ...n, echoes: false }).d) < values[best] };
+  }
+}
+
+function draw(d: Dist<Item>, r: number): [number, Item] {
+  for (const x of d) { r -= x[0]; if (r <= 0) return x; }
+  return d.at(-1)!;
+}
+

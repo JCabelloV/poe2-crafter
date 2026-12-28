@@ -1,0 +1,82 @@
+import type { Action, Addition, Item, ItemMod, Removal, Side } from './types';
+import type { Suggestion } from './advisor';
+import { NEW_BASE } from './actions';
+import { isMark } from './pool';
+import type { ItemWorld } from './world';
+
+export const sideName = (s: Side) => (s === 'P' ? 'prefijo' : 'sufijo');
+const other = (s: Side): Side => (s === 'P' ? 'S' : 'P');
+export const pct = (p: number) => (p >= 0.9995 ? '100 %' : p < 0.001 ? 'menos de 0,1 %' : `${(p * 100).toLocaleString('es', { maximumFractionDigits: p < 0.1 ? 1 : 0 })} %`);
+export const modLine = (w: ItemWorld, m: number) => (isMark(w.pool.mods[m]) ? 'Mark of the Abyssal Lord' : w.pool.mods[m].text.replace(/\n/g, ' / '));
+
+export const isOmen = (u: string) => u.startsWith('Omen of');
+
+/** Lo que hay que hacer con las manos, en orden. */
+export function instructions(w: ItemWorld, a: Action, item: Item, pick?: number): string[] {
+  if (a.effect.kind === 'restart') return ['Aparta este ítem.', 'Coge otra base blanca igual, con el mismo nivel de ítem o más.'];
+  const omens = a.uses.filter(isOmen), main = a.uses.find((u) => !isOmen(u))!;
+  const out = omens.map((o) => `Activa ${o} con clic derecho en tu inventario.`);
+  out.push(`Usa ${main} sobre el ítem.`);
+  if (a.effect.kind === 'forge' && pick !== undefined) out.push(`Marca «${modLine(w, item.mods[pick].m)}» y reforja.`);
+  if (a.effect.kind === 'bone') out.push('Ve al Pozo de las Almas (Well of Souls), revela y apunta aquí las tres opciones antes de elegir.');
+  return out;
+}
+
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} o ${xs.at(-1)}`);
+
+function removalText(w: ItemWorld, item: Item, r: Removal): string {
+  const idx = w.removable(item, r), names = idx.map((i) => `«${modLine(w, item.mods[i].m)}»`);
+  if (r.onlyDesecrated) return `Omen of Light hace que solo pueda quitar el mod profanado, ${names[0]}. El resto está a salvo.`;
+  if (names.length === 1) {
+    const how = r.lowest ? 'Omen of Whittling quita el mod de menor nivel' : r.side ? `el omen limita la jugada a los ${sideName(r.side)}s` : 'es el único que se puede quitar';
+    return `Quita ${names[0]} con total seguridad, porque ${how}.`;
+  }
+  const scope = r.side ? `Solo puede quitar un ${sideName(r.side)}. Los ${sideName(other(r.side))}s no se tocan. ` : '';
+  return `${scope}Quita al azar ${list(names)}, ${pct(1 / names.length)} cada uno.`;
+}
+
+function additionText(add: Addition, hit: number): string {
+  const what = add.count === 2 ? 'dos mods' : 'un mod';
+  const where = add.side ? `, siempre ${sideName(add.side)}` : '';
+  const floor = add.floor ? ` Descarta los tiers de nivel menor que ${add.floor}, así que hay menos basura en el sorteo.` : '';
+  const aim = hit === 0 && add.side ? ` Aquí no buscas un objetivo: ocupas el hueco de ${sideName(add.side)} para que la siguiente jugada caiga en ${sideName(other(add.side))}.` : '';
+  return `Añade ${what} al azar${where}.${floor}${aim}`;
+}
+
+export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
+  const e = s.action.effect;
+  switch (e.kind) {
+    case 'add': return additionText(e.add, s.hit);
+    case 'remove': return removalText(w, item, e.remove);
+    case 'swap': return `${removalText(w, item, e.remove)} Después añade otro mod al azar en un hueco libre.${e.add.floor ? ` El nuevo no baja de nivel ${e.add.floor}.` : ''}`;
+    case 'essence': {
+      const mod = `«${modLine(w, e.mod)}»`;
+      if (e.mark) return `${removalText(w, item, e.remove!)} En su lugar deja la marca del Abismo. El próximo hueso reemplaza siempre esa marca, así que cambias justo ese ${sideName(e.remove!.side!)} y puedes elegir entre tres mods.`;
+      if (!e.remove) return `Garantiza ${mod} y sube el ítem a Raro. Gasta el único hueco de mod crafteado.`;
+      const full = !w.open(item, w.sideOf(e.mod));
+      return `Garantiza ${mod}. ${removalText(w, item, full ? { side: w.sideOf(e.mod) } : e.remove)} Gasta el único hueco de mod crafteado.`;
+    }
+    case 'bone': {
+      const mark = item.mods.find((m) => isMark(w.pool.mods[m.m]));
+      const side = mark ? w.sideOf(mark.m) : e.side;
+      const full = !mark && (e.side ? !w.open(item, e.side) : !w.open(item, 'P') && !w.open(item, 'S'));
+      const open = (['P', 'S'] as Side[]).filter((x) => w.open(item, x));
+      const where = mark ? `Reemplaza la marca del Abismo por un ${sideName(side!)} profanado.`
+        : side ? `El omen obliga a que sea ${sideName(side)}.`
+          : open.length === 1 ? `Solo queda hueco de ${sideName(open[0])}, así que caerá ahí sin gastar un omen.` : 'Puede caer en prefijo o sufijo.';
+      return [
+        'Eliges uno entre tres mods, así que tienes tres intentos en una jugada.', where,
+        full ? removalText(w, item, { side: e.side }) : '',
+        e.lord ? `Una de las tres opciones será de ${e.lord}.` : '',
+        e.echoes ? 'Omen of Abyssal Echoes te deja repetir las tres opciones una vez.' : '',
+      ].filter(Boolean).join(' ');
+    }
+    case 'fracture': return `Bloquea para siempre uno de los mods, al azar entre los que no son profanados. Si acierta en un objetivo, ya no podrás perderlo.`;
+    case 'forge': return 'Tú eliges el mod que se cambia y los demás no corren peligro. El nuevo queda fracturado, es decir, permanente.';
+    case 'flux': return `Convierte una resistencia que no buscas en la de ${{ Fire: 'fuego', Cold: 'frío', Lightning: 'rayo' }[e.element]} y conserva el tier.`;
+    case 'restart': return 'Con lo que tiene ahora, arreglarlo gasta más que empezar con otra base igual.';
+  }
+}
+
+export const actionName = (a: Action) => (a.uses[0] === NEW_BASE ? 'Empieza con otra base' : a.uses.join(' + '));
+export const flags = (m: ItemMod) => [m.frac && 'fracturado', m.des && 'profanado', m.craft && 'crafteado'].filter((x): x is string => !!x);

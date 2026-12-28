@@ -1,0 +1,66 @@
+export type Side = 'P' | 'S';
+export type Rarity = 0 | 1 | 2;
+
+export interface Affix {
+  id: string;
+  side: Side;
+  name: string;
+  text: string;
+  /** Mismo valor para todos los tiers de un mismo mod. */
+  type: string;
+  /** Dos mods que comparten familia no pueden convivir. */
+  fams: string[];
+  level: number;
+  w: number;
+  /** El peso no está medido en esta clase. */
+  est?: boolean;
+  tags: string[];
+  /** Solo sale al profanar; indica el señor del Abismo. */
+  des?: string;
+  /** Solo lo da una essence o alloy. */
+  only?: boolean;
+}
+
+export interface Essence { name: string; mod: number; onRare: boolean; level: number }
+export interface ItemClassData { cls: string; mods: Affix[]; essences: Essence[] }
+export interface ItemMod { m: number; frac?: boolean; des?: boolean; craft?: boolean }
+export interface Item { rarity: Rarity; mods: ItemMod[] }
+export interface Target { type: string; minLevel: number }
+
+export type Mode = 'saver' | 'fast';
+export interface Options {
+  mode: Mode;
+  /** Un mod sin tier sobre el nivel mínimo todavía puede salir con su mejor tier (texto del juego). */
+  floorException: boolean;
+  allowRestart: boolean;
+}
+
+export interface Problem {
+  data: ItemClassData;
+  ilvl: number;
+  targets: Target[];
+  options: Options;
+  scarcity: Record<string, number>;
+}
+
+/** Qué mod se quita. Sin `side` ni `pick`, cualquiera al azar. */
+export interface Removal { side?: Side; lowest?: boolean; onlyDesecrated?: boolean }
+export interface Addition { floor: number; side?: Side; count?: 1 | 2; frac?: boolean }
+
+/** Una jugada: una currency con sus omens. Declarativa para que el solver y el ítem real usen la misma regla. */
+export interface Action {
+  id: string;
+  uses: string[];
+  from: Rarity;
+  to: Rarity;
+  effect:
+    | { kind: 'add'; add: Addition }
+    | { kind: 'remove'; remove: Removal }
+    | { kind: 'swap'; remove: Removal; add: Addition }
+    | { kind: 'essence'; mod: number; remove?: Removal; mark?: boolean }
+    | { kind: 'bone'; floor: number; side?: Side; lord?: string; echoes: boolean }
+    | { kind: 'fracture' }
+    | { kind: 'forge'; floor: number }
+    | { kind: 'flux'; element: string; from: string[] }
+    | { kind: 'restart' };
+}
