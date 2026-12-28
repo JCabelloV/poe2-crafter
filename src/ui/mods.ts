@@ -17,14 +17,18 @@ const WORDS: Record<string, string> = {
   movimiento: 'movement', fuerza: 'strength', destreza: 'dexterity', inteligencia: 'intelligence', atributos: 'attributes', armadura: 'armour', evasion: 'evasion',
   fisico: 'physical', espiritu: 'spirit', rareza: 'rarity', precision: 'accuracy', nivel: 'level', esbirros: 'minion', regeneracion: 'regeneration', aumentado: 'increased', maximo: 'maximum', maxima: 'maximum', reducido: 'reduced', flecha: 'arrow', flechas: 'arrow', alcance: 'range', aturdimiento: 'stun', veneno: 'poison', sangrado: 'bleed',
   espinas: 'thorns', duracion: 'duration', requisitos: 'requirements', recarga: 'recharge', robo: 'leech', probabilidad: 'chance', luz: 'light',
+  todos: 'all', todas: 'all', elemental: 'elemental', lanzamiento: 'cast', objeto: 'item', matar: 'kill', habilidad: 'skill', golpe: 'hit', umbral: 'threshold', proyectil: 'projectile', trampa: 'trap', calidad: 'quality', dureza: 'armour',
+  yelmo: 'casco', collar: 'amuleto', pechera: 'armadura de cuerpo', peto: 'armadura de cuerpo', aljaba: 'carcaj', baculo: 'baculo', baston: 'baston',
 };
 const LINKS = new Set(['de', 'del', 'a', 'al', 'el', 'la', 'los', 'las', 'con', 'por']);
 const words = (query: string) => plain(query).split(/\s+/).filter((w) => w && !LINKS.has(w));
-const has = (t: string, w: string) => t.includes(w) || (WORDS[w] !== undefined && t.includes(WORDS[w]));
+/** La palabra y sus posibles singulares. */
+const forms = (w: string) => [w, ...(w.length > 4 && w.endsWith('s') ? [w.slice(0, -1)] : []), ...(w.length > 6 && w.endsWith('es') ? [w.slice(0, -2)] : [])];
+const has = (t: string, w: string) => forms(w).some((f) => t.includes(f) || (WORDS[f] !== undefined && t.includes(WORDS[f])));
 export const matches = (text: string, query: string) => { const t = plain(text); return words(query).every((w) => has(t, w)); };
 
 export const oneLine = (text: string) => text.replace(/\n/g, ' / ');
-export function origin(m: Affix) { return m.des ? 'solo profanando' : m.only ? 'solo con essence' : m.blood ? `solo con Bloodvial of ${m.blood}` : ''; }
+export function origin(m: Affix) { return m.des ? 'solo profanando' : m.only ? 'solo con essence, alloy o líquido' : m.blood ? `solo con Bloodvial of ${m.blood}` : ''; }
 
 const SPAN = /\((-?[\d.]+)-(-?[\d.]+)\)|\d+(?:\.\d+)?/g;
 const spans = (text: string) => [...text.matchAll(SPAN)].map((x) => (x[1] === undefined ? [+x[0], +x[0]] : [Math.min(+x[1], +x[2]), Math.max(+x[1], +x[2])]));

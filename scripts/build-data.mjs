@@ -33,8 +33,8 @@ async function cached(name, url) {
   return text;
 }
 
-const strip = (s) => s.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#0?39;/g, "'").replace(/[—–]/g, '-').trim();
-const plain = (s) => s.replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, '$1').replace(/[—–]/g, '-').trim();
+const strip = (s) => s.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&(?:amp;)?[lg]t;/g, '').replace(/&amp;/g, '&').replace(/&#0?39;/g, "'").replace(/[—–]/g, '-').trim();
+const plain = (s) => s.replace(/&[lg]t;|[<>]/g, '').replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, '$1').replace(/[—–]/g, '-').trim();
 /** Quita datos internos que poe2db muestra junto al mod. */
 const tidy = (s) => s.replace(/\n\s+/g, ' ').replace(/\n?local jewel effect base radius \[\d+\]/g, '').trim();
 const lines = (s) => s.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -91,7 +91,7 @@ async function main() {
     // En las joyas Time-Lost, RePoE omite a qué pasivas afecta el mod. poe2db sí lo dice.
     const shown = new Map(base?.startsWith('Time-Lost') ? [...view.normal, ...view.desecrated].map((m) => [weightKey(m), tidy(strip(m.str))]) : []);
 
-    const pageBases = Object.values(bases).filter((b) => b.item_class === cls && (base ? b.name === base : b.domain === 'item') && b.release_state === 'released' && (!tag || b.tags.includes(tag)) && !/^Rune(forged|mastered) /.test(b.name));
+    const pageBases = Object.values(bases).filter((b) => b.item_class === cls && (base ? b.name === base : b.domain === 'item') && b.release_state === 'released' && (!tag || b.tags.includes(tag)) && !/^(Rune(forged|mastered) |\[DNT)/.test(b.name));
     const list = [], ids = new Map(), variants = new Map();
     for (const b of pageBases) {
       const tags = new Set(b.tags), pool = [];

@@ -8,7 +8,7 @@ import { nameOf, stepsOf, type Craft, type Store } from './store';
 
 export function BasePicker({ bases, onPick, label = 'Buscar base' }: { bases: Base[]; onPick: (b: Base) => void; label?: string }) {
   const all = useMemo(() => bases.map((b) => ({ key: b.name + b.file, label: b.name, note: `${CLASSES[b.cls]}, nivel ${b.req}`, base: b, text: `${b.name} ${CLASSES[b.cls]} ${b.cls}` })).sort((a, b) => b.base.req - a.base.req), [bases]);
-  return <Combo<Option & { base: Base }> label={label} placeholder="Vile Robe, anillo, arco…" find={(q) => all.filter((x) => matches(x.text, q)).slice(0, 80)} empty={() => 'Ninguna base coincide. Los únicos, los frascos y los charms no están.'} onPick={(o) => onPick(o.base)} />;
+  return <Combo<Option & { base: Base }> label={label} placeholder="Vile Robe, anillo, arco…" find={(q) => { const near = q.trim().toLowerCase(), start = (x: { base: Base; text: string }) => (x.base.cls.toLowerCase() === near ? 2 : Number(` ${x.text.toLowerCase()}`.includes(` ${near}`))); return all.filter((x) => matches(x.text, q)).sort((a, b) => start(b) - start(a)).slice(0, 80); }} empty={() => 'Ninguna base coincide. Los únicos, los frascos y los charms no están.'} onPick={(o) => onPick(o.base)} />;
 }
 
 /** Ctrl+V funciona en toda la página; esta caja es para quien prefiere verla y para el móvil. */

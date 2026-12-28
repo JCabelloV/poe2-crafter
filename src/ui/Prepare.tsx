@@ -5,25 +5,25 @@ import { itemProblems, targetProblems } from '../engine/validate';
 import { ItemEditor, TargetEditor } from './Editors';
 import { BasePicker, PasteBox } from './Home';
 import { CLASSES } from './mods';
-import { BLANK, itemOf, withItem, type Craft } from './store';
+import { itemOf, withItem, type Craft } from './store';
 
 const RUNES: [RuneName, string][] = [['Astrid’s Creativity', 'Caben dos mods crafteados en vez de uno.'], ['Serle’s Triumph', 'Cabe un sufijo más.']];
 
-interface Props { craft: Craft; update: (change: (c: Craft) => Partial<Craft>) => void; base: Base; bases: Base[]; data?: ItemClassData; notice: string; onPaste: (text: string) => void }
+interface Props { craft: Craft; update: (change: (c: Craft) => Partial<Craft>) => void; base: Base; bases: Base[]; data?: ItemClassData; notice: string; onBase: (b: Base) => void; onPaste: (text: string) => void }
 
 const MODES: [Mode, string, string][] = [['fast', 'Menos pasos', 'Busca acertar cuanto antes, aunque gaste currency escasa.'], ['saver', 'Currency común', 'Evita la currency escasa. La ruta suele ser más larga.']];
 
-export function Prepare({ craft, update, base, bases, data, notice, onPaste }: Props) {
+export function Prepare({ craft, update, base, bases, data, notice, onBase, onPaste }: Props) {
   const { ilvl, targets, options, history } = craft, item = itemOf(craft), begun = history.length > 0;
   const [changing, setChanging] = useState(false), [level, setLevel] = useState<string>();
-  const problems = data ? [...itemProblems(data, item), ...targetProblems(data, ilvl, targets)] : [];
-  const setBase = (b: Base) => { update(() => ({ base: b.name, ...(b.file !== base.file && { start: BLANK, targets: [], history: [], got: [] }) })); setChanging(false); };
+  const problems = data ? [...itemProblems(data, item, begun ? undefined : ilvl), ...targetProblems(data, ilvl, targets)] : [];
+  const setBase = (b: Base) => { setChanging(false); onBase(b); };
   return (
     <main className="prepare">
       <section className="base">
         <div><h1>{base.name}</h1><p className="dim">{CLASSES[base.cls]}, nivel {base.req}{base.implicits.length > 0 && `. ${base.implicits.join(', ').replace(/\n/g, ', ')}`}</p></div>
         <label>Nivel de ítem<input type="number" inputMode="numeric" min={1} max={100} value={level ?? ilvl} onChange={(e) => { setLevel(e.target.value); const n = Math.round(Number(e.target.value)); if (n >= 1 && n <= 100) update(() => ({ ilvl: n })); }} onBlur={() => setLevel(undefined)} /></label>
-        {!begun && (changing ? <div className="change"><BasePicker bases={bases} label="Buscar otra base" onPick={setBase} /></div> : <button type="button" onClick={() => setChanging(true)}>Cambiar base</button>)}
+        {!begun && (changing ? <div className="change"><BasePicker bases={bases} label="Buscar otra base" onPick={setBase} /><button type="button" className="link" onClick={() => setChanging(false)}>Cancelar</button></div> : <button type="button" onClick={() => setChanging(true)}>Cambiar base</button>)}
       </section>
       {craft.stale && <p className="note">Los datos del juego han cambiado. Conservo tus objetivos, pero tienes que volver a indicar los mods del ítem. <button type="button" className="link" onClick={() => update(() => ({ stale: undefined }))}>Entendido</button></p>}
 

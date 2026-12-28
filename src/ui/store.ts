@@ -26,6 +26,8 @@ export const BLANK: Item = { rarity: 0, mods: [] };
 export const OPTIONS: Options = { mode: 'fast', floorException: true, allowRestart: true };
 export const itemOf = (c: Craft): Item => c.history.at(-1)?.after ?? c.start;
 export const nameOf = (c: Craft) => c.name ?? c.base;
+/** Cambia la base. El nombre de una plantilla deja de valer si nombra la base anterior. */
+export const rebase = (c: Craft, b: { name: string }): Partial<Craft> => ({ base: b.name, ...(b.name !== c.base && c.name?.includes(c.base) && { name: undefined }) });
 export const isManual = (h: Entry) => h.action.id === 'manual';
 /** Pasos dados en el juego: las correcciones a mano no cuentan. */
 export const stepsOf = (c: Craft) => c.history.filter((h) => !isManual(h)).length;
@@ -54,7 +56,7 @@ export function create(built: string, from: Partial<Craft> & { base: string }): 
 const refresh = (c: Craft, built: string): Craft => (c.built === built ? c : { ...c, built, start: BLANK, history: [], phase: 'setup', got: [], done: false, stale: true });
 
 function load(built: string): { crafts: Craft[]; kept: Craft[]; migrated?: string } {
-  const kept = Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).map(read).filter((c): c is Craft => !!c?.id && !!c.base);
+  const kept = Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).map(read).filter((c): c is Craft => !!c?.id && !!c.base && Array.isArray(c.targets) && Array.isArray(c.history) && !!c.start && !!c.options);
   const crafts = kept.map((c) => refresh(c, built)), old = read(OLD);
   if (!old?.targets || (!old.targets.length && !old.item?.mods.length)) return { crafts, kept };
   const c = refresh(create(old.built, { base: old.base, ilvl: old.ilvl, start: old.item, targets: old.targets, options: old.options, history: old.history ?? [], phase: old.history ? 'craft' : 'setup' }), built);

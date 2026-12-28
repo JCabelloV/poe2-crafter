@@ -10,11 +10,11 @@ import { CraftList, Home } from './Home';
 import { Mechanics } from './Mechanics';
 import { useItemPaste } from './paste';
 import { Prepare } from './Prepare';
-import { create, nameOf, useCrafts, withItem, type Craft as Saved } from './store';
+import { BLANK, create, nameOf, rebase, useCrafts, withItem, type Craft as Saved } from './store';
 
 interface Index { version: string; league: string; built: string; bases: Base[] }
 
-const json = <T,>(file: string): Promise<T> => fetch(`./data/${file}`).then((r) => { if (!r.ok) throw new Error(`No se pudo cargar ${file}`); return r.json(); });
+const json = <T,>(file: string): Promise<T> => fetch(`./data/${file}`).catch(() => { throw new Error('No hay conexión con la app'); }).then((r) => { if (!r.ok) throw new Error(`No se pudo cargar ${file}`); return r.json(); });
 const classes = new Map<string, Promise<ItemClassData>>();
 function classData(file: string): Promise<ItemClassData> {
   let d = classes.get(file);
@@ -40,6 +40,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
     classData(file).then((data) => live && setLoaded({ file, data }), (e: Error) => live && setLoaded({ file, error: e.message }));
     return () => { live = false; };
   }, [file]);
+  useEffect(() => setNote((n) => (n && n.id === craft?.id ? n : undefined)), [craft?.id]);
   useEffect(() => { window.scrollTo(0, 0); }, [craft?.id, craft?.phase]);
   useEffect(() => { document.title = craft ? `${nameOf(craft)} · Crafteo PoE 2` : 'Crafteo paso a paso · Path of Exile 2'; }, [craft]);
   const here = loaded?.file === file ? loaded : undefined, raw = here?.data, runes = craft?.options.runes, data = useMemo(() => raw && withRunes(withBase(raw, base.implicits), runes), [raw, base, runes]);
@@ -58,12 +59,17 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
     try {
       const d = withBase(await classData(head.base.file), head.base.implicits), { item, unknown } = parseMods(text, head.rarity, d);
       const said = `${head.base.name} con ${item.mods.length === 1 ? '1 mod' : `${item.mods.length} mods`}.${unknown.length ? ` No reconozco: ${unknown.join('; ')}. Añádelo a mano si es un prefijo o un sufijo.` : ''}`;
-      if (craft?.history.length && head.base.file !== base.file) { setNotice(`Has copiado una base distinta (${head.base.name}). Crea un crafteo nuevo para ella.`); return; }
-      if (craft) { setNotice(said); store.update(craft.id, (c) => ({ base: head.base.name, ilvl: head.ilvl, ...withItem(c, item), stale: undefined, ...(head.base.file !== base.file && { targets: [] }) })); }
-      else { const c = create(index.built, { base: head.base.name, ilvl: head.ilvl, start: item }); add(c); setNotice(said, c.id); }
+      const other = craft && head.base.file !== base.file && (craft.history.length > 0 || craft.targets.length > 0);
+      if (craft && !other) { setNotice(said); store.update(craft.id, (c) => ({ ...rebase(c, head.base), ilvl: head.ilvl, ...withItem(c, item), stale: undefined })); }
+      else { const c = create(index.built, { base: head.base.name, ilvl: head.ilvl, start: item }); add(c); setNotice(other ? `He abierto un crafteo aparte para este ítem. El anterior sigue en Inicio. ${said}` : said, c.id); }
     } catch (e) { setNotice(e instanceof Error ? `${e.message}.` : String(e)); }
   };
-  const update = (change: (c: Saved) => Partial<Saved>) => store.update(craft!.id, change);
+  const update = (change: (c: Saved) => Partial<Saved>) => { setNote(undefined); store.update(craft!.id, change); };
+  /** Los objetivos no valen para otra clase de ítem: si los hay, se abre un crafteo aparte en vez de borrarlos. */
+  const rebased = (b: Base) => {
+    if (b.file !== base.file && craft!.targets.length) { const c = create(index.built, { base: b.name, ilvl: craft!.ilvl }); add(c); setNotice(`He abierto un crafteo aparte para ${b.name}. El anterior sigue en Inicio.`, c.id); }
+    else update((c) => ({ ...rebase(c, b), ...(b.file !== base.file && { start: BLANK, history: [], got: [] }) }));
+  };
 
   return (
     <>
@@ -72,7 +78,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
       {craft?.phase !== 'craft' && <PasteAnywhere onText={paste} />}
       {!craft ? <Home store={store} bases={index.bases} notice={notice} onBase={(b) => add(create(index.built, { base: b?.name ?? 'Vile Robe' }))} onPaste={paste} onTemplate={template} />
         : here?.error ? <p className="boot" role="alert">{here.error}. Recarga la página.</p>
-          : craft.phase === 'setup' ? <Prepare key={craft.id} {...{ craft, update, base, data, notice }} bases={index.bases} onPaste={paste} />
+          : craft.phase === 'setup' ? <Prepare key={craft.id} {...{ craft, update, base, data, notice }} bases={index.bases} onBase={rebased} onPaste={paste} />
             : data ? <Craft key={craft.id} {...{ craft, update, base, data, currency }} bases={index.bases} onAgain={() => add(create(index.built, { base: craft.base, name: craft.name, ilvl: craft.ilvl, targets: craft.targets, options: craft.options, phase: 'craft' }))} />
               : <p className="boot">Cargando…</p>}
       <footer>

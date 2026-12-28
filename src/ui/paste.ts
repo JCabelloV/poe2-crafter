@@ -52,6 +52,8 @@ export function readPaste(text: string, bases: Base[], base: Base, w: ItemWorld,
   const head = parseHeader(text, bases);
   if (typeof head === 'string') return { k: 'error', text: head };
   if (head.base.file !== base.file) return { k: 'error', text: `Has copiado una base distinta (${head.base.name}). Este crafteo usa ${base.name}.` };
+  if (head.base.name !== base.name) return { k: 'error', text: `Has copiado otra base (${head.base.name}). Este crafteo usa ${base.name}.` };
+  if (head.ilvl !== w.pool.ilvl) return { k: 'error', text: `El ítem copiado es de nivel ${head.ilvl} y este crafteo usa nivel ${w.pool.ilvl}. Si el nivel del crafteo está mal, corrígelo en «Cambiar objetivos».` };
   const { item: read, unknown } = parseMods(text, head.rarity, data);
   for (const move of moves) {
     const n = expand(w, move.action, item), found = n ? reach(w, n, read) : [];

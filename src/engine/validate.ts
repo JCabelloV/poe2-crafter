@@ -28,7 +28,8 @@ export function targetProblems(data: ItemClassData, ilvl: number, targets: Targe
   const low = targets.filter((t) => reachable(data, ilvl, t).length < t.count);
   for (const t of low) {
     const levels = t.any.map((c) => Math.min(...data.mods.filter((m) => m.type === c.type && m.level >= c.minLevel).map((m) => m.level))).sort((a, b) => a - b);
-    out.push(`${label(t)} necesita nivel de ítem ${levels[t.count - 1]} y el tuyo es ${ilvl}.`);
+    const asked = t.any.map((c) => (data.mods.find((m) => m.type === c.type && m.level === c.minLevel)?.text ?? text(c.type)).replace(/\n/g, ' / '));
+    out.push(`«${asked.join('» o «')}» necesita nivel de ítem ${levels[t.count - 1]} y el tuyo es ${ilvl}.`);
   }
   const types = targets.flatMap((t) => t.any.map((c) => c.type));
   for (const type of new Set(types.filter((x, i) => types.indexOf(x) !== i))) out.push(`«${text(type)}» está en dos objetivos. Déjalo solo en uno.`);
@@ -50,12 +51,14 @@ export function targetProblems(data: ItemClassData, ilvl: number, targets: Targe
   return out;
 }
 
-export function itemProblems(data: ItemClassData, item: Item): string[] {
+/** Con `ilvl` avisa también de los tiers que ese nivel no permite. Los de essence y Bloodvial no dependen de él. */
+export function itemProblems(data: ItemClassData, item: Item, ilvl?: number): string[] {
   const out: string[] = [];
+  for (const { m } of item.mods) { const a = data.mods[m]; if (ilvl !== undefined && !a.only && !a.blood && a.level > ilvl) out.push(`«${a.text.replace(/\n/g, ' / ')}» solo sale desde el nivel de ítem ${a.level} y el tuyo es ${ilvl}.`); }
   for (const side of ['P', 'S'] as Side[]) {
     const n = item.mods.filter((m) => data.mods[m.m].side === side).length;
     const cap = capOf(data, item.rarity, side) + (item.rarity === 2 ? item.mods.filter((m) => data.mods[m.m].room === side).length : 0);
-    if (n > cap) out.push(`El ítem tiene ${n} ${sideName(side)}s y su rareza admite ${cap}.`);
+    if (n > cap) out.push(`El ítem tiene ${n} ${sideName(side)}${n === 1 ? '' : 's'} y su rareza admite ${cap}.`);
   }
   if (item.mods.filter((m) => m.des).length > 1) out.push('Solo puede haber un mod profanado.');
   if (item.mods.filter((m) => m.craft).length > (data.crafts ?? 1)) out.push(data.crafts ? `Solo puede haber ${data.crafts} mods crafteados.` : 'Solo puede haber un mod crafteado.');

@@ -27,8 +27,8 @@ export function ItemEditor({ data, ilvl, item, onChange }: { data: ItemClassData
   const on = (side: Side) => item.mods.filter((m) => data.mods[m.m].side === side).length;
   const room = (side: Side) => item.mods.filter((m) => data.mods[m.m].room === side).length;
   const add = (_: string, tiers: number[]) => {
-    const m = tiers.find((t) => data.mods[t].level <= ilvl) ?? tiers[0], a = data.mods[m], rare = item.rarity === 2 || on(a.side) >= 1 || !!origin(a);
-    onChange({ rarity: (rare ? 2 : 1) as Rarity, mods: [...item.mods, { m, ...(a.des && { des: true }), ...(a.only && { craft: true }), ...(a.blood && { frac: true }) }] });
+    const m = tiers.find((t) => data.mods[t].level <= ilvl) ?? tiers[0], a = data.mods[m], rare = item.rarity === 2 || on(a.side) >= capOf(data, 1, a.side) || !!origin(a);
+    onChange({ rarity: (rare ? 2 : 1) as Rarity, mods: [...item.mods, { m, ...(a.des && { des: true }), ...(a.only && { craft: true }), ...((a.blood || data.essences.some((e) => e.mod === m && e.frac)) && { frac: true }) }] });
   };
   const taken = new Set(item.mods.map((m) => data.mods[m.m].type));
   return (
@@ -82,7 +82,8 @@ export function TargetEditor({ data, ilvl, targets, onChange }: { data: ItemClas
 }
 
 const pickChoice = (data: ItemClassData, ilvl: number, type: string, tiers: number[], exact: boolean) => {
-  const m = tiers.find((t) => data.mods[t].level <= ilvl);
+  // Si el nivel no permite el valor pedido, se deja puesto y la validación dice qué nivel hace falta.
+  const m = tiers.find((t) => data.mods[t].level <= ilvl) ?? tiers.at(-1);
   return exact && m !== undefined ? { type, minLevel: data.mods[m].level } : defaultChoice(data, ilvl, type);
 };
 
