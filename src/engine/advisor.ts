@@ -17,6 +17,7 @@ export interface Suggestion {
   worth: number;
 }
 export interface Advice {
+  /** Con `done` puede haber `best`: la jugada para seguir buscando opcionales. */
   status: 'done' | 'impossible' | 'go';
   best?: Suggestion;
   others: Suggestion[];
@@ -33,7 +34,14 @@ export class Advisor {
   private readonly ranked = new Map<string, Suggestion[]>();
   constructor(readonly problem: Problem) { this.solver = new Solver(problem); }
 
-  done(item: Item) { return this.solver.isGoal(this.solver.item.sketch(item)); }
+  /** Terminado, o con lo imprescindible y sin que compense buscar los opcionales. */
+  done(item: Item) {
+    const k = this.solver.item.sketch(item);
+    if (this.solver.isGoal(k)) return true;
+    if (!this.solver.isEnough(k)) return false;
+    const best = this.rank(item)[0];
+    return !best || this.solver.settle(k) <= best.worth;
+  }
 
   private achieved(item: Item): boolean[] { return this.solver.item.sketch(item).st.map((x) => x === 1); }
 
@@ -110,15 +118,16 @@ export class Advisor {
   }
 
   advise(item: Item): Advice {
-    if (this.done(item)) return { status: 'done', others: [], exact: true };
+    const sketch = this.solver.item.sketch(item);
+    if (this.solver.isGoal(sketch)) return { status: 'done', others: [], exact: true };
     const [best, ...rest] = this.rank(item);
-    if (!best || best.worth >= DEAD * 0.99) return { status: 'impossible', others: [], exact: true };
+    if (!best || best.worth >= DEAD * 0.99) return { status: this.solver.isEnough(sketch) ? 'done' : 'impossible', others: [], exact: true };
     const miss = best.outcomes.filter((o) => !o.gained.length || o.lost.length)[0];
     const next = miss && !this.done(miss.example) ? this.rank(miss.example)[0] : undefined;
     const family = (s: Suggestion) => s.action.uses[0].replace(/^(Greater|Perfect|Preserved|Ancient) /, '');
     const kinds = new Set([family(best)]), others: Suggestion[] = [];
     for (const s of rest) if (others.length < 3 && s.worth < DEAD * 0.99 && !kinds.has(family(s))) { kinds.add(family(s)); others.push(s); }
-    return { status: 'go', best, others, recovery: next && { example: miss.example, next }, exact: this.solver.converged };
+    return { status: this.done(item) ? 'done' : 'go', best, others, recovery: next && { example: miss.example, next }, exact: this.solver.converged };
   }
 
   /**

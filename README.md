@@ -13,6 +13,7 @@ npm run data     # vuelve a generar public/data tras un parche (añade -- --refr
 ## Cómo está hecho
 
 - `src/engine/actions.ts`: todas las jugadas, cada una como datos (currency, omens y efecto).
+- `src/engine/pool.ts`: qué mods pueden salir y qué objetivo cumple cada uno.
 - `src/engine/world.ts`: las reglas del juego, escritas una vez. Corren sobre un estado resumido y sobre el ítem exacto.
 - `src/engine/solver.ts`: valor de cada estado resumido, por iteración de política.
 - `src/engine/advisor.ts`: compara las jugadas sobre el ítem exacto y elige.

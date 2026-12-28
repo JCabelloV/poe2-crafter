@@ -50,7 +50,8 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   for (const { side, word } of SIDES) push({ uses: ['Orb of Annulment', `Omen of ${word} Annulment`], from: 2, to: 2, effect: { kind: 'remove', remove: { side } } });
   push({ uses: ['Orb of Annulment', 'Omen of Light'], from: 2, to: 2, effect: { kind: 'remove', remove: { onlyDesecrated: true } } });
 
-  const wanted = (i: number) => targets.some((t) => t.type === data.mods[i].type && data.mods[i].level >= t.minLevel);
+  const choices = targets.flatMap((t) => t.any);
+  const wanted = (i: number) => choices.some((t) => t.type === data.mods[i].type && data.mods[i].level >= t.minLevel);
   const seen = new Set<string>();
   for (const e of data.essences) {
     const mark = isMark(data.mods[e.mod]);
@@ -68,7 +69,7 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
     const sides: { side?: Side; omen?: string }[] = [{}, ...SIDES.map(({ side, word }) => ({ side, omen: `Omen of ${word} Necromancy` }))];
     const lords: { lord?: string; omen?: string }[] = [{}];
     if (!ARMOUR.includes(data.cls))
-      for (const [lord, omen] of LORDS) if (targets.some((t) => data.mods.some((m) => m.type === t.type && m.des === lord))) lords.push({ lord, omen });
+      for (const [lord, omen] of LORDS) if (choices.some((t) => data.mods.some((m) => m.type === t.type && m.des === lord))) lords.push({ lord, omen });
     for (const s of sides) for (const l of lords) for (const echoes of [false, true])
       push({ uses: [`${grade} ${bone}`, s.omen, l.omen, echoes ? 'Omen of Abyssal Echoes' : undefined].filter((x): x is string => !!x), from: 2, to: 2, effect: { kind: 'bone', floor, side: s.side, lord: l.lord, echoes } });
   }
@@ -81,7 +82,7 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
 
   const ELEMENTS: [string, string][] = [['Blazing Flux', 'Fire'], ['Chilling Flux', 'Cold'], ['Crackling Flux', 'Lightning']];
   for (const [flux, element] of ELEMENTS)
-    if (targets.some((t) => t.type === resistance(element))) push({ uses: [flux], from: 2, to: 2, effect: { kind: 'flux', element, from: ELEMENTS.map(([, e]) => e).filter((e) => e !== element) } });
+    if (choices.some((t) => t.type === resistance(element))) push({ uses: [flux], from: 2, to: 2, effect: { kind: 'flux', element, from: ELEMENTS.map(([, e]) => e).filter((e) => e !== element) } });
 
   if (options.allowRestart) for (const from of [1, 2] as const) push({ uses: [NEW_BASE], from, to: 0, effect: { kind: 'restart' } });
   return out;

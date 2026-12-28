@@ -1,22 +1,46 @@
 import type { Item, ItemClassData, Side, Target } from './types';
-import { isMark } from './pool';
+import { isMark, reachable } from './pool';
 import { sideName } from './explain';
 
 export const LIMIT = 3;
 
+/** ¿Se pueden elegir los mods de todos los objetivos sin repetir familia? */
+function compatible(data: ItemClassData, ilvl: number, targets: Target[]): boolean {
+  const need = targets.flatMap((t) => {
+    const fams = reachable(data, ilvl, t).map((c) => [...new Set(data.mods.filter((m) => m.type === c.type && m.level <= ilvl).flatMap((m) => m.fams))]);
+    return Array.from({ length: t.count }, () => fams);
+  });
+  const place = (i: number, taken: string[]): boolean => i === need.length || need[i].some((f) => !f.some((x) => taken.includes(x)) && place(i + 1, [...taken, ...f]));
+  return place(0, []);
+}
+
 /** Motivos por los que un objetivo no se puede conseguir. */
 export function targetProblems(data: ItemClassData, ilvl: number, targets: Target[]): string[] {
-  const out: string[] = [], tiers = targets.map((t) => data.mods.filter((m) => m.type === t.type && m.level >= t.minLevel));
-  const label = (i: number) => `«${(data.mods.find((m) => m.type === targets[i].type)?.text ?? targets[i].type).replace(/\n/g, ' / ')}»`;
+  const out: string[] = [];
+  const text = (type: string) => (data.mods.find((m) => m.type === type)?.text ?? type).replace(/\n/g, ' / ');
+  const label = (t: Target) => `«${t.any.map((c) => text(c.type)).join('» o «')}»`;
   for (const side of ['P', 'S'] as Side[]) {
-    const n = targets.filter((t) => t.type[0] === side).length;
+    const n = targets.filter((t) => t.any[0].type[0] === side).reduce((sum, t) => sum + t.count, 0);
     if (n > LIMIT) out.push(`Has pedido ${n} ${sideName(side)}s y un ítem Raro admite ${LIMIT}.`);
   }
-  tiers.forEach((list, i) => { if (!list.some((m) => m.level <= ilvl)) out.push(`${label(i)} necesita nivel de ítem ${Math.min(...list.map((m) => m.level))} y el tuyo es ${ilvl}.`); });
-  targets.forEach((_, i) => targets.slice(0, i).forEach((__, j) => {
-    if (tiers[i].some((a) => a.fams.some((f) => tiers[j].some((b) => b.fams.includes(f))))) out.push(`${label(j)} y ${label(i)} son de la misma familia y no pueden ir juntos.`);
-  }));
-  const only = (flag: 'des' | 'only' | 'blood') => tiers.filter((l) => l.length && l.every((m) => m[flag])).length;
+  const low = targets.filter((t) => reachable(data, ilvl, t).length < t.count);
+  for (const t of low) {
+    const levels = t.any.map((c) => Math.min(...data.mods.filter((m) => m.type === c.type && m.level >= c.minLevel).map((m) => m.level))).sort((a, b) => a - b);
+    out.push(`${label(t)} necesita nivel de ítem ${levels[t.count - 1]} y el tuyo es ${ilvl}.`);
+  }
+  const types = targets.flatMap((t) => t.any.map((c) => c.type));
+  for (const type of new Set(types.filter((x, i) => types.indexOf(x) !== i))) out.push(`«${text(type)}» está en dos objetivos. Déjalo solo en uno.`);
+  if (targets.length && targets.every((t) => t.optional)) out.push('Marca al menos un objetivo como imprescindible.');
+  if (low.length) return out;
+  const clashes = targets.flatMap((a, i) => targets.slice(0, i).filter((b) => !compatible(data, ilvl, [b, a])).map((b) => `${label(b)} y ${label(a)} son de la misma familia y no pueden ir juntos.`));
+  for (const t of targets) if (!compatible(data, ilvl, [t])) out.push(`No hay ${t.count} mods de familias distintas entre ${label(t)}.`);
+  out.push(...clashes);
+  if (!out.length && !compatible(data, ilvl, targets)) out.push('Estos objetivos no caben juntos, porque sus mods comparten familia.');
+  // Cuántos mods de un origen especial hacen falta como mínimo.
+  const only = (flag: 'des' | 'only' | 'blood') => targets.reduce((n, t) => {
+    const common = reachable(data, ilvl, t).filter((c) => data.mods.some((m) => m.type === c.type && m.level >= c.minLevel && m.level <= ilvl && !m[flag])).length;
+    return n + Math.max(0, t.count - common);
+  }, 0);
   if (only('des') > 1) out.push('Solo cabe un mod profanado por ítem y has pedido más de uno.');
   if (only('only') > 1) out.push('Solo cabe un mod crafteado por ítem y has pedido más de uno que solo da una essence.');
   if (only('blood') > 1) out.push('Solo cabe un mod Bloodforged por ítem y has pedido más de uno.');

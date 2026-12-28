@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Client } from '../client';
 import type { Advice, Estimate, RouteStep, Suggestion } from '../engine/advisor';
-import type { Action, Item, ItemClassData, ItemMod, Mode, Options, Rarity, Side, Target } from '../engine/types';
+import type { Action, Item, ItemClassData, ItemMod, Mode, Options, Side, Target } from '../engine/types';
 import { actionName, explain, flags, instructions, modLine, pct, sideName } from '../engine/explain';
 import { parseHeader, parseMods, type Base } from '../engine/parse';
 import { isMark, Pool } from '../engine/pool';
 import { itemProblems, targetProblems } from '../engine/validate';
 import { ItemWorld } from '../engine/world';
-import { matches, ModPicker, ModText, origin, SideTag } from './ModPicker';
+import { choiceText, ItemEditor, RARITIES, SIDES, TargetEditor } from './Editors';
+import { matches, ModText } from './ModPicker';
 import { Report } from './Report';
 
 const CLASSES: Record<string, string> = {
@@ -15,7 +16,6 @@ const CLASSES: Record<string, string> = {
   Dagger: 'Daga', Claw: 'Garra', Flail: 'Mangual', Spear: 'Lanza', Bow: 'Arco', Crossbow: 'Ballesta', Quiver: 'Carcaj', Wand: 'Varita', Staff: 'Báculo', Warstaff: 'Bastón de combate', Sceptre: 'Cetro', Talisman: 'Talismán', TrapTool: 'Trampa',
   'Body Armour': 'Armadura de cuerpo', Helmet: 'Casco', Gloves: 'Guantes', Boots: 'Botas', Focus: 'Foco', Buckler: 'Broquel', Targe: 'Tarja', CrestShield: 'Escudo blasonado', TowerShield: 'Escudo de torre', Ring: 'Anillo', Amulet: 'Amuleto', Belt: 'Cinturón',
 };
-const RARITIES = ['Normal', 'Mágico', 'Raro'];
 const BLANK: Item = { rarity: 0, mods: [] };
 
 interface Entry { action: Action; pick?: number; before: Item; after: Item }
@@ -23,7 +23,7 @@ interface Saved { base: string; ilvl: number; item: Item; targets: Target[]; opt
 interface Index { version: string; league: string; built: string; bases: Base[] }
 interface Currency { scarcity: Record<string, number>; icons: Record<string, string> }
 
-const KEY = 'poe2-crafter';
+const KEY = 'poe2-crafter-2';
 const restore = (): Saved | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; } };
 const json = <T,>(file: string): Promise<T> => fetch(`./data/${file}`).then((r) => { if (!r.ok) throw new Error(`No se pudo cargar ${file}`); return r.json(); });
 
@@ -119,6 +119,7 @@ function Setup({ index, base, changeBase, ilvl, setIlvl, item, setItem, targets,
       </section>
       <section>
         <h2>Mods que quieres</h2>
+        <p className="hint">Si te sirven varios, pulsa «También me vale otro». Marca «Opcional» lo que no merezca arriesgar el ítem.</p>
         {data && <TargetEditor data={data} ilvl={ilvl} targets={targets} onChange={setTargets} />}
         <h2>Cómo decidir</h2>
         <fieldset>
@@ -137,82 +138,17 @@ function Setup({ index, base, changeBase, ilvl, setIlvl, item, setItem, targets,
   );
 }
 
-function ItemEditor({ data, ilvl, item, onChange }: { data: ItemClassData; ilvl: number; item: Item; onChange: (i: Item) => void }) {
-  const set = (i: number, m: ItemMod) => onChange({ ...item, mods: item.mods.map((x, j) => (j === i ? m : x)) });
-  const add = (_: string, tiers: number[]) => {
-    const m = tiers.find((t) => data.mods[t].level <= ilvl) ?? tiers[0], a = data.mods[m];
-    onChange({ rarity: Math.max(item.rarity, item.mods.length >= 2 || origin(a) ? 2 : 1) as Rarity, mods: [...item.mods, { m, ...(a.des && { des: true }), ...(a.only && { craft: true }), ...(a.blood && { frac: true }) }] });
-  };
-  return (
-    <>
-      <div className="segmented" role="group" aria-label="Rareza">
-        {RARITIES.map((name, r) => <button type="button" key={name} aria-pressed={item.rarity === r} onClick={() => onChange({ rarity: r as Rarity, mods: r === 0 ? [] : item.mods })}>{name}</button>)}
-      </div>
-      <ul className="mods">
-        {item.mods.map((m, i) => (
-          <li key={i}>
-            <div className="row"><SideTag side={data.mods[m.m].side} /><TierSelect data={data} ilvl={ilvl} type={data.mods[m.m].type} value={m.m} onChange={(v) => set(i, { ...m, m: v })} /><button type="button" className="x" aria-label="Quitar este mod" onClick={() => onChange({ ...item, mods: item.mods.filter((_, j) => j !== i) })}>×</button></div>
-            <div className="flags">
-              {([['frac', 'Fracturado'], ['des', 'Profanado'], ['craft', 'Crafteado']] as const).map(([k, name]) => <label key={k}><input type="checkbox" checked={!!m[k]} onChange={(e) => { const { [k]: _, ...rest } = m; set(i, e.target.checked ? { ...rest, [k]: true } : rest); }} />{name}</label>)}
-            </div>
-          </li>
-        ))}
-      </ul>
-      {!item.mods.length && <p className="hint">Sin mods. Empezarás desde una base blanca.</p>}
-      {item.mods.length < 6 && <ModPicker data={data} ilvl={ilvl} label="Añadir un mod que ya tiene" taken={new Set(item.mods.map((m) => data.mods[m.m].type))} onPick={add} />}
-    </>
-  );
-}
-
-function TierSelect({ data, ilvl, type, value, onChange }: { data: ItemClassData; ilvl: number; type: string; value: number; onChange: (m: number) => void }) {
-  const tiers = data.mods.map((_, i) => i).filter((i) => data.mods[i].type === type).sort((a, b) => data.mods[b].level - data.mods[a].level);
-  return (
-    <select value={value} aria-label="Tier" onChange={(e) => onChange(Number(e.target.value))}>
-      {tiers.map((i) => <option key={i} value={i} disabled={data.mods[i].level > ilvl}>{data.mods[i].text.replace(/\n/g, ' / ')} (nivel {data.mods[i].level}{origin(data.mods[i]) && `, ${origin(data.mods[i])}`})</option>)}
-    </select>
-  );
-}
-
-function TargetEditor({ data, ilvl, targets, onChange }: { data: ItemClassData; ilvl: number; targets: Target[]; onChange: (t: Target[]) => void }) {
-  const add = (type: string, tiers: number[]) => {
-    const levels = [...new Set(tiers.map((t) => data.mods[t].level).filter((l) => l <= ilvl))];
-    onChange([...targets, { type, minLevel: levels[Math.min(1, levels.length - 1)] ?? data.mods[tiers.at(-1)!].level }]);
-  };
-  return (
-    <>
-      {(['P', 'S'] as Side[]).map((side) => (
-        <div key={side} className="slots">
-          <h3>{sideName(side)}s <small>{targets.filter((t) => t.type[0] === side).length} de 3</small></h3>
-          {targets.map((t, i) => {
-            if (t.type[0] !== side) return null;
-            const levels = [...new Map(data.mods.filter((m) => m.type === t.type).sort((a, b) => b.level - a.level).map((m) => [m.level, m])).values()];
-            return (
-              <div className="row" key={t.type}>
-                <select value={t.minLevel} aria-label="Tier mínimo" onChange={(e) => onChange(targets.map((x, j) => (j === i ? { ...x, minLevel: Number(e.target.value) } : x)))}>
-                  {levels.map((m) => <option key={m.level} value={m.level} disabled={m.level > ilvl}>{m.text.replace(/\n/g, ' / ')}{m !== levels[0] && ' o mejor'}</option>)}
-                </select>
-                <button type="button" className="x" aria-label="Quitar este objetivo" onClick={() => onChange(targets.filter((_, j) => j !== i))}>×</button>
-              </div>
-            );
-          })}
-        </div>
-      ))}
-      <ModPicker data={data} ilvl={ilvl} label="Añadir un mod que quieres" taken={new Set(targets.map((t) => t.type))} onPick={add} />
-    </>
-  );
-}
-
 function ItemCard({ w, base, item, title }: { w: ItemWorld; base: Base; item: Item; title?: string }) {
   return (
     <div className={`item r${item.rarity}`}>
       <p className="item-name">{title ?? base.name}<small>{RARITIES[item.rarity]}</small></p>
-      {(['P', 'S'] as Side[]).map((side) => item.mods.filter((m) => w.sideOf(m.m) === side).map((m, i) => (
+      {SIDES.map((side) => [...item.mods.filter((m) => w.sideOf(m.m) === side).map((m, i) => (
         <div key={side + i} className={`mod${m.frac ? ' frac' : m.des ? ' des' : m.craft ? ' craft' : ''}${w.pool.roles[m.m]?.ok ? ' ok' : ''}`}>
           <span><ModText text={isMark(w.pool.mods[m.m]) ? 'Mark of the Abyssal Lord' : w.pool.mods[m.m].text} /></span>
           <small>{[sideName(side), ...flags(m)].join(', ')}</small>
         </div>
-      )))}
-      {!item.mods.length && <p className="empty">Sin mods</p>}
+      )), ...Array.from({ length: Math.max(0, [0, 1, 3][item.rarity] - item.mods.filter((m) => w.sideOf(m.m) === side).length) }, (_, i) => <div className="mod free" key={`${side}e${i}`}>Hueco de {sideName(side)} libre</div>)])}
+      {item.rarity === 0 && <p className="empty">Sin mods</p>}
     </div>
   );
 }
@@ -233,6 +169,7 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
   const [client, setClient] = useState<Client>(), [advice, setAdvice] = useState<{ item: Item; advice: Advice }>(), [failure, setFailure] = useState('');
   const [chosen, setChosen] = useState<Suggestion>(), [plan, setPlan] = useState<{ title: string; steps: RouteStep[]; ended: boolean }>(), [busy, setBusy] = useState(false), [editing, setEditing] = useState<Item>();
   const [estimate, setEstimate] = useState<Estimate & { final: boolean }>();
+  const [keepOn, setKeepOn] = useState<Item>();
   const top = useRef<HTMLElement>(null);
   const item = history.at(-1)?.after ?? start;
 
@@ -249,13 +186,14 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
     return () => { live = false; };
   }, [client, item]);
 
-  const now = advice?.item === item ? advice.advice : undefined, step = chosen ?? now?.best;
+  const answer = advice?.item === item ? advice.advice : undefined;
+  const now = answer?.status === 'done' && keepOn === item && answer.best ? { ...answer, status: 'go' as const } : answer, step = chosen ?? now?.best;
   const st = w.sketch(item).st;
   const done = (action: Action, pick: number | undefined, after: Item) => { setHistory([...history, { action, pick, before: item, after }]); setPlan(undefined); top.current?.scrollIntoView({ block: 'nearest' }); };
   const run = async (lucky: boolean) => {
     setBusy(true);
     try {
-      const steps = await client!.play(item, lucky ? 60 : 400, lucky), end = steps.at(-1)?.after ?? item, ended = w.sketch(end).st.every((x) => x === 1);
+      const steps = await client!.play(item, lucky ? 60 : 400, lucky), end = steps.at(-1)?.after ?? item, ended = w.sketch(end).st.every((x, i) => x === 1 || w.pool.slots[i].optional);
       setPlan({ title: lucky ? 'Ruta si todo sale bien' : ended ? `Simulación terminada en ${steps.length} pasos` : `Simulación parada en ${steps.length} pasos sin terminar`, steps, ended });
     } catch (e) { setFailure(String(e)); }
     setBusy(false);
@@ -267,7 +205,7 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
         <ItemCard w={w} base={base} item={item} />
         <h2>Objetivos</h2>
         <ul className="goals">
-          {targets.map((t, i) => <li key={t.type} className={st[i] === 1 ? 'ok' : ''}><span aria-hidden="true">{st[i] === 1 ? '✓' : '·'}</span><div>{data.mods.find((m) => m.type === t.type && m.level === t.minLevel)?.text.replace(/\n/g, ' / ')}{data.mods.some((m) => m.type === t.type && m.level > t.minLevel) && ' o mejor'}<small>{sideName(t.type[0] as Side)}{st[i] === 1 ? ', conseguido' : st[i] === 2 ? ', bloqueado por otro mod de su familia' : ', falta'}</small></div></li>)}
+          {targets.map((t, i) => <Goal key={t.any[0].type} data={data} target={t} have={w.pool.slots.flatMap((x, j) => (x.target === i ? [st[j]] : []))} />)}
         </ul>
         {editing ? (
           <div className="fix"><h2>Corregir el ítem</h2><ItemEditor data={data} ilvl={ilvl} item={editing} onChange={setEditing} />
@@ -279,11 +217,12 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
 
       <section className="step">
         {failure && <p className="problem" role="alert">No se pudo calcular: {failure}</p>}
-        {!now && !failure && <Thinking many={targets.length > 4} first={!advice} />}
-        {now?.status === 'done' && <Finished steps={history.length} />}
+        {!now && !failure && <Thinking many={w.pool.slots.length > 4} first={!advice} />}
+        {now?.status === 'done' && <Finished steps={history.length} missing={targets.filter((_, i) => w.pool.slots.some((x, j) => x.target === i && st[j] !== 1)).map((t) => t.any.map((c) => choiceText(data, c)).join(' o '))} onKeepOn={now.best && (() => setKeepOn(item))} />}
         {now?.status === 'impossible' && <div><h2>No hay forma de llegar desde aquí</h2><p>Con este ítem y sin cambiar de base, ninguna jugada consigue lo que pides. Permite empezar con otra base o pide un tier menor.</p></div>}
         {now?.status === 'go' && step && (
           <>
+            {st.every((x, i) => x === 1 || w.pool.slots[i].optional) && <p className="enough">Ya tienes todo lo imprescindible. Puedes parar aquí o seguir buscando lo opcional.</p>}
             <p className="count">Paso {history.length + 1}<span>{remaining(estimate)}</span></p>
             <h2 className="move">{actionName(step.action)}</h2>
             <Uses action={step.action} icons={currency.icons} />
@@ -354,11 +293,27 @@ function Thinking({ many, first }: { many: boolean; first: boolean }) {
   return <div className="thinking" role="status"><h2>Calculando la mejor jugada</h2><p>{first ? `Comparo todas las jugadas en cada situación posible. ${many ? 'Con tantos objetivos puede tardar hasta medio minuto' : 'Tarda unos segundos'} y solo pasa la primera vez.` : 'Un momento.'} {s > 1 && `${s} s`}</p><div className="bar" /></div>;
 }
 
-function Finished({ steps }: { steps: number }) {
+function Goal({ data, target, have }: { data: ItemClassData; target: Target; have: number[] }) {
+  const n = have.filter((x) => x === 1).length, ok = n >= target.count;
+  const state = ok ? 'conseguido' : have.includes(2) ? 'bloqueado por otro mod de su familia' : target.count > 1 ? `${n} de ${target.count}` : 'falta';
+  return (
+    <li className={ok ? 'ok' : ''}><span aria-hidden="true">{ok ? '✓' : '·'}</span>
+      <div>
+        {target.any.length > 1 && <b>{target.count} de estos:</b>}
+        {target.any.map((c) => <span className="line" key={c.type}>{choiceText(data, c)}</span>)}
+        <small>{sideName(target.any[0].type[0] as Side)}{target.optional && ', opcional'}, {state}</small>
+      </div>
+    </li>
+  );
+}
+
+function Finished({ steps, missing, onKeepOn }: { steps: number; missing: string[]; onKeepOn?: () => void }) {
   return (
     <div className="finished">
       <h2>Ítem terminado</h2>
-      <p>Tiene todos los mods que pedías{steps ? `, en ${steps} ${steps === 1 ? 'paso' : 'pasos'}` : ''}. Para rematarlo, en este orden:</p>
+      <p>Tiene {missing.length ? 'todo lo imprescindible' : 'todos los mods que pedías'}{steps ? `, en ${steps} ${steps === 1 ? 'paso' : 'pasos'}` : ''}.</p>
+      {missing.length > 0 && <p>Falta lo opcional: {missing.join('; ')}. Te sugiero parar, porque buscarlo gasta mucho o arriesga lo que ya tienes. {onKeepOn && <button type="button" className="link" onClick={onKeepOn}>Buscarlo de todas formas</button>}</p>}
+      <p>Para rematarlo, en este orden:</p>
       <ol>
         <li>Sube la calidad con la currency de su tipo.</li>
         <li>Usa Divine Orb si los valores han salido bajos. Cambia los números dentro del tier, no los mods.</li>

@@ -5,6 +5,10 @@ import { expand, ItemWorld, SketchWorld, type Next, type Sketch } from './world'
 import { acceleratedFixedPoint } from './anderson';
 
 export const DEAD = 1e7;
+/** Esfuerzo que merece un mod opcional, en la misma unidad que `effort`. */
+const OPTIONAL_WORTH = { fast: 5, saver: 25 };
+/** Jugada ficticia: dar el ítem por terminado sin los opcionales. */
+const STOP = -1;
 
 type Chance =
   | { k: 'mix'; ref: Int32Array; p: Float64Array }
@@ -57,21 +61,27 @@ export class Solver {
     this.cost = this.actions.map((a) => effort(a.uses, problem.options, problem.scarcity));
     this.sketch = new SketchWorld(this.pool);
     this.item = new ItemWorld(this.pool);
-    this.blood = problem.targets.flatMap((_, i) => (problem.data.mods.some((m, j) => m.blood && this.pool.roles[j]?.target === i && this.pool.roles[j]!.ok) ? [i] : []));
+    this.blood = this.pool.groups.flatMap((g) => (this.pool.slots[g.slots[0]].optional || !g.choices.every((c) => problem.data.mods.some((m) => m.blood && m.type === c.type)) ? [] : g.slots));
   }
 
   get size() { return this.sketches.length; }
   isGoal(s: Sketch) { return s.st.every((x) => x === 1); }
+  /** Tiene todo lo imprescindible, aunque falte algo opcional. */
+  isEnough(s: Sketch) { return s.st.every((x, i) => x === 1 || this.pool.slots[i].optional); }
+  /** Lo que cuesta renunciar a los opcionales que faltan. */
+  settle(s: Sketch) { return OPTIONAL_WORTH[this.problem.options.mode] * s.st.filter((x) => x !== 1).length; }
   /** Un mod fracturado que ocupa un sitio necesario no se puede quitar nunca. */
   isStuck(s: Sketch) {
-    if (s.st.some((x, i) => x === 2 && s.frac & (1 << i))) return true;
+    if (this.isEnough(s)) return false;
+    const { slots } = this.pool;
+    if (s.st.some((x, i) => x === 2 && !slots[i].optional && s.frac & (1 << i))) return true;
     // Con un mod fracturado ya no se puede usar un Bloodvial.
     if (this.blood.some((i) => s.st[i] !== 1) && this.sketch.facts(s).frac) return true;
-    return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + this.pool.sides.filter((x) => x === side).length > 3);
+    return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + slots.filter((x, i) => x.side === side && (!x.optional || s.frac & (1 << i))).length > 3);
   }
 
   private id(s: Sketch): number {
-    const stuck = this.isStuck(s), key = stuck ? 'stuck' : SketchWorld.key(s);
+    const stuck = this.isStuck(s), key = stuck ? 'stuck' : this.sketch.key(s);
     let i = this.ids.get(key);
     if (i === undefined) { i = this.sketches.length; this.ids.set(key, i); this.sketches.push(s); this.goal.push(!stuck && this.isGoal(s)); }
     return i;
@@ -89,13 +99,13 @@ export class Solver {
         return store({ k: 'mix', p: Float64Array.from(n.parts, (x) => x[0]), ref });
       }
       case 'choose': return store({ k: 'choose', ref: Int32Array.from(n.options, (o) => this.compileNext(o.next, own)) });
-      case 'add': return cached(`${SketchWorld.key(n.s)}+${n.add.floor}${n.add.side ?? ''}${n.add.count ?? 1}${n.add.frac ? 'f' : ''}${n.add.blood ?? ''}`, () => {
+      case 'add': return cached(`${this.sketch.key(n.s)}+${n.add.floor}${n.add.side ?? ''}${n.add.count ?? 1}${n.add.frac ? 'f' : ''}${n.add.blood ?? ''}`, () => {
         const d = this.sketch.adds(n.s, n.add);
         if (!d.length) return this.id(n.s);
         const once = { ...n.add, count: 1 as const };
         return this.compileNext({ k: 'mix', parts: d.map(([p, s]) => [p, n.add.count === 2 ? { k: 'add', s, add: once } : { k: 'state', s }]) }, own);
       });
-      case 'reveal': return cached(`${SketchWorld.key(n.s)}?${n.side}${n.floor}${n.lord ?? ''}${n.echoes}`, () => {
+      case 'reveal': return cached(`${this.sketch.key(n.s)}?${n.side}${n.floor}${n.lord ?? ''}${n.echoes}`, () => {
         const d = this.sketch.offers(n.s, n.side, n.floor);
         if (!d.length) return this.id(n.s);
         const ref = d.map((x) => this.id(x[1]));
@@ -108,8 +118,10 @@ export class Solver {
   /** Enumera todos los estados alcanzables desde los que se le piden. */
   private compile(seeds: Sketch[]) {
     seeds.forEach((s) => this.id(s));
+    const end = this.id({ ...this.sketch.blank(), r: 2, st: this.pool.slots.map(() => 1) });
     for (let i = this.moves.length; i < this.sketches.length; i++) {
       const s = this.sketches[i], own: number[] = [], moves: { a: number; n: number }[] = [], stuck = this.isStuck(s);
+      if (!this.goal[i] && this.isEnough(s)) moves.push({ a: STOP, n: end });
       if (!this.goal[i]) this.actions.forEach((a, j) => {
         if (stuck && a.effect.kind !== 'restart') return;
         const n = expand(this.sketch, a, s);
@@ -121,6 +133,7 @@ export class Solver {
     this.memo.clear();
   }
 
+  private price(action: number, state: number) { return action === STOP ? this.settle(this.sketches[state]) : this.cost[action]; }
   private read(ref: number) { return ref >= 0 ? this.value[ref] : this.chanceValue[~ref]; }
 
   private sweepChances(states: number, evaluate: (c: Chance) => number) { for (const c of this.owned[states]) this.chanceValue[c] = evaluate(this.chances[c]); }
@@ -153,7 +166,7 @@ export class Solver {
       const old = this.policy[i];
       let best = DEAD, pick = -1, current = Infinity;
       this.moves[i].forEach((m, j) => {
-        const v = this.cost[m.a] * scale + this.read(m.n);
+        const v = this.price(m.a, i) * scale + this.read(m.n);
         if (j === old) current = v;
         if (v < best) { best = v; pick = j; }
       });
@@ -182,7 +195,7 @@ export class Solver {
       if (this.goal[i]) continue;
       const m = this.moves[i][this.policy[i]];
       if (!m) { base[i] = DEAD; continue; }
-      base[i] = this.cost[m.a];
+      base[i] = this.price(m.a, i);
       row.clear(); walk(m.n, 1);
       for (const [r, p] of row) { if (r === i) self[i] = Math.min(p, 1 - 1e-9); else if (!this.goal[r]) { refs.push(r); probs.push(p); } }
     }
@@ -225,7 +238,7 @@ export class Solver {
     }
   }
 
-  private find(s: Item) { const k = this.item.sketch(s); return this.ids.get(this.isStuck(k) ? 'stuck' : SketchWorld.key(k)); }
+  private find(s: Item) { const k = this.item.sketch(s); return this.ids.get(this.isStuck(k) ? 'stuck' : this.sketch.key(k)); }
   knows(s: Item) { return this.find(s) !== undefined; }
   worth(s: Item): number { const i = this.find(s); return i === undefined ? DEAD : this.value[i]; }
 }

@@ -27,7 +27,9 @@ export interface Essence { name: string; mod: number; onRare: boolean; level: nu
 export interface ItemClassData { cls: string; mods: Affix[]; essences: Essence[] }
 export interface ItemMod { m: number; frac?: boolean; des?: boolean; craft?: boolean }
 export interface Item { rarity: Rarity; mods: ItemMod[] }
-export interface Target { type: string; minLevel: number }
+export interface Choice { type: string; minLevel: number }
+/** Un objetivo: `count` mods distintos entre los de `any`, todos del mismo lado. */
+export interface Target { any: Choice[]; count: number; optional?: boolean }
 
 export type Mode = 'saver' | 'fast';
 export interface Options {

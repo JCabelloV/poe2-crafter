@@ -6,7 +6,7 @@ import type { Item, Target } from '../src/engine/types';
 import { advisor, COLD, dice, ES, FIRE, goal, LIFE, rare, robe } from './helpers';
 
 const blood = robe.mods.flatMap((m, i) => (m.blood ? [i] : []));
-const target: Target = { type: robe.mods[blood[0]].type, minLevel: 65 };
+const target: Target = { any: [{ type: robe.mods[blood[0]].type, minLevel: 65 }], count: 1 };
 
 describe('Bloodvials', () => {
   const a = advisor(robe, [goal(robe, ES), target]), w = a.solver.item;
@@ -59,7 +59,7 @@ describe('Bloodvials', () => {
     expect(explain(w, a.rank(s.before)[0], s.before)).toContain('un intento por ítem');
   });
   it('avisa si pides dos o si el nivel de ítem no llega', () => {
-    const other = { type: robe.mods[blood[1]].type, minLevel: 65 };
+    const other = { any: [{ type: robe.mods[blood[1]].type, minLevel: 65 }], count: 1 };
     expect(targetProblems(robe, 82, [target, other]).join()).toContain('Bloodforged');
     expect(targetProblems(robe, 60, [target]).join()).toContain('nivel de ítem 65');
   });

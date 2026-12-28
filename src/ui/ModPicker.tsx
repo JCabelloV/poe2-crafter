@@ -25,7 +25,7 @@ export function origin(m: Affix) { return m.des ? 'solo profanando' : m.only ? '
 interface Group { type: string; side: Side; tiers: number[]; text: string; origin: string }
 
 /** Lista de mods agrupados por tipo. */
-export function ModPicker({ data, ilvl, taken, label, onPick }: { data: ItemClassData; ilvl: number; taken: Set<string>; label: string; onPick: (type: string, tiers: number[]) => void }) {
+export function ModPicker({ data, ilvl, side: only, taken, label, autoFocus, onClose, onPick }: { data: ItemClassData; ilvl: number; side: Side; taken: Set<string>; label: string; autoFocus?: boolean; onClose?: () => void; onPick: (type: string, tiers: number[]) => void }) {
   const [query, setQuery] = useState(''), [open, setOpen] = useState(false);
   const groups = useMemo(() => {
     const by = new Map<string, Group>();
@@ -37,26 +37,19 @@ export function ModPicker({ data, ilvl, taken, label, onPick }: { data: ItemClas
     for (const g of by.values()) { g.tiers.sort((a, b) => data.mods[b].level - data.mods[a].level); g.text = data.mods[g.tiers.find((i) => data.mods[i].level <= ilvl) ?? g.tiers[0]].text; }
     return [...by.values()].sort((a, b) => Number(!!a.origin) - Number(!!b.origin));
   }, [data, ilvl]);
-  const shown = groups.filter((g) => !taken.has(g.type) && matches(`${g.text} ${sideName(g.side)} ${g.origin}`, query));
+  const close = () => { setOpen(false); onClose?.(); };
+  const shown = groups.filter((g) => g.side === only && !taken.has(g.type) && matches(`${g.text} ${sideName(g.side)} ${g.origin}`, query));
   return (
-    <div className="picker" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}>
-      <input type="search" value={query} placeholder={label} aria-label={label} onFocus={() => setOpen(true)} onChange={(e) => { setQuery(e.target.value); setOpen(true); }} />
+    <div className="picker" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }} onKeyDown={(e) => { if (e.key === 'Escape') close(); }}>
+      <input type="search" autoFocus={autoFocus} value={query} placeholder={label} aria-label={label} onFocus={() => setOpen(true)} onChange={(e) => { setQuery(e.target.value); setOpen(true); }} />
       {open && (
         <div className="options" tabIndex={-1}>
-          {(['P', 'S'] as Side[]).map((side) => {
-            const list = shown.filter((g) => g.side === side);
-            return list.length > 0 && (
-              <div key={side}>
-                <p className="options-title">{sideName(side)}s</p>
-                {list.map((g) => (
-                  <button type="button" key={g.type} onClick={() => { onPick(g.type, g.tiers); setQuery(''); setOpen(false); }}>
-                    <span><ModText text={g.text} /></span>{g.origin && <small>{g.origin}</small>}
-                  </button>
-                ))}
-              </div>
-            );
-          })}
-          {!shown.length && <p className="empty">Ningún mod de esta base coincide con «{query}».</p>}
+          {shown.map((g) => (
+            <button type="button" key={g.type} onClick={() => { onPick(g.type, g.tiers); setQuery(''); setOpen(false); }}>
+              <span><ModText text={g.text} /></span>{g.origin && <small>{g.origin}</small>}
+            </button>
+          ))}
+          {!shown.length && <p className="empty">Ningún {sideName(only)} de esta base coincide con «{query}».</p>}
         </div>
       )}
     </div>

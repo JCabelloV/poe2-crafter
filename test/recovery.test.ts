@@ -15,7 +15,7 @@ describe('el Exalted no dio el prefijo que querías', () => {
   it('un crafteo completo termina con todos los mods pedidos', () => {
     const a = advisor(robe, targets), end = a.play({ rarity: 0, mods: [] }, 2000, dice(11)).at(-1)!.after;
     expect(a.done(end)).toBe(true);
-    for (const t of targets) expect(end.mods.some(({ m }) => robe.mods[m].type === t.type && robe.mods[m].level >= t.minLevel)).toBe(true);
+    for (const { any: [t] } of targets) expect(end.mods.some(({ m }) => robe.mods[m].type === t.type && robe.mods[m].level >= t.minLevel)).toBe(true);
     expect(end.mods.length).toBeLessThanOrEqual(6);
   }, 60000);
 });
