@@ -55,7 +55,7 @@ describe('Bloodvials', () => {
     expect(a.done(route.at(-1)!.after)).toBe(true);
     expect(used.length).toBeGreaterThan(0);
     const s = used[0];
-    expect(instructions(w, vial, s.before, s.picks).join(' ')).toContain('Reforging Bench');
+    expect(instructions(w, vial, s.before, s.picks).map((x) => x.do).join(' ')).toContain('Reforging Bench');
     expect(explain(w, a.rank(s.before)[0], s.before)).toContain('un intento por ítem');
   });
   it('avisa si pides dos o si el nivel de ítem no llega', () => {

@@ -2,7 +2,7 @@ import type { Action, Addition, Item, ItemMod, Removal, Side } from './types';
 import type { Suggestion } from './advisor';
 import { NEW_BASE, resistance } from './actions';
 import { isMark } from './pool';
-import type { ItemWorld } from './world';
+import { expand, type ItemWorld } from './world';
 
 export const sideName = (s: Side) => (s === 'P' ? 'prefijo' : 'sufijo');
 const other = (s: Side): Side => (s === 'P' ? 'S' : 'P');
@@ -11,24 +11,73 @@ export const modLine = (w: ItemWorld, m: number) => (isMark(w.pool.mods[m]) ? 'M
 
 export const isOmen = (u: string) => u.startsWith('Omen of');
 
-/** Lo que hay que hacer con las manos, en orden. */
-export function instructions(w: ItemWorld, a: Action, item: Item, picks?: number[]): string[] {
-  if (a.effect.kind === 'restart') return ['Aparta este ítem.', 'Coge otra base blanca igual, con el mismo nivel de ítem o más.'];
-  const omens = a.uses.filter(isOmen), tools = a.uses.filter((u) => !isOmen(u)), main = tools.at(-1)!;
-  const out = omens.map((o) => `Activa ${o} con clic derecho en tu inventario.`);
-  if (a.effect.kind === 'add' && a.effect.add.boost) out.unshift(`Sube la calidad con ${tools[0]} hasta el máximo.`);
-  if (a.effect.kind === 'forge' && picks) {
-    // El vial solo marca sufijos: se queda el primero.
-    const order = a.effect.blood ? [...picks].sort((x, y) => Number(w.sideOf(item.mods[x].m) === 'P') - Number(w.sideOf(item.mods[y].m) === 'P')) : picks;
-    order.forEach((p, i) => out.push(`Usa ${tools[i]} y marca «${modLine(w, item.mods[p].m)}».`));
-    out.push(`Lleva el ítem al Reforging Bench y reforja${order.length > 1 ? ' todas las marcas a la vez' : ''}.`);
-  }
-  else out.push(`Usa ${main} sobre el ítem.`);
-  if (a.effect.kind === 'bone') out.push('Ve al Pozo de las Almas (Well of Souls), revela y apunta aquí las tres opciones antes de elegir.');
-  return out;
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} o ${xs.at(-1)}`);
+
+/** `do` es lo que se hace; `how`, cómo se hace dentro del juego y qué comprobar. */
+export interface Step { do: string; how?: string }
+
+const ECHOES = 'Omen of Abyssal Echoes';
+/** Con qué se gasta cada omen, por la última palabra de su nombre. */
+const SPENT_ON: Record<string, string> = {
+  Exaltation: 'el próximo Exalted Orb', Erasure: 'el próximo Chaos Orb', Whittling: 'el próximo Chaos Orb', Annulment: 'el próximo Orb of Annulment', Light: 'el próximo Orb of Annulment',
+  Crystallisation: 'la próxima Perfect Essence, essence corrompida o alloy', Necromancy: 'el próximo hueso', Sovereign: 'el próximo hueso', Liege: 'el próximo hueso', Blackblooded: 'el próximo hueso',
+};
+const activate = (omen: string, how: string): Step => ({ do: `Activa ${omen} con clic derecho en tu inventario.`, how });
+
+function omenNote(w: ItemWorld, omen: string, a: Action, item: Item): string {
+  if (omen.includes('Sinistral')) return ' Sinistral significa prefijos.';
+  if (omen.includes('Dextral')) return ' Dextral significa sufijos.';
+  if (omen.includes('Catalysing')) return ' Gasta toda la calidad del ítem.';
+  if (a.effect.kind !== 'swap' || !omen.includes('Whittling')) return '';
+  return ` Quita el mod de menor nivel, que aquí es ${list(w.removable(item, a.effect.remove).map((i) => `«${modLine(w, item.mods[i].m)}»`))} y no tiene por qué ser el de peor tier.`;
 }
 
-const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} o ${xs.at(-1)}`);
+/** Lo que hay que hacer con las manos, en orden. */
+export function instructions(w: ItemWorld, a: Action, item: Item, picks?: number[]): Step[] {
+  const e = a.effect, tools = a.uses.filter((u) => !isOmen(u)), main = tools.at(-1)!;
+  // Echoes no actúa sobre el hueso: va después, justo antes de revelar.
+  const omens = a.uses.filter((u) => isOmen(u) && u !== ECHOES);
+  const active = omens.map((o, i) => activate(o, `${i ? 'Se suma al anterior y también se gasta con' : 'Déjalo en el inventario. Se gasta con'} ${SPENT_ON[o.split(' ').at(-1)!]} que uses.${omenNote(w, o, a, item)}`));
+  const use = (what: string, more = ''): Step => ({ do: `Usa ${main} sobre el ítem.`, how: `${omens.length ? 'Comprueba que no tienes ningún otro omen activo para esta currency. ' : ''}Haz clic derecho en ${what} y clic izquierdo en el ítem.${more}` });
+  switch (e.kind) {
+    case 'restart': return [{ do: 'Aparta este ítem.' }, { do: 'Coge otra base blanca igual, con el mismo nivel de ítem o más.' }];
+    case 'remake': case 'remove': case 'swap': return [...active, use('el orbe')];
+    case 'add': {
+      const quality = { do: `Sube la calidad con ${tools[0]} hasta el máximo.`, how: 'Haz clic derecho en el catalizador y clic izquierdo en el ítem. Repite hasta que la calidad llegue a su máximo. Si el ítem tenía calidad de otro tipo, se borra.' };
+      return [...(e.add.boost ? [quality] : []), ...active, use('el orbe')];
+    }
+    case 'essence': return [...active, use('el material', e.mark ? ' El ítem queda con Mark of the Abyssal Lord. La reemplaza el próximo hueso, así que no uses otra currency antes.'
+      : e.remove ? ' El ítem sigue siendo Raro, pero cambia un mod por el garantizado. Mira cuál falta.' : ' El ítem pasa de Mágico a Raro con el mod garantizado.')];
+    case 'bone': {
+      const marked = item.mods.some((m) => isMark(w.pool.mods[m.m])), open = (['P', 'S'] as Side[]).filter((x) => (!e.side || e.side === x) && w.open(item, x)), next = expand(w, a, item);
+      const gain = marked ? ' Mark of the Abyssal Lord se cambia por un mod profanado que todavía no se ve.'
+        : open.length ? ' El ítem gana un mod profanado que todavía no se ve.' : ' No queda hueco, así que mira qué mod pierde a cambio del profanado, que todavía no se ve.';
+      return [
+        ...active, use('el hueso', gain),
+        ...(e.echoes ? [activate(ECHOES, 'Actívalo ahora, antes de revelar. Actúa en el Well of Souls, no con el hueso.')] : []),
+        { do: 'Ve al Well of Souls y mete el ítem.', how: 'Se descubre en Mastodon Badlands, en el acto 2. Después puedes volver por su waypoint.' },
+        { do: 'Apunta aquí las tres opciones antes de elegir.', how: `${open.length > 1 && next?.k === 'mix' && next.parts.length > 1 ? 'Primero di si han salido prefijos o sufijos. ' : ''}La app las compara y marca la mejor. ${e.echoes ? 'Si te pide repetir, repite las opciones en el Well of Souls y apunta las nuevas. Si no, elige en el juego la marcada.' : 'Después elige esa en el juego.'}` },
+      ];
+    }
+    case 'fracture': return [
+      use('el orbe', ' El juego elige el mod al azar, no tú. Solo funciona en un Raro con cuatro mods o más, sin contar el profanado, y ninguno fracturado.'),
+      { do: 'Mira en el ítem qué mod ha quedado fracturado y apúntalo aquí.', how: 'Ese mod ya no se puede quitar ni cambiar. Desde ahora el ítem no admite marcas para reforjar.' },
+    ];
+    case 'forge': {
+      // El vial solo marca sufijos: se queda el primero.
+      const order = e.blood ? [...picks!].sort((x, y) => Number(w.sideOf(item.mods[x].m) === 'P') - Number(w.sideOf(item.mods[y].m) === 'P')) : picks!;
+      return [
+        ...order.map((p, i) => ({
+          do: `Usa ${tools[i]} y marca «${modLine(w, item.mods[p].m)}».`,
+          how: i ? `Se pone igual que la anterior.${i === order.length - 1 ? ` Antes de ir al banco, comprueba que el ítem tiene las ${order.length} marcas.` : ' Comprueba el mod antes de elegirlo.'}`
+            : `Haz clic derecho en el material, clic izquierdo en el ítem y elige ese mod. La marca ocupa su sitio, así que comprueba que es el correcto.${e.blood ? ' El vial solo se puede poner en un sufijo.' : ''}`,
+        })),
+        { do: `Lleva el ítem al Reforging Bench de Varric y reforja${order.length > 1 ? ' todas las marcas a la vez' : ''}.`, how: `Está en Clearfell Encampment, en el acto 1, y se desbloquea con la misión Forged in Blood. No es el Forgemaster’s Bench, que junta tres ítems en uno. ${order.length > 1 ? 'Cada' : 'La'} marca se convierte en un mod nuevo y fracturado, y solo puedes reforjar una vez.` },
+      ];
+    }
+    case 'flux': return [use('el flux', ' Si tiene varias resistencias que valgan, el juego elige cuál cambia, no tú. Mira cuál ha sido.')];
+  }
+}
 
 function removalText(w: ItemWorld, item: Item, r: Removal, forced = false): string {
   const idx = w.removable(item, r), names = idx.map((i) => `«${modLine(w, item.mods[i].m)}»`);
