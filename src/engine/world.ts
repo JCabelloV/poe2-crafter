@@ -140,6 +140,8 @@ export class SketchWorld implements World<Sketch> {
     return out;
   }
   removals(s: Sketch, r: Removal): Dist<Sketch> {
+    // El resumen no guarda niveles, así que Whittling lo valora solo el asesor, sobre el ítem exacto.
+    // Repartir aquí la probabilidad de ser el más bajo crea bucles: el plan espera otro sorteo y el ítem real no cambia.
     if (r.lowest) return [];
     return merge(this.units(s, (side, des) => (!r.side || r.side === side) && (!r.onlyDesecrated || des)));
   }
