@@ -26,19 +26,22 @@ export interface Affix {
 }
 
 export interface Essence { name: string; mod: number; onRare: boolean; level: number; /** El mod queda fracturado. */ frac?: boolean; /** Líquido de joya: los omens de Crystallisation no le afectan. */ liquid?: boolean }
-export interface ItemClassData { cls: string; /** Mods por lado en un Raro; 3 si no se indica. */ limit?: number; /** Mods de más o de menos que permite la base en cada lado. */ shift?: Record<Side, number>; mods: Affix[]; essences: Essence[] }
+export interface ItemClassData { cls: string; /** Mods por lado en un Raro; 3 si no se indica. */ limit?: number; /** Mods de más o de menos que permite la base en cada lado. */ shift?: Record<Side, number>; /** Mods crafteados que caben; 1 si no se indica. */ crafts?: number; mods: Affix[]; essences: Essence[] }
 export interface ItemMod { m: number; frac?: boolean; des?: boolean; craft?: boolean }
 export interface Item { rarity: Rarity; mods: ItemMod[] }
 export interface Choice { type: string; minLevel: number }
 /** Un objetivo: `count` mods distintos entre los de `any`, todos del mismo lado. */
 export interface Target { any: Choice[]; count: number; optional?: boolean }
 
+export type RuneName = 'Astrid’s Creativity' | 'Serle’s Triumph';
 export type Mode = 'saver' | 'fast';
 export interface Options {
   mode: Mode;
   /** Un mod sin tier sobre el nivel mínimo todavía puede salir con su mejor tier (texto del juego). */
   floorException: boolean;
   allowRestart: boolean;
+  /** Runas puestas en el ítem que cambian sus reglas. */
+  runes?: RuneName[];
 }
 
 export interface Problem {

@@ -18,7 +18,7 @@ export const restOf = (a: Addition): Addition | null => ((a.count ?? 1) > 1 ? { 
 /** Cuánto multiplica Catalysing Exaltation el peso de su tipo de mod con calidad 20. Nadie ha publicado la cifra: es un supuesto. */
 export const CATALYST_BOOST = 2;
 
-export interface Facts { frac: boolean; des: boolean; craft: boolean; mark: Side | null }
+export interface Facts { frac: boolean; des: boolean; /** Ya no caben más mods crafteados. */ craft: boolean; mark: Side | null }
 
 /** Las reglas del juego se escriben una vez (`expand`) y corren sobre dos mundos: el resumido y el ítem real. */
 export interface World<S> {
@@ -115,11 +115,12 @@ const merge = <S>(entries: [number, S, string | number][]): Dist<S> => {
 
 /**
  * Estado resumido. `st[i]`: 0 falta, 1 conseguido, 2 bloqueado por un tier bajo o un mod de la misma familia.
- * `des`/`craft`: 0 ninguno, 1 basura prefijo, 2 basura sufijo, 3+i objetivo i. `craft` además usa -1/-2 para la Marca del Abismo.
+ * `des`: 0 ninguno, 1 basura prefijo, 2 basura sufijo, 3+i objetivo i. `craft` lista los crafteados con esos números y usa -1/-2 para la Marca del Abismo.
  */
-export interface Sketch { r: Rarity; st: number[]; junk: [number, number]; frac: number; fracJunk: [number, number]; des: number; craft: number }
+export interface Sketch { r: Rarity; st: number[]; junk: [number, number]; frac: number; fracJunk: [number, number]; des: number; craft: number[] }
 
 const boosted = (a: Affix, tag?: string) => (tag && a.tags.includes(tag) ? a.w * CATALYST_BOOST : a.w);
+const without = (list: number[], x: number) => { const i = list.indexOf(x); return list.filter((_, j) => j !== i); };
 const at = (side: Side) => (side === 'P' ? 0 : 1);
 
 export class SketchWorld implements World<Sketch> {
@@ -129,13 +130,13 @@ export class SketchWorld implements World<Sketch> {
 
   /** Dos estados que solo cambian el orden dentro de un grupo son el mismo. */
   key(s: Sketch): string {
-    const code = (i: number) => String.fromCharCode(97 + s.st[i] + (s.frac & (1 << i) ? 3 : 0) + (s.des === 3 + i ? 6 : 0) + (s.craft === 3 + i ? 12 : 0));
+    const code = (i: number) => String.fromCharCode(97 + s.st[i] + (s.frac & (1 << i) ? 3 : 0) + (s.des === 3 + i ? 6 : 0) + (s.craft.includes(3 + i) ? 12 : 0));
     let slots = '';
     for (const { slots: own } of this.pool.groups) slots += own.length === 1 ? code(own[0]) : own.map(code).sort().join('');
-    return `${s.r}${slots}${s.junk[0]}${s.junk[1]}${s.fracJunk[0]}${s.fracJunk[1]}|${Math.min(s.des, 3)}|${Math.min(s.craft, 3)}`;
+    return `${s.r}${slots}${s.junk[0]}${s.junk[1]}${s.fracJunk[0]}${s.fracJunk[1]}|${Math.min(s.des, 3)}|${s.craft.map((c) => Math.min(c, 3)).sort()}`;
   }
   sideOf(m: number): Side { return this.pool.mods[m].side; }
-  blank(): Sketch { return { r: 0, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: 0 }; }
+  blank(): Sketch { return { r: 0, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: [] }; }
   rarity(s: Sketch) { return s.r; }
   withRarity(s: Sketch, r: Rarity): Sketch { return { ...s, r }; }
   private used(s: Sketch, side: Side) { let n = s.junk[at(side)]; s.st.forEach((x, i) => { if (x && this.pool.slots[i].side === side) n++; }); return n; }
@@ -143,22 +144,21 @@ export class SketchWorld implements World<Sketch> {
     const extra = s.r === 2 ? this.pool.slots.filter((x, i) => x.room === side && s.st[i] === 1).length : 0;
     return this.used(s, side) < this.pool.cap(s.r, side) + extra;
   }
-  facts(s: Sketch): Facts { return { frac: s.frac > 0 || s.fracJunk[0] + s.fracJunk[1] > 0, des: s.des !== 0, craft: s.craft !== 0, mark: s.craft === -1 ? 'P' : s.craft === -2 ? 'S' : null }; }
-  private junkCraft(s: Sketch, side: 0 | 1) { return s.craft === side + 1 || s.craft === -(side + 1); }
+  facts(s: Sketch): Facts { return { frac: s.frac > 0 || s.fracJunk[0] + s.fracJunk[1] > 0, des: s.des !== 0, craft: s.craft.length >= this.pool.crafts, mark: s.craft.includes(-1) ? 'P' : s.craft.includes(-2) ? 'S' : null }; }
 
   private units(s: Sketch, keep: (side: Side, des: boolean) => boolean): [number, Sketch, string][] {
     const out: [number, Sketch, string][] = [];
     s.st.forEach((x, i) => {
       if (!x || s.frac & (1 << i) || !keep(this.pool.slots[i].side, s.des === 3 + i)) return;
       const st = s.st.slice(); st[i] = 0;
-      out.push([1, { ...s, st, des: s.des === 3 + i ? 0 : s.des, craft: s.craft === 3 + i ? 0 : s.craft }, `t${i}`]);
+      out.push([1, { ...s, st, des: s.des === 3 + i ? 0 : s.des, craft: s.craft.filter((c) => c !== 3 + i) }, `t${i}`]);
     });
     for (const j of [0, 1] as const) {
-      const side: Side = j ? 'S' : 'P', isDes = s.des === j + 1, isCraft = this.junkCraft(s, j);
+      const side: Side = j ? 'S' : 'P', isDes = s.des === j + 1, crafted = s.craft.filter((c) => c === j + 1 || c === -(j + 1));
       const junk: [number, number] = [s.junk[0] - (j ? 0 : 1), s.junk[1] - (j ? 1 : 0)];
-      const free = s.junk[j] - s.fracJunk[j] - (isDes ? 1 : 0) - (isCraft ? 1 : 0);
+      const free = s.junk[j] - s.fracJunk[j] - (isDes ? 1 : 0) - crafted.length;
       if (isDes && keep(side, true)) out.push([1, { ...s, junk, des: 0 }, `d${j}`]);
-      if (isCraft && s.junk[j] - s.fracJunk[j] - (isDes ? 1 : 0) > 0 && keep(side, false)) out.push([1, { ...s, junk, craft: 0 }, `c${j}`]);
+      if (keep(side, false)) for (const c of crafted.slice(0, Math.max(0, s.junk[j] - s.fracJunk[j] - (isDes ? 1 : 0)))) out.push([1, { ...s, junk, craft: without(s.craft, c) }, `c${j}${c}`]);
       if (free > 0 && keep(side, false)) out.push([free, { ...s, junk }, `j${j}`]);
     }
     return out;
@@ -169,7 +169,7 @@ export class SketchWorld implements World<Sketch> {
     if (r.lowest) return [];
     return merge(this.units(s, (side, des) => (!r.side || r.side === side) && (!r.onlyDesecrated || des)));
   }
-  removeMark(s: Sketch): Sketch { const j = s.craft === -1 ? 0 : 1; return { ...s, craft: 0, junk: [s.junk[0] - (j ? 0 : 1), s.junk[1] - (j ? 1 : 0)] }; }
+  removeMark(s: Sketch): Sketch { const j = s.craft.includes(-1) ? 0 : 1; return { ...s, craft: without(s.craft, -(j + 1)), junk: [s.junk[0] - (j ? 0 : 1), s.junk[1] - (j ? 1 : 0)] }; }
 
   private table(floor: number, des: boolean, lord?: string, blood?: string, boost?: string) {
     const key = `${floor}|${des}|${lord}|${blood}|${boost}`;
@@ -229,9 +229,9 @@ export class SketchWorld implements World<Sketch> {
       const slot = this.pool.groups[role.group].slots.find((i) => !s.st[i]);
       if (slot === undefined) return null;
       const st = s.st.slice(); st[slot] = role.ok ? 1 : 2;
-      return { ...s, st, craft: 3 + slot, frac: frac ? s.frac | (1 << slot) : s.frac };
+      return { ...s, st, craft: [...s.craft, 3 + slot], frac: frac ? s.frac | (1 << slot) : s.frac };
     }
-    return { ...s, junk: [s.junk[0] + (j ? 0 : 1), s.junk[1] + j], craft: isMark(a) ? -(j + 1) : j + 1, ...(frac && { fracJunk: (j ? [0, 1] : [1, 0]) as [number, number] }) };
+    return { ...s, junk: [s.junk[0] + (j ? 0 : 1), s.junk[1] + j], craft: [...s.craft, isMark(a) ? -(j + 1) : j + 1], ...(frac && { fracJunk: (j ? [0, 1] : [1, 0]) as [number, number] }) };
   }
   fractures(s: Sketch): Dist<Sketch> {
     const out: [number, Sketch, string][] = [];
@@ -247,8 +247,8 @@ export class SketchWorld implements World<Sketch> {
     for (let i = 0; i < n; i++) {
       const next = new Map<string, (typeof layer)[number]>();
       for (const o of layer) for (const [, x, k] of this.units(o.s, () => true)) {
-        const at = +k.slice(1), junk = k[0] !== 't';
-        if (junk ? k[0] === 'c' && o.s.craft < 0 : o.s.st[at] !== 2) continue;
+        const junk = k[0] !== 't', at = junk ? +k[1] : +k.slice(1);
+        if (junk ? k[0] === 'c' && k[2] === '-' : o.s.st[at] !== 2) continue;
         const side = junk ? BOTH[at] : this.pool.slots[at].side;
         const one = { ...o, s: x, [side]: o[side] + 1 };
         next.set(`${this.key(x)}|${one.P}`, one);
@@ -275,7 +275,7 @@ export class ItemWorld implements World<Item> {
   open(s: Item, side: Side) { return s.mods.filter((m) => this.a(m).side === side).length < this.cap(s, side); }
   facts(s: Item): Facts {
     const mark = s.mods.find((m) => isMark(this.a(m)));
-    return { frac: s.mods.some((m) => m.frac), des: s.mods.some((m) => m.des), craft: s.mods.some((m) => m.craft), mark: mark ? this.a(mark).side : null };
+    return { frac: s.mods.some((m) => m.frac), des: s.mods.some((m) => m.des), craft: s.mods.filter((m) => m.craft).length >= this.pool.crafts, mark: mark ? this.a(mark).side : null };
   }
   /** Índices (en `s.mods`) de los mods que esa jugada puede quitar. */
   removable(s: Item, r: Removal): number[] {
@@ -340,7 +340,7 @@ export class ItemWorld implements World<Item> {
   }
 
   sketch(s: Item): Sketch {
-    const k: Sketch = { r: s.rarity, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: 0 };
+    const k: Sketch = { r: s.rarity, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: [] };
     const slots = this.assign(s);
     for (const [i, m] of s.mods.entries()) {
       const a = this.a(m), role = this.pool.roles[m.m], j = at(a.side);
@@ -348,7 +348,7 @@ export class ItemWorld implements World<Item> {
       if (slot >= 0) { k.st[slot] = role!.ok ? 1 : 2; if (m.frac) k.frac |= 1 << slot; } else { k.junk[j]++; if (m.frac) k.fracJunk[j]++; }
       const ref = slot >= 0 ? 3 + slot : j + 1;
       if (m.des) k.des = ref;
-      if (m.craft) k.craft = isMark(a) ? -(j + 1) : ref;
+      if (m.craft) k.craft.push(isMark(a) ? -(j + 1) : ref);
     }
     return k;
   }

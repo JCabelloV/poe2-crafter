@@ -90,11 +90,11 @@ Salvo que se diga otra cosa, nada de esto funciona en ítems corrompidos, reflej
 | Chaos Orb (Greater, Perfect) | R | Quita 1 mod al azar y añade otro. Mínimo 35 y 50 | Sí | [juego] |
 | Orb of Annulment | M o R | Quita 1 mod al azar | Sí | [juego] |
 | Fracturing Orb | R con 4 o más mods fracturables y ninguno fracturado | Bloquea 1 mod al azar | Sí | [juego] |
-| Divine Orb | Cualquiera con valores | Vuelve a tirar los valores numéricos | No | [juego] |
-| Orb of Chance | N | Pasa a Único o se destruye | No | [juego] |
-| Mirror of Kalandra | Equipable no único | Crea una copia que no se puede modificar | No | [juego] |
-| Hinekora's Lock | Cualquier ítem | Muestra el resultado de la siguiente currency. Se pierde al modificar el ítem | No | [juego] |
-| Vaal Orb | Equipo y joyas | Cambio imprevisible y corrompe | No | [juego] |
+| Divine Orb | Cualquiera con valores | Vuelve a tirar los valores numéricos | Al final | [juego] |
+| Orb of Chance | N | Pasa a Único o se destruye | No: solo sirve para sacar únicos | [juego] |
+| Mirror of Kalandra | Equipable no único | Crea una copia que no se puede modificar | No: copia un ítem ya terminado | [juego] |
+| Hinekora's Lock | Cualquier ítem | Muestra el resultado de la siguiente currency. Se pierde al modificar el ítem | No: puedes usarlo antes de una jugada arriesgada | [juego] |
+| Vaal Orb | Equipo y joyas | Cambio imprevisible y corrompe | Al final | [juego] |
 
 ### 4.2 Omens de crafteo disponibles
 
@@ -102,7 +102,7 @@ Salvo que se diga otra cosa, nada de esto funciona en ítems corrompidos, reflej
 |---|---|---|---|---|
 | Sinistral / Dextral Exaltation | Exalted | Solo prefijo / solo sufijo | Sí | [juego] |
 | Greater Exaltation | Exalted | Añade 2 mods | Sí | [juego] |
-| Catalysing Exaltation | Exalted | Gasta toda la calidad de catalizador y sube la probabilidad de mods de ese tipo | **No** | [juego] |
+| Catalysing Exaltation | Exalted | Gasta toda la calidad de catalizador y sube la probabilidad de mods de ese tipo | Sí. La fuerza del catalizador es un supuesto: duplica el peso | [juego] |
 | Sinistral / Dextral Erasure | Chaos | Quita solo prefijo / sufijo | Sí | [juego] |
 | Whittling | Chaos | Quita el mod de menor nivel | Sí | [juego] |
 | Sinistral / Dextral Annulment | Annulment | Quita solo prefijo / sufijo | Sí | [juego] |
@@ -111,11 +111,11 @@ Salvo que se diga otra cosa, nada de esto funciona en ítems corrompidos, reflej
 | Sinistral / Dextral Necromancy | Huesos | Añade solo prefijo / sufijo profanado | Sí | [juego] |
 | Abyssal Echoes | Revelado | Permite volver a tirar las opciones una vez | Sí | [juego] |
 | Sovereign (Ulaman), Liege (Amanamu), Blackblooded (Kurgal) | Huesos | Garantiza un mod de ese señor. Solo armas y joyería | Sí | [juego] |
-| Putrefaction | Huesos | Sustituye todos los mods por hasta 6 sin revelar y corrompe | **No** | [juego] |
-| the Blessed | Divine | Solo vuelve a tirar los implícitos | No | [juego] |
-| Sanctification | Divine en R | Santifica el ítem | No | [juego] |
-| Chance | Chance | No destruye el ítem | No | [juego] |
-| the Ancients | Chance | Da un único al azar de la misma clase | No | [juego] |
+| Putrefaction | Huesos | Sustituye todos los mods por hasta 6 sin revelar y corrompe | No: corrompe y nadie ha publicado sus probabilidades | [juego] |
+| the Blessed | Divine | Solo vuelve a tirar los implícitos | No: solo cambia valores | [juego] |
+| Sanctification | Divine en R | Santifica el ítem | No: apuesta final | [juego] |
+| Chance | Chance | No destruye el ítem | No: solo sirve para únicos | [juego] |
+| the Ancients | Chance | Da un único al azar de la misma clase | No: solo sirve para únicos | [juego] |
 
 ### 4.3 Essences, alloys y líquidos
 
@@ -124,12 +124,12 @@ Salvo que se diga otra cosa, nada de esto funciona en ítems corrompidos, reflej
 | Lesser, normal y Greater Essence | M | A Raro y añade 1 mod crafteado garantizado | Sí | [juego] |
 | Perfect Essence | R | Quita 1 mod al azar y añade 1 crafteado garantizado | Sí | [juego] |
 | Essence of Delirium, Horror, Hysteria, Insanity | R | Igual que una Perfect | Sí | [juego] |
-| Essence of the Abyss | R | Añade Mark of the Abyssal Lord | Parcial: solo con Crystallisation | [juego] |
+| Essence of the Abyss | R | Añade Mark of the Abyssal Lord | Sí, con Omen of Crystallisation | [juego] |
 | Essence of the Breach | R, joyería | Prefijo +20% de calidad máxima, crafteado y **fracturado** | Sí | [juego] |
 | Bloodbound Essence | R, arma marcial | Quita 1 y añade 1 garantizado. Nueva en 1.0.1 | Sí | [juego] |
 | Essence of the Sanguar | R, arma de hechizos | Igual. Nueva en 1.0.1 | Sí | [juego] |
-| Essences "of the Infinite" | M | Dan un atributo al azar entre tres | No, a propósito | [juego] |
-| Essences de Runic Ward | M o R según grado | Mod de Runic Ward garantizado | No | [juego] |
+| Essences "of the Infinite" | M | Dan un atributo al azar entre tres | No: el atributo sale al azar | [juego] |
+| Essences de Runic Ward | M o R según grado | Mod de Runic Ward garantizado | No: esos mods no salen en ninguna guía ni plantilla | [juego] |
 | 13 alloys: Runic, Adaptive, Protective, Expansive, Swift, Cyclonic, Prismatic, Mystic, Sovereign, Celestial, Transcendent, Runebinder's, Runefather's | R de la clase indicada | Quita 1 mod al azar y añade 1 crafteado garantizado | Sí | [juego] |
 | Liquids normales | R, joya básica | Quita 1 mod al azar y añade 1 crafteado garantizado | Sí | [juego] |
 | Ancient liquids | R, joya Time-Lost | Igual | Sí | [juego] |
@@ -143,7 +143,7 @@ Salvo que se diga otra cosa, nada de esto funciona en ítems corrompidos, reflej
 | Preserved Jawbone / Rib / Collarbone | R | Profana sin límites | Sí | [juego] |
 | Ancient Jawbone / Rib / Collarbone | R | Profana con nivel mínimo de mod 40 | Sí | [juego] |
 | Preserved Cranium | R, joya | Profana. No tiene versión Gnawed ni Ancient | Sí | [juego] |
-| Altered Collarbone | R, joyería | Profana con posibilidad de mods de otro mundo | **No** | [juego] |
+| Altered Collarbone | R, joyería | Profana con posibilidad de mods de otro mundo | No: nadie ha publicado sus probabilidades | [juego] |
 
 Jawbone sirve para arma y carcaj, Rib para armadura y Collarbone para joyería.
 
@@ -151,12 +151,12 @@ Jawbone sirve para arma y carcaj, Rib para armadura y Collarbone para joyería.
 
 | Nombre | En qué se usa | Efecto exacto | En la app | Fuente |
 |---|---|---|---|---|
-| Crimson / Sanguine / Sovereign Iron | Arma o carcaj | Pone una Forgemark sobre el mod elegido | Parcial: una sola marca | [juego] |
-| Scarlet / Incurable / Undying Hide | Armadura o cinturón | Igual | Parcial | [juego] |
-| Vermilion / Auric / Eternal Gold | Amuleto o anillo | Igual | Parcial | [juego] |
-| Raw Bloodstone | Joya | Igual, sin límites de nivel | Parcial | [juego] |
-| Bloodvial of Komaki / Eldra / Rithva / Sevira | Arma / armadura / amuleto o anillo / amuleto o cinturón | Bloodmark sobre un **sufijo**. Máximo una por ítem | Parcial: no se combina con Forgemarks | [juego] |
-| Sanguar Resin / Thread / Oil | Arma o carcaj / armadura o cinturón / amuleto o anillo. Nivel de ítem 35 o menos | Sube 1 tier el mod elegido, sin volver a tirarlo | No | [juego] |
+| Crimson / Sanguine / Sovereign Iron | Arma o carcaj | Pone una Forgemark sobre el mod elegido | Sí, hasta dos marcas a la vez | [juego] |
+| Scarlet / Incurable / Undying Hide | Armadura o cinturón | Igual | Sí, hasta dos marcas a la vez | [juego] |
+| Vermilion / Auric / Eternal Gold | Amuleto o anillo | Igual | Sí, hasta dos marcas a la vez | [juego] |
+| Raw Bloodstone | Joya | Igual, sin límites de nivel | Sí, hasta dos marcas a la vez | [juego] |
+| Bloodvial of Komaki / Eldra / Rithva / Sevira | Arma / armadura / amuleto o anillo / amuleto o cinturón | Bloodmark sobre un **sufijo**. Máximo una por ítem | Sí, solo o con Forgemarks | [juego] |
+| Sanguar Resin / Thread / Oil | Arma o carcaj / armadura o cinturón / amuleto o anillo. Nivel de ítem 35 o menos | Sube 1 tier el mod elegido, sin volver a tirarlo | No: solo para ítems de campaña | [juego] |
 
 Los tres nombres de cada fila son grado básico (nivel de ítem 64 o menos), Greater (nivel mínimo 35) y Perfect (mínimo 50).
 
@@ -164,30 +164,30 @@ Los tres nombres de cada fila son grado básico (nivel de ítem 64 o menos), Gre
 
 | Nombre | En qué se usa | Efecto exacto | En la app | Fuente |
 |---|---|---|---|---|
-| Blazing / Chilling / Crackling Flux | M o R | Convierte 1 resistencia elemental al azar en Fire / Cold / Lightning | Parcial: solo R y resistencia simple | [juego] |
-| Void Flux | M o R | Convierte 1 resistencia elemental al azar en Chaos | Parcial, con error de tiers | [juego] |
-| Perfect Flux | Ítem con habilidades | Sube las habilidades del ítem a nivel 20 | No | [juego] |
-| 13 catalizadores | Anillo o amuleto | Calidad de un tipo. Sustituye a la de otro tipo | **No** | [juego] |
-| 13 Refined Catalysts | Joya | Igual | **No** | [juego] |
-| Blacksmith's Whetstone | Arma marcial | Calidad | No | [juego] |
-| Arcanist's Etcher | Varita, bastón, cetro | Calidad | No | [juego] |
-| Armourer's Scrap | Armadura | Calidad | No | [juego] |
-| Glassblower's Bauble | Frasco | Calidad | No | [juego] |
-| Artificer's Orb | Arma marcial, varita, bastón, armadura | Añade 1 socket de augment | No | [juego] |
-| Orb of Extraction | Ítem con augments | Destruye el ítem y devuelve los augments no ligados | No | [juego] |
-| Vaal Blacksmith's / Armourer's / Arcanist's / Catalysing Infuser | Igual que su calidad, ya en el máximo | Supera el máximo hasta un 10%, con posibilidad de corromper | No | [juego] |
+| Blazing / Chilling / Crackling Flux | M o R | Convierte 1 resistencia elemental al azar en Fire / Cold / Lightning | Sí, en resistencias simples | [juego] |
+| Void Flux | M o R | Convierte 1 resistencia elemental al azar en Chaos | Sí, en resistencias simples | [juego] |
+| Perfect Flux | Ítem con habilidades | Sube las habilidades del ítem a nivel 20 | No: no cambia los mods | [juego] |
+| 13 catalizadores | Anillo o amuleto | Calidad de un tipo. Sustituye a la de otro tipo | Sí, junto a Catalysing Exaltation, y al final | [juego] |
+| 13 Refined Catalysts | Joya | Igual | Al final | [juego] |
+| Blacksmith's Whetstone | Arma marcial | Calidad | Al final | [juego] |
+| Arcanist's Etcher | Varita, bastón, cetro | Calidad | Al final | [juego] |
+| Armourer's Scrap | Armadura | Calidad | Al final | [juego] |
+| Glassblower's Bauble | Frasco | Calidad | No: la app no craftea frascos | [juego] |
+| Artificer's Orb | Arma marcial, varita, bastón, armadura | Añade 1 socket de augment | Al final | [juego] |
+| Orb of Extraction | Ítem con augments | Destruye el ítem y devuelve los augments no ligados | No: destruye el ítem | [juego] |
+| Vaal Blacksmith's / Armourer's / Arcanist's / Catalysing Infuser | Igual que su calidad, ya en el máximo | Supera el máximo hasta un 10%, con posibilidad de corromper | No: puede corromper y no se sabe cuánto | [juego] |
 
 ### 4.7 Corrupción y santificación
 
 | Nombre | En qué se usa | Efecto exacto | En la app | Fuente |
 |---|---|---|---|---|
-| Architect's Orb | Equipo o joya **corrompidos** | Modifica o destruye | No | [juego] |
-| Kopec's Orb of Sacrifice | Armadura R corrompida | Mejora el encantamiento de corrupción y quita 1 mod al azar | No | [juego] |
-| Kamasa's Orb of Sacrifice | Joyería R corrompida | Igual | No | [juego] |
-| Yaomac's Orb of Sacrifice | Arma o carcaj R corrompidos | Igual | No | [juego] |
-| Yugul's Orb of Sacrifice | Joya R corrompida | Igual | No | [juego] |
-| Vaal Siphoner | Joyería R corrompida | Tras cierto número de muertes, baja un mod y mejora los demás | No | [juego] |
-| Vaal Cultivation Orb | Únicos | Cambia mods de un único Vaal o da otro único corrompido | No. Fuera de alcance | [juego] |
+| Architect's Orb | Equipo o joya **corrompidos** | Modifica o destruye | No: apuesta final | [juego] |
+| Kopec's Orb of Sacrifice | Armadura R corrompida | Mejora el encantamiento de corrupción y quita 1 mod al azar | No: apuesta final | [juego] |
+| Kamasa's Orb of Sacrifice | Joyería R corrompida | Igual | No: apuesta final | [juego] |
+| Yaomac's Orb of Sacrifice | Arma o carcaj R corrompidos | Igual | No: apuesta final | [juego] |
+| Yugul's Orb of Sacrifice | Joya R corrompida | Igual | No: apuesta final | [juego] |
+| Vaal Siphoner | Joyería R corrompida | Tras cierto número de muertes, baja un mod y mejora los demás | No: apuesta final | [juego] |
+| Vaal Cultivation Orb | Únicos | Cambia mods de un único Vaal o da otro único corrompido | No: solo sirve para únicos | [juego] |
 
 ### 4.8 Runas y soul cores que cambian las reglas
 
@@ -195,25 +195,25 @@ Cada una tiene límite de 1 por ítem. No entran en ítems corrompidos ni santif
 
 | Nombre | En qué se usa | Efecto exacto | En la app | Fuente |
 |---|---|---|---|---|
-| Astrid's Creativity | Cualquier equipo con socket | Permite 1 mod crafteado más. Ligada desde 1.0 | **No** | [juego] |
-| Serle's Triumph | Cualquier equipo con socket | +1 sufijo permitido. Ligada | **No** | [juego] |
-| Kolr's Hunt | Guantes | Abre los 28 mods Marksman | **No** | [juego] |
-| Katla's Gloom | Guantes | Abre los 23 mods Decay | **No** | [juego] |
-| Uhtred's Sidereus | Botas | Abre los 17 mods Chronomancy | **No** | [juego] |
-| Medved's Tending | Pechera | Abre los 21 mods Soul | **No** | [juego] |
-| Vorana's Carnage | Casco | Abre los 30 mods Berserking | **No** | [juego] |
-| Thrud's Might | Armas | Abre los 9 mods Destruction. Cierra velocidad y daño crítico | **No** | [juego] |
-| Cadigan's Epiphany | Guantes | Destruye los sockets de augment y crea uno de joya | No | [juego] |
-| Atziri's Soul Core of Devotion / Vitality / Alacrity / Inoculation | Casco, pechera, guantes, botas | Corromper siempre cambia algo | No | [juego] |
-| Raven-Touched Shard | Casco | El casco admite una instilación | No | [juego] |
-| Aldur's Legacy | Un único | Lo destruye y crea una runa Legacy | No. Fuera de alcance | [juego] |
+| Astrid's Creativity | Cualquier equipo con socket | Permite 1 mod crafteado más. Ligada desde 1.0 | Sí. Márcala al preparar el crafteo | [juego] |
+| Serle's Triumph | Cualquier equipo con socket | +1 sufijo permitido. Ligada | Sí. Márcala al preparar el crafteo | [juego] |
+| Kolr's Hunt | Guantes | Abre los 28 mods Marksman | No: nadie ha publicado los pesos de los mods que abre | [juego] |
+| Katla's Gloom | Guantes | Abre los 23 mods Decay | No: nadie ha publicado los pesos de los mods que abre | [juego] |
+| Uhtred's Sidereus | Botas | Abre los 17 mods Chronomancy | No: nadie ha publicado los pesos de los mods que abre | [juego] |
+| Medved's Tending | Pechera | Abre los 21 mods Soul | No: nadie ha publicado los pesos de los mods que abre | [juego] |
+| Vorana's Carnage | Casco | Abre los 30 mods Berserking | No: nadie ha publicado los pesos de los mods que abre | [juego] |
+| Thrud's Might | Armas | Abre los 9 mods Destruction. Cierra velocidad y daño crítico | No: nadie ha publicado los pesos de los mods que abre | [juego] |
+| Cadigan's Epiphany | Guantes | Destruye los sockets de augment y crea uno de joya | No: no cambia los mods | [juego] |
+| Atziri's Soul Core of Devotion / Vitality / Alacrity / Inoculation | Casco, pechera, guantes, botas | Corromper siempre cambia algo | Al final | [juego] |
+| Raven-Touched Shard | Casco | El casco admite una instilación | No: no cambia los mods | [juego] |
+| Aldur's Legacy | Un único | Lo destruye y crea una runa Legacy | No: destruye el ítem | [juego] |
 
 ### 4.9 Bancos y origen del ítem
 
 | Nombre | En qué se usa | Efecto exacto | En la app | Fuente |
 |---|---|---|---|---|
-| Reforging Bench (Varric) | Ítem marcado | Revela todas las marcas a la vez como mods fracturados | Parcial | [juego] y [comunidad] |
-| Forgemaster's Bench | 3 ítems iguales | Da 1 ítem nuevo. Era el Reforging Bench antes de 1.0 | No | [comunidad] |
+| Reforging Bench (Varric) | Ítem marcado | Revela todas las marcas a la vez como mods fracturados | Sí | [juego] y [comunidad] |
+| Forgemaster's Bench | 3 ítems iguales | Da 1 ítem nuevo. Era el Reforging Bench antes de 1.0 | No: no conserva los mods | [comunidad] |
 | Genesis Tree | Wombgifts | Crea anillos y cinturones con mods propios | No | [juego] poe2db |
 | Runeforging con Verisium | Armadura | Añade Runic Ward | No | [comunidad] |
 | Recombinator | No disponible | Desactivado en 0.5.0 | No | [juego] |

@@ -7,7 +7,10 @@ npm install
 npm run dev      # abre la app en local
 npm test         # pruebas del motor
 npm run build    # versión estática en dist/
-npm run data     # vuelve a generar public/data tras un parche (añade -- --refresh para descargar de nuevo)
+npm run data       # vuelve a generar public/data tras un parche (añade -- --refresh para descargar de nuevo)
+npm run templates  # plantillas, desde docs/investigacion/builds.json
+npm run mechanics  # catálogo de currencys, desde docs/investigacion/mecanicas.md
+npm run guides     # compara la app con 34 crafteos publicados (minuto y medio)
 ```
 
 ## Cómo está hecho
@@ -17,6 +20,7 @@ npm run data     # vuelve a generar public/data tras un parche (añade -- --refr
 - `src/engine/world.ts`: las reglas del juego, escritas una vez. Corren sobre un estado resumido y sobre el ítem exacto.
 - `src/engine/solver.ts`: valor de cada estado resumido, por iteración de política.
 - `src/engine/advisor.ts`: compara las jugadas sobre el ítem exacto y elige.
+- `src/engine/finish.ts`: pasos finales según el tipo de ítem.
 - `src/ui/`: interfaz. El cálculo va en un Web Worker.
 
 ## Suposiciones
@@ -24,7 +28,16 @@ npm run data     # vuelve a generar public/data tras un parche (añade -- --refr
 - Los pesos de los mods son estimaciones de la comunidad (poe2db, CC BY-NC-SA). Los que nadie ha medido usan 500 o la mediana de otras clases.
 - Los mods Bloodforged tampoco tienen peso medido: se reparten por igual dentro de cada Bloodvial.
 - Los mods que solo salen al profanar no tienen peso medido: usan el mismo valor de relleno.
-- Las Forgemarks no se proponen con mods crafteados o profanados, y se asume que el mod nuevo sale en el mismo lado.
+- Los pesos de los mods de joya tampoco están medidos: todos valen lo mismo.
+- Una reforja solo se bloquea si el ítem tiene un mod fracturado, como en los crafteos publicados. El mod nuevo sale en el mismo lado.
+- Omen of Catalysing Exaltation duplica el peso de su tipo de mod. Nadie ha publicado la cifra.
 - Fracturing Orb elige al azar por igual entre los mods que se pueden fracturar.
 
-No incluye joyas, frascos, charms ni ítems únicos. La investigación está en `docs/investigacion-crafteo.md`.
+No craftea frascos, charms ni ítems únicos. En la app, «Currencys» dice qué entra en el cálculo y qué no, con el motivo.
+
+## Documentación
+
+- `docs/investigacion-crafteo.md` y `docs/investigacion/mecanicas.md`: cómo funciona cada currency y de dónde sale el dato.
+- `docs/investigacion/contraste-guias.md`: pasos de cada autor frente a los de la app.
+- `docs/investigacion/builds.md`: de qué guías salen las plantillas.
+- `docs/decisiones/`: decisiones de diseño.

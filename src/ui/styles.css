@@ -151,18 +151,22 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-column
 @keyframes show { from { opacity: 0; } } @keyframes slide { to { background-position: -200% 0; } }
 dialog { background: var(--bg); color: var(--text); border: 1px solid var(--edge); border-radius: 6px; width: min(40rem, calc(100vw - 1.5rem)); max-height: 90dvh; padding: 1.1rem; } dialog[open] { display: grid; gap: .9rem; align-content: start; } dialog::backdrop { background: #0a0f10cc; }
 
+.top .help { margin-left: auto; }
+.wide-dialog { width: min(60rem, calc(100vw - 1.5rem)); } .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.mechanics h3 { padding: .4rem 0; border-bottom: 1px solid var(--line); } .mechanics dl > div { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 13rem; gap: .2rem 1.2rem; padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; } .mechanics dt { font-weight: 700; }
+
 @media (hover: none), (pointer: coarse) { .keys, kbd { display: none; } .tier { padding: .45rem .7rem; } .mod-row { padding-block: .6rem; } .link { min-height: 2.25rem; } }
 @media (max-width: 1100px) {
   .craft { grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: 'last last' 'move report' 'mine report' 'more report'; }
   .craft.wide { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'last' 'move' 'mine' 'more'; }
 }
 @media (max-width: 760px) {
-  main { padding-inline: 1rem; } .top { padding-inline: 1rem; }
+  main { padding-inline: 1rem; } .top { padding-inline: 1rem; } .top > .dim { display: none; }
   .home, .prepare { grid-template-columns: minmax(0, 1fr); } .gallery-head { flex-wrap: wrap; } .gallery-head input { max-width: none; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: 3px 1rem; } .chips button { flex: none; }
   .craft { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'last' 'move' 'report' 'mine' 'more'; }
   .craft .report, .craft:has(> .last) .report { position: static; height: auto; min-height: 0; margin-inline: -1rem; padding-inline: 1rem; } .mods { max-height: 60dvh; margin-inline: -1rem; } .search { flex-wrap: wrap; } .search input { flex-basis: 100%; } .toggle { flex: 1; }
-  .odds { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+  .odds { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); } .mechanics dl > div { grid-template-columns: minmax(0, 1fr); }
   .go { flex-direction: column; align-items: stretch; gap: .5rem; }
   input:not([type=radio], [type=checkbox]), select, textarea { font-size: 16px; }
 }

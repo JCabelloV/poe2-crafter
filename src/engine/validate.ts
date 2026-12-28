@@ -44,7 +44,8 @@ export function targetProblems(data: ItemClassData, ilvl: number, targets: Targe
     return n + Math.max(0, t.count - common);
   }, 0);
   if (only('des') > 1) out.push('Solo cabe un mod profanado por ítem y has pedido más de uno.');
-  if (only('only') > 1) out.push('Solo cabe un mod crafteado por ítem y has pedido más de uno que solo da una essence.');
+  const crafts = data.crafts ?? 1;
+  if (only('only') > crafts) out.push(crafts > 1 ? 'Con Astrid’s Creativity caben dos mods crafteados y has pedido más que solo da una essence.' : `Solo cabe un mod crafteado por ítem y has pedido más de uno que solo da una essence.${data.cls === 'Jewel' ? '' : ' La runa Astrid’s Creativity permite dos.'}`);
   if (only('blood') > 1) out.push('Solo cabe un mod Bloodforged por ítem y has pedido más de uno.');
   return out;
 }
@@ -56,8 +57,8 @@ export function itemProblems(data: ItemClassData, item: Item): string[] {
     const cap = capOf(data, item.rarity, side) + (item.rarity === 2 ? item.mods.filter((m) => data.mods[m.m].room === side).length : 0);
     if (n > cap) out.push(`El ítem tiene ${n} ${sideName(side)}s y su rareza admite ${cap}.`);
   }
-  for (const [flag, name] of [['des', 'profanado'], ['craft', 'crafteado']] as const)
-    if (item.mods.filter((m) => m[flag]).length > 1) out.push(`Solo puede haber un mod ${name}.`);
+  if (item.mods.filter((m) => m.des).length > 1) out.push('Solo puede haber un mod profanado.');
+  if (item.mods.filter((m) => m.craft).length > (data.crafts ?? 1)) out.push(data.crafts ? `Solo puede haber ${data.crafts} mods crafteados.` : 'Solo puede haber un mod crafteado.');
   item.mods.forEach((m, i) => item.mods.slice(0, i).forEach((o) => {
     if (!isMark(data.mods[m.m]) && data.mods[m.m].fams.some((f) => data.mods[o.m].fams.includes(f))) out.push(`«${data.mods[o.m].text}» y «${data.mods[m.m].text}» son de la misma familia.`);
   }));

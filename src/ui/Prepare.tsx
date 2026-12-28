@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import type { ItemClassData, Mode } from '../engine/types';
+import type { ItemClassData, Mode, RuneName } from '../engine/types';
 import type { Base } from '../engine/parse';
 import { itemProblems, targetProblems } from '../engine/validate';
 import { ItemEditor, TargetEditor } from './Editors';
 import { BasePicker, PasteBox } from './Home';
 import { CLASSES } from './mods';
 import { BLANK, itemOf, withItem, type Craft } from './store';
+
+const RUNES: [RuneName, string][] = [['Astrid’s Creativity', 'Caben dos mods crafteados en vez de uno.'], ['Serle’s Triumph', 'Cabe un sufijo más.']];
 
 interface Props { craft: Craft; update: (change: (c: Craft) => Partial<Craft>) => void; base: Base; bases: Base[]; data?: ItemClassData; notice: string; onPaste: (text: string) => void }
 
@@ -36,6 +38,14 @@ export function Prepare({ craft, update, base, bases, data, notice, onPaste }: P
           <label className="choice"><input type="checkbox" checked={options.allowRestart} onChange={(e) => update(() => ({ options: { ...options, allowRestart: e.target.checked } }))} /><span>Tengo más bases iguales<small>Desmárcalo si solo tienes este ítem.</small></span></label>
           <label className="choice"><input type="checkbox" checked={options.floorException} onChange={(e) => update(() => ({ options: { ...options, floorException: e.target.checked } }))} /><span>Excepción de nivel mínimo<small>Un mod sin tiers altos aún puede salir con orbes Greater y Perfect, según el texto del juego.</small></span></label>
         </fieldset>
+        {base.cls !== 'Jewel' && <>
+          <h2>Runas que ya lleva puestas</h2>
+          <p className="dim">Marca solo las que vayas a poner antes de craftear. Ocupan un hueco de runa.</p>
+          <fieldset>
+            <legend className="sr">Runas</legend>
+            {RUNES.map(([name, note]) => { const on = !!options.runes?.includes(name); return <label className="choice" key={name}><input type="checkbox" checked={on} onChange={() => update(() => ({ options: { ...options, runes: on ? options.runes!.filter((r) => r !== name) : [...(options.runes ?? []), name] } }))} /><span>{name}<small>{note}</small></span></label>; })}
+          </fieldset>
+        </>}
       </section>
 
       <section className="have">

@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ItemClassData } from '../engine/types';
 import { parseHeader, parseMods, type Base } from '../engine/parse';
 import { templateTargets, type Template } from '../engine/templates';
-import { withBase } from '../engine/pool';
+import { withBase, withRunes } from '../engine/pool';
 import { targetProblems } from '../engine/validate';
 import { Seal } from './Bits';
 import { Craft, type Currency } from './Craft';
 import { CraftList, Home } from './Home';
+import { Mechanics } from './Mechanics';
 import { useItemPaste } from './paste';
 import { Prepare } from './Prepare';
 import { create, nameOf, useCrafts, withItem, type Craft as Saved } from './store';
@@ -41,7 +42,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
   }, [file]);
   useEffect(() => { window.scrollTo(0, 0); }, [craft?.id, craft?.phase]);
   useEffect(() => { document.title = craft ? `${nameOf(craft)} · Crafteo PoE 2` : 'Crafteo paso a paso · Path of Exile 2'; }, [craft]);
-  const here = loaded?.file === file ? loaded : undefined, raw = here?.data, data = useMemo(() => raw && withBase(raw, base.implicits), [raw, base]);
+  const here = loaded?.file === file ? loaded : undefined, raw = here?.data, runes = craft?.options.runes, data = useMemo(() => raw && withRunes(withBase(raw, base.implicits), runes), [raw, base, runes]);
 
   const template = async (t: Template, go: boolean): Promise<string | void> => {
     try {
@@ -84,7 +85,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
 function PasteAnywhere({ onText }: { onText: (text: string) => void }) { useItemPaste(onText); return null; }
 
 function Top({ store }: { store: ReturnType<typeof useCrafts> }) {
-  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null), craft = store.current;
+  const [open, setOpen] = useState(false), [helping, setHelp] = useState(false), box = useRef<HTMLDivElement>(null), craft = store.current;
   useEffect(() => setOpen(false), [craft?.id]);
   useEffect(() => {
     if (!open) return;
@@ -92,7 +93,8 @@ function Top({ store }: { store: ReturnType<typeof useCrafts> }) {
     window.addEventListener('pointerdown', away);
     return () => window.removeEventListener('pointerdown', away);
   }, [open]);
-  if (!craft) return <header className="top"><Seal targets={LOGO} got={[2, 1]} size={24} /><h1>Crafteo paso a paso</h1><span className="dim">Path of Exile 2</span></header>;
+  const help = <><button type="button" className="link help" onClick={() => setHelp(true)}>Currencys</button>{helping && <Mechanics onClose={() => setHelp(false)} />}</>;
+  if (!craft) return <header className="top"><Seal targets={LOGO} got={[2, 1]} size={24} /><h1>Crafteo paso a paso</h1><span className="dim">Path of Exile 2</span>{help}</header>;
   return (
     <header className="top">
       <button type="button" className="link" onClick={store.home}>← Inicio</button>
@@ -100,6 +102,7 @@ function Top({ store }: { store: ReturnType<typeof useCrafts> }) {
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}><span className="sr">Cambiar de crafteo. Ahora: </span><b>{nameOf(craft)}</b><span aria-hidden="true">▾</span></button>
         {open && <div className="menu"><CraftList store={store} onOpen={() => setOpen(false)} /><button type="button" onClick={store.home}>Nuevo crafteo</button></div>}
       </div>
+      {help}
     </header>
   );
 }

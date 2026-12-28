@@ -5,6 +5,7 @@ import type { Action, Item, ItemClassData } from '../engine/types';
 import type { Base } from '../engine/parse';
 import { NEW_BASE } from '../engine/actions';
 import { actionName, explain, instructions, modLine, pct, tally } from '../engine/explain';
+import { finishing } from '../engine/finish';
 import { Pool } from '../engine/pool';
 import { itemProblems } from '../engine/validate';
 import { ItemWorld } from '../engine/world';
@@ -104,7 +105,7 @@ export function Craft({ craft, update, base, bases, data, currency, onAgain }: P
       <section className="move" aria-label="La jugada">
         {failure && <p className="bad" role="alert">No se pudo calcular: {failure}</p>}
         {!now && !failure && <Thinking many={w.pool.slots.length > 4} first={!advice} />}
-        {now?.status === 'done' && <Finished craft={craft} missing={missing.map((t) => targetText(data, t))} currency={currency} onKeepOn={now.best && (() => setKeepOn(item))} onAgain={onAgain} />}
+        {now?.status === 'done' && <Finished cls={base.cls} craft={craft} missing={missing.map((t) => targetText(data, t))} currency={currency} onKeepOn={now.best && (() => setKeepOn(item))} onAgain={onAgain} />}
         {now?.status === 'impossible' && <><h2 className="lead">Desde aquí no se puede llegar</h2><p>Ninguna jugada consigue lo que pides sin cambiar de base. Permite empezar con otra base o pide un tier menor.</p><p><button type="button" className="primary" onClick={() => update(() => ({ phase: 'setup' }))}>Cambiar objetivos</button></p></>}
         {now?.status === 'go' && step && (
           <>
@@ -258,7 +259,7 @@ function Thinking({ many, first }: { many: boolean; first: boolean }) {
   return <div className="thinking" role="status"><h2 className="lead">Calculando la jugada</h2>{first && <p>Comparo todas las rutas. {many ? 'Con tantos objetivos puede tardar medio minuto' : 'Tarda unos segundos'}, solo la primera vez.</p>}<p className="dim" aria-hidden="true">{s > 1 && `${s} s`}</p><div className="wait" /></div>;
 }
 
-function Finished({ craft, missing, currency, onKeepOn, onAgain }: { craft: Saved; missing: string[]; currency: Currency; onKeepOn?: () => void; onAgain: () => void }) {
+function Finished({ cls, craft, missing, currency, onKeepOn, onAgain }: { cls: string; craft: Saved; missing: string[]; currency: Currency; onKeepOn?: () => void; onAgain: () => void }) {
   const steps = stepsOf(craft), used = Object.entries(spent(craft)).sort((a, b) => b[1] - a[1]);
   return (
     <div className="finished">
@@ -269,10 +270,7 @@ function Finished({ craft, missing, currency, onKeepOn, onAgain }: { craft: Save
       <div className="split">
         <div><h3>Para rematarlo, en este orden</h3>
           <ol className="how">
-            <li>Sube la calidad con la currency de su tipo.</li>
-            <li>Usa Divine Orb si los valores son bajos. Cambia los números, no los mods.</li>
-            <li>Añade huecos con Artificer’s Orb y coloca las runas.</li>
-            <li>Vaal Orb solo si aceptas el riesgo: corrompe el ítem y ya no podrás craftearlo.</li>
+            {finishing(cls).map((t) => <li key={t}>{t}</li>)}
           </ol></div>
         {used.length > 0 && <div><h3>Lo que has gastado</h3><ul className="spent">{used.map(([n, k]) => <li key={n}><Icon name={n} icons={currency.icons} />{plainName(n)}<b>{k}</b></li>)}</ul></div>}
       </div>

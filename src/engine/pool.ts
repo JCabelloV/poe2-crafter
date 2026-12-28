@@ -1,4 +1,4 @@
-import type { Affix, Choice, ItemClassData, Rarity, Side, Target } from './types';
+import type { Affix, Choice, ItemClassData, Rarity, RuneName, Side, Target } from './types';
 
 /** Mods que caben en un lado según la rareza. */
 export const capOf = (data: Pick<ItemClassData, 'limit' | 'shift'>, r: Rarity, side: Side): number => (r === 0 ? 0 : Math.max(0, (r === 2 ? data.limit ?? 3 : 1) + (data.shift?.[side] ?? 0)));
@@ -8,6 +8,14 @@ export function withBase(data: ItemClassData, implicits: string[]): ItemClassDat
   const shift = { P: 0, S: 0 };
   for (const [, n, side] of implicits.join('\n').matchAll(/([+-]\d+) (Prefix|Suffix) Modifiers? allowed/g)) shift[side === 'Prefix' ? 'P' : 'S'] += Number(n);
   return shift.P || shift.S ? { ...data, shift } : data;
+}
+
+/** Aplica las runas que cambian cuántos mods caben. */
+export function withRunes(data: ItemClassData, runes: RuneName[] = []): ItemClassData {
+  const out = { ...data };
+  if (runes.includes('Astrid’s Creativity')) out.crafts = 2;
+  if (runes.includes('Serle’s Triumph')) out.shift = { P: data.shift?.P ?? 0, S: (data.shift?.S ?? 0) + 1 };
+  return runes.length ? out : data;
 }
 
 export const isMark = (a: Affix) => a.text === 'Mark of the Abyssal Lord';
@@ -50,6 +58,8 @@ export class Pool {
     for (const m of data.mods) if (!m.only && !m.des && !m.blood && m.level <= ilvl) this.best.set(m.type, Math.max(this.best.get(m.type) ?? 0, m.level));
   }
 
+  /** Mods crafteados que caben. */
+  get crafts() { return this.data.crafts ?? 1; }
   cap(r: Rarity, side: Side) { return capOf(this.data, r, side); }
 
   /** Mods que un orbe con ese nivel mínimo puede añadir a un ítem vacío. */

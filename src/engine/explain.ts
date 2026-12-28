@@ -60,9 +60,9 @@ export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
     case 'essence': {
       const mod = `«${modLine(w, e.mod)}»`;
       if (e.mark) return `${removalText(w, item, e.remove!)} En su lugar deja la marca del Abismo. El próximo hueso reemplaza siempre esa marca, así que cambias justo ese ${sideName(e.remove!.side!)} y puedes elegir entre tres mods.`;
-      if (!e.remove) return `Garantiza ${mod} y sube el ítem a Raro. Gasta el único hueco de mod crafteado.`;
+      if (!e.remove) return `Garantiza ${mod} y sube el ítem a Raro. ${w.pool.crafts > 1 ? 'Gasta uno de los dos huecos de mod crafteado.' : 'Gasta el único hueco de mod crafteado.'}`;
       const full = !w.open(item, w.sideOf(e.mod));
-      return `Garantiza ${mod}. ${removalText(w, item, full ? { side: w.sideOf(e.mod) } : e.remove)} Gasta el único hueco de mod crafteado.${e.frac ? ' Además queda fracturado, es decir, permanente.' : ''}`;
+      return `Garantiza ${mod}. ${removalText(w, item, full ? { side: w.sideOf(e.mod) } : e.remove)} ${w.pool.crafts > 1 ? 'Gasta uno de los dos huecos de mod crafteado.' : 'Gasta el único hueco de mod crafteado.'}${e.frac ? ' Además queda fracturado, es decir, permanente.' : ''}`;
     }
     case 'bone': {
       const mark = item.mods.find((m) => isMark(w.pool.mods[m.m]));

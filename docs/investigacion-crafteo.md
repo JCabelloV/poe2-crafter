@@ -262,7 +262,7 @@ Otro cambio: los niveles de habilidades de hechizo en varitas, bastones y focos 
 | --- | --- | --- |
 | Nivel mínimo de orbes Greater y Perfect | Dos guías excluyen los mods sin tier suficiente. El texto del juego no. | El texto del juego. Confirmar con tiradas. |
 | Lado del mod que da un Forgemark | poe2crafting: el mismo lado. PoE Crafting Solver: cualquiera. | Sin resolver. |
-| Forgemark sobre un mod crafteado o profanado | PoE Crafting Solver: no se puede. ConquestCapped: se marca el profanado y se vuelve a profanar. | Sin resolver. El texto del juego solo prohíbe ítems con un mod fracturado. |
+| Forgemark sobre un mod crafteado o profanado | PoE Crafting Solver: no se puede. ConquestCapped: se marca el profanado y se vuelve a profanar. | Resuelto: se puede. 14 crafteos publicados reforjan con un mod crafteado y 6 marcan el profanado. Solo lo impide un mod fracturado. |
 | Resultados de Vaal Orb | La comunidad estima cuatro resultados de 25% en equipo. | Mostrar como estimación. |
 | Peso de la vida | Un autor dice que sale el doble que otros mods. poe2db le da el mismo peso por tier, y tiene más tiers. | Pesos de poe2db. |
 
