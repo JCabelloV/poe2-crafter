@@ -10,6 +10,8 @@ export interface Suggestion {
   pick?: number;
   hit: number;
   loss: number;
+  /** Probabilidad de que el ítem ya no pueda llegar al objetivo, por un mod permanente. */
+  ruin: number;
   outcomes: Outcome[];
   /** Solo para comparar jugadas entre sí. */
   worth: number;
@@ -20,9 +22,10 @@ export interface Advice {
   others: Suggestion[];
   /** Jugada siguiente en el resultado más probable que no completa ningún objetivo. */
   recovery?: { example: Item; next: Suggestion };
-  stepsLeft: number;
   exact: boolean;
 }
+/** `failed`: crafteos que acabaron sin salida. */
+export interface Estimate { mean: number; runs: number; failed: number }
 export interface RouteStep { action: Action; pick?: number; before: Item; after: Item; p: number }
 
 export class Advisor {
@@ -89,32 +92,51 @@ export class Advisor {
       const n = expand(this.solver.item, action, item);
       if (!n) return;
       const { d, pick } = this.results(n), groups = new Map<string, Outcome & { top: number }>();
-      let hit = 0, loss = 0;
+      let hit = 0, loss = 0, ruin = 0;
       for (const [p, s] of d) {
         const then = this.achieved(s);
         const gained = then.flatMap((x, t) => (x && !now[t] ? [t] : [])), lost = now.flatMap((x, t) => (x && !then[t] ? [t] : []));
         if (gained.length) hit += p;
         if (lost.length) loss += p;
+        if (this.solver.isStuck(this.solver.item.sketch(s))) ruin += p;
         const key = `${gained}|${lost}`, g = groups.get(key);
         if (!g) groups.set(key, { p, gained, lost, example: s, top: p });
         else { g.p += p; if (p > g.top) { g.top = p; g.example = s; } }
       }
       const outcomes = [...groups.values()].sort((a, b) => b.p - a.p).map(({ top: _, ...o }) => o);
-      list.push({ action, pick, hit, loss, outcomes, worth: this.solver.cost[i] + this.mean(d) });
+      list.push({ action, pick, hit, loss, ruin, outcomes, worth: this.solver.cost[i] + this.mean(d) });
     });
     return list.sort((a, b) => a.worth - b.worth);
   }
 
   advise(item: Item): Advice {
-    if (this.done(item)) return { status: 'done', others: [], stepsLeft: 0, exact: true };
+    if (this.done(item)) return { status: 'done', others: [], exact: true };
     const [best, ...rest] = this.rank(item);
-    if (!best || best.worth >= DEAD * 0.99) return { status: 'impossible', others: [], stepsLeft: 0, exact: true };
+    if (!best || best.worth >= DEAD * 0.99) return { status: 'impossible', others: [], exact: true };
     const miss = best.outcomes.filter((o) => !o.gained.length || o.lost.length)[0];
     const next = miss && !this.done(miss.example) ? this.rank(miss.example)[0] : undefined;
     const family = (s: Suggestion) => s.action.uses[0].replace(/^(Greater|Perfect|Preserved|Ancient) /, '');
     const kinds = new Set([family(best)]), others: Suggestion[] = [];
     for (const s of rest) if (others.length < 3 && s.worth < DEAD * 0.99 && !kinds.has(family(s))) { kinds.add(family(s)); others.push(s); }
-    return { status: 'go', best, others, recovery: next && { example: miss.example, next }, stepsLeft: this.solver.stepsLeft(item), exact: this.solver.converged };
+    return { status: 'go', best, others, recovery: next && { example: miss.example, next }, exact: this.solver.converged };
+  }
+
+  /**
+   * Media de pasos jugando sobre el ítem real. Se detiene tras cada paso para no bloquear a quien la llama.
+   * Divide todos los pasos dados entre los crafteos cerrados: contar solo los cerrados favorecería a los cortos.
+   */
+  *estimate(item: Item, random: () => number): Generator<Estimate> {
+    let steps = 0, done = 0, failed = 0;
+    for (;;) {
+      for (let s = item; ; ) {
+        if (this.done(s)) { done++; break; }
+        const best = this.rank(s)[0];
+        if (!best || best.worth >= DEAD * 0.99) { failed++; break; }
+        s = draw(this.results(expand(this.solver.item, best.action, s)!).d, random())[1];
+        steps++;
+        yield { mean: steps / Math.max(1, done + failed), runs: done + failed, failed };
+      }
+    }
   }
 
   /** Un crafteo completo. `lucky` toma siempre el mejor resultado razonable; si no, tira los dados. */

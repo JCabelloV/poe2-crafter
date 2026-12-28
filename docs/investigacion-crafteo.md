@@ -143,6 +143,8 @@ Marcas los mods que no quieres. Al reforjar, cada marca se convierte en un mod n
 | Anillo | Vermilion Gold | Auric Gold | Eternal Gold | Rithva |
 | Joya | Raw Bloodstone | no hay | no hay | no hay |
 
+Cada Bloodvial da un mod Bloodforged al azar de una lista de 2 a 8 por tipo de ítem, con nivel mínimo 65. Solo cabe una Bloodmark por ítem. Hachas, garras, manguales y carcajes no tienen ninguno. Fuentes: datos del juego (RePoE), [poe2db](https://poe2db.tw/us/Bloodvial_of_Rithva) y [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/fractured-reforging/).
+
 Fracturing Orb y Forgemark se excluyen entre sí. El primero que uses cierra el otro camino.
 
 ### Otros [juego]

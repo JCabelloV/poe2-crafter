@@ -22,17 +22,18 @@ export class Pool {
       const clash = fams.findIndex((f, i) => this.sides[i] === m.side && m.fams.some((x) => f.has(x)));
       return clash >= 0 ? { target: clash, ok: false } : null;
     });
-    for (const m of data.mods) if (!m.only && !m.des && m.level <= ilvl) this.best.set(m.type, Math.max(this.best.get(m.type) ?? 0, m.level));
+    for (const m of data.mods) if (!m.only && !m.des && !m.blood && m.level <= ilvl) this.best.set(m.type, Math.max(this.best.get(m.type) ?? 0, m.level));
   }
 
   /** Mods que un orbe con ese nivel mínimo puede añadir a un ítem vacío. */
-  rollable(floor: number, desecrating = false): number[] {
-    const key = `${floor}|${desecrating}`;
+  rollable(floor: number, desecrating = false, blood?: string): number[] {
+    const key = `${floor}|${desecrating}|${blood}`;
     let out = this.cache.get(key);
     if (!out) {
       out = [];
       this.mods.forEach((m, i) => {
         if (m.only || m.level > this.ilvl) return;
+        if (m.blood || blood) { if (blood && m.blood === blood) out!.push(i); return; }
         if (m.des) { if (desecrating) out!.push(i); return; }
         const best = this.best.get(m.type)!;
         if (m.level >= floor || (this.floorException && best < floor && m.level === best)) out!.push(i);

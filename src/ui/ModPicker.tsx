@@ -20,7 +20,7 @@ export const matches = (text: string, query: string) => {
 export function ModText({ text }: { text: string }) { return <>{text.split('\n').map((l, i) => <span className="line" key={i}>{l}</span>)}</>; }
 export function SideTag({ side }: { side: Side }) { return <span className={`side side-${side}`}>{sideName(side)}</span>; }
 
-export function origin(m: Affix) { return m.des ? 'solo profanando' : m.only ? 'solo con essence' : ''; }
+export function origin(m: Affix) { return m.des ? 'solo profanando' : m.only ? 'solo con essence' : m.blood ? `solo con Bloodvial of ${m.blood}` : ''; }
 
 interface Group { type: string; side: Side; tiers: number[]; text: string; origin: string }
 

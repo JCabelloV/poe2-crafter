@@ -51,6 +51,10 @@ function modsView(html) {
   throw new Error('ModsView no encontrado');
 }
 
+// El Bloodvial que da cada mod Bloodforged. Los datos lo marcan con el pueblo del jefe que lo suelta.
+const BLOODVIALS = { conquerors_karui_mod: 'Komaki', conquerors_ezomyte_mod: 'Eldra', conquerors_maraketh_mod: 'Rithva', conquerors_vampire_mod: 'Sevira' };
+const vialOf = (m) => (m.domain === 'conquerors' ? BLOODVIALS[m.implicit_tags.find((t) => BLOODVIALS[t])] : undefined);
+
 const canRoll = (mod, tags) => (mod.spawn_weights.find((w) => tags.has(w.tag))?.weight ?? 0) > 0;
 
 async function main() {
@@ -58,7 +62,7 @@ async function main() {
   await mkdir(OUT, { recursive: true });
   const repoe = 'https://repoe-fork.github.io/poe2/';
   const [bases, mods] = (await Promise.all([cached('base_items.json', `${repoe}base_items.min.json`), cached('mods.json', `${repoe}mods.min.json`)])).map((t) => JSON.parse(t));
-  const affixes = Object.entries(mods).filter(([, m]) => (m.domain === 'item' || m.domain === 'desecrated') && (m.generation_type === 'prefix' || m.generation_type === 'suffix'));
+  const affixes = Object.entries(mods).filter(([, m]) => ['item', 'desecrated', 'conquerors'].includes(m.domain) && (m.generation_type === 'prefix' || m.generation_type === 'suffix'));
 
   const pages = {};
   for (let i = 0; i < PAGES.length; i += 4)
@@ -85,16 +89,16 @@ async function main() {
       for (const [id, m] of affixes) {
         if (!canRoll(m, tags)) continue;
         if (!ids.has(id)) {
-          const text = plain(m.text), side = m.generation_type === 'prefix' ? 'P' : 'S', des = m.domain === 'desecrated';
+          const text = plain(m.text), side = m.generation_type === 'prefix' ? 'P' : 'S', des = m.domain === 'desecrated', blood = vialOf(m), hidden = des || blood;
           const key = `${side === 'P' ? 1 : 2}|${m.name}|${m.required_level}|${numbers(text)}`;
-          const w = des ? undefined : weightOf.get(key);
+          const w = hidden ? undefined : weightOf.get(key);
           report.total++;
-          if (w === undefined && !des) report.unmatched++;
+          if (w === undefined && !hidden) report.unmatched++;
           const est = w === undefined || w <= 1;
-          const guess = (!des && median(elsewhere.get(key))) || UNMEASURED_WEIGHT;
-          if (est && !des) report[elsewhere.has(key) ? 'borrowed' : 'unmeasured']++;
+          const guess = (!hidden && median(elsewhere.get(key))) || UNMEASURED_WEIGHT;
+          if (est && !hidden) report[elsewhere.has(key) ? 'borrowed' : 'unmeasured']++;
           ids.set(id, list.length);
-          list.push({ id, side, name: m.name, text, type: `${side}:${template(text)}`, fams: m.groups, level: m.required_level, w: est ? guess : w, ...(est && { est }), tags: m.implicit_tags, ...(des && { des: (m.name.match(/Amanamu|Kurgal|Ulaman/) ?? ['otro'])[0] }) });
+          list.push({ id, side, name: m.name, text, type: `${side}:${template(text)}`, fams: m.groups.length ? m.groups : [id], level: m.required_level, w: est ? guess : w, ...(est && { est }), tags: m.implicit_tags, ...(des && { des: (m.name.match(/Amanamu|Kurgal|Ulaman/) ?? ['otro'])[0] }), ...(blood && { blood }) });
         }
         pool.push(ids.get(id));
       }
@@ -110,7 +114,7 @@ async function main() {
       const name = strip(e.Name).trim(), text = strip(e.str), side = String(e.ModGenerationTypeID) === '1' ? 'P' : 'S', onRare = view.perfect_essence.includes(e);
       if (name.includes('Runic Ward') || name.endsWith('of the Infinite')) continue; // Infinite da un atributo al azar: no garantiza nada.
       const generic = /increased Armour, Evasion and Energy Shield$/.test(text);
-      const twin = list.findIndex((m) => !m.des && !m.only && m.side === side && m.fams.some((f) => e.ModFamilyList.includes(f)) && numbers(m.text) === numbers(text) && (generic || template(m.text) === template(text)));
+      const twin = list.findIndex((m) => !m.des && !m.only && !m.blood && m.side === side && m.fams.some((f) => e.ModFamilyList.includes(f)) && numbers(m.text) === numbers(text) && (generic || template(m.text) === template(text)));
       let mod = twin;
       if (twin < 0) {
         const type = `${side}:${template(text)}`;
@@ -147,7 +151,7 @@ async function main() {
     }
     scarcity['Divine Orb'] = d.core.rates.exalted;
   }
-  await writeFile(new URL('index.json', OUT), JSON.stringify({ version: '1.0.1', league: LEAGUE, built: new Date().toISOString().slice(0, 10), bases: uniq }));
+  await writeFile(new URL('index.json', OUT), JSON.stringify({ version: '1.0.1', league: LEAGUE, built: new Date().toISOString(), bases: uniq }));
   await writeFile(new URL('currency.json', OUT), JSON.stringify({ scarcity, icons }));
   console.log('bases', uniq.length, 'currencies', Object.keys(scarcity).length, report);
 }

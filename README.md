@@ -21,6 +21,7 @@ npm run data     # vuelve a generar public/data tras un parche (añade -- --refr
 ## Suposiciones
 
 - Los pesos de los mods son estimaciones de la comunidad (poe2db, CC BY-NC-SA). Los que nadie ha medido usan 500 o la mediana de otras clases.
+- Los mods Bloodforged tampoco tienen peso medido: se reparten por igual dentro de cada Bloodvial.
 - Los mods que solo salen al profanar no tienen peso medido: usan el mismo valor de relleno.
 - Las Forgemarks no se proponen con mods crafteados o profanados, y se asume que el mod nuevo sale en el mismo lado.
 - Fracturing Orb elige al azar por igual entre los mods que se pueden fracturar.

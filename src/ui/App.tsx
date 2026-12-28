@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Client } from '../client';
-import type { Advice, RouteStep, Suggestion } from '../engine/advisor';
+import type { Advice, Estimate, RouteStep, Suggestion } from '../engine/advisor';
 import type { Action, Item, ItemClassData, ItemMod, Mode, Options, Rarity, Side, Target } from '../engine/types';
 import { actionName, explain, flags, instructions, modLine, pct, sideName } from '../engine/explain';
 import { parseHeader, parseMods, type Base } from '../engine/parse';
@@ -141,7 +141,7 @@ function ItemEditor({ data, ilvl, item, onChange }: { data: ItemClassData; ilvl:
   const set = (i: number, m: ItemMod) => onChange({ ...item, mods: item.mods.map((x, j) => (j === i ? m : x)) });
   const add = (_: string, tiers: number[]) => {
     const m = tiers.find((t) => data.mods[t].level <= ilvl) ?? tiers[0], a = data.mods[m];
-    onChange({ rarity: Math.max(item.rarity, item.mods.length >= 2 || a.des || a.only ? 2 : 1) as Rarity, mods: [...item.mods, { m, ...(a.des && { des: true }), ...(a.only && { craft: true }) }] });
+    onChange({ rarity: Math.max(item.rarity, item.mods.length >= 2 || origin(a) ? 2 : 1) as Rarity, mods: [...item.mods, { m, ...(a.des && { des: true }), ...(a.only && { craft: true }), ...(a.blood && { frac: true }) }] });
   };
   return (
     <>
@@ -189,7 +189,7 @@ function TargetEditor({ data, ilvl, targets, onChange }: { data: ItemClassData; 
             return (
               <div className="row" key={t.type}>
                 <select value={t.minLevel} aria-label="Tier mínimo" onChange={(e) => onChange(targets.map((x, j) => (j === i ? { ...x, minLevel: Number(e.target.value) } : x)))}>
-                  {levels.map((m) => <option key={m.level} value={m.level} disabled={m.level > ilvl}>{m.text.replace(/\n/g, ' / ')} o mejor</option>)}
+                  {levels.map((m) => <option key={m.level} value={m.level} disabled={m.level > ilvl}>{m.text.replace(/\n/g, ' / ')}{m !== levels[0] && ' o mejor'}</option>)}
                 </select>
                 <button type="button" className="x" aria-label="Quitar este objetivo" onClick={() => onChange(targets.filter((_, j) => j !== i))}>×</button>
               </div>
@@ -232,6 +232,7 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
   const wanted = useMemo(() => new Set(data.mods.flatMap((_, i) => (w.pool.roles[i]?.ok ? [i] : []))), [data, w]);
   const [client, setClient] = useState<Client>(), [advice, setAdvice] = useState<{ item: Item; advice: Advice }>(), [failure, setFailure] = useState('');
   const [chosen, setChosen] = useState<Suggestion>(), [plan, setPlan] = useState<{ title: string; steps: RouteStep[]; ended: boolean }>(), [busy, setBusy] = useState(false), [editing, setEditing] = useState<Item>();
+  const [estimate, setEstimate] = useState<Estimate & { final: boolean }>();
   const top = useRef<HTMLElement>(null);
   const item = history.at(-1)?.after ?? start;
 
@@ -239,8 +240,12 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
   useEffect(() => {
     if (!client) return;
     let live = true;
-    setChosen(undefined); setFailure('');
-    client.advise(item).then((a) => live && setAdvice({ item, advice: a }), (e: Error) => live && setFailure(e.message));
+    setChosen(undefined); setFailure(''); setEstimate(undefined);
+    client.advise(item).then((a) => {
+      if (!live) return;
+      setAdvice({ item, advice: a });
+      if (a.status === 'go') client.estimate(item, (e, final) => live && setEstimate({ ...e, final }));
+    }, (e: Error) => live && setFailure(e.message));
     return () => { live = false; };
   }, [client, item]);
 
@@ -262,7 +267,7 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
         <ItemCard w={w} base={base} item={item} />
         <h2>Objetivos</h2>
         <ul className="goals">
-          {targets.map((t, i) => <li key={t.type} className={st[i] === 1 ? 'ok' : ''}><span aria-hidden="true">{st[i] === 1 ? '✓' : '·'}</span><div>{data.mods.find((m) => m.type === t.type && m.level === t.minLevel)?.text.replace(/\n/g, ' / ')} o mejor<small>{sideName(t.type[0] as Side)}{st[i] === 1 ? ', conseguido' : st[i] === 2 ? ', bloqueado por otro mod de su familia' : ', falta'}</small></div></li>)}
+          {targets.map((t, i) => <li key={t.type} className={st[i] === 1 ? 'ok' : ''}><span aria-hidden="true">{st[i] === 1 ? '✓' : '·'}</span><div>{data.mods.find((m) => m.type === t.type && m.level === t.minLevel)?.text.replace(/\n/g, ' / ')}{data.mods.some((m) => m.type === t.type && m.level > t.minLevel) && ' o mejor'}<small>{sideName(t.type[0] as Side)}{st[i] === 1 ? ', conseguido' : st[i] === 2 ? ', bloqueado por otro mod de su familia' : ', falta'}</small></div></li>)}
         </ul>
         {editing ? (
           <div className="fix"><h2>Corregir el ítem</h2><ItemEditor data={data} ilvl={ilvl} item={editing} onChange={setEditing} />
@@ -279,12 +284,12 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
         {now?.status === 'impossible' && <div><h2>No hay forma de llegar desde aquí</h2><p>Con este ítem y sin cambiar de base, ninguna jugada consigue lo que pides. Permite empezar con otra base o pide un tier menor.</p></div>}
         {now?.status === 'go' && step && (
           <>
-            <p className="count">Paso {history.length + 1}<span>Quedan unos {Math.max(1, Math.round(now.stepsLeft)).toLocaleString('es')} de media</span></p>
+            <p className="count">Paso {history.length + 1}<span>{remaining(estimate)}</span></p>
             <h2 className="move">{actionName(step.action)}</h2>
             <Uses action={step.action} icons={currency.icons} />
             <ol className="how">{instructions(w, step.action, item, step.pick).map((t) => <li key={t}>{t}</li>)}</ol>
             <p className="why">{explain(w, step, item)}</p>
-            {step.action.effect.kind !== 'restart' && <dl className="odds"><div><dt>Consigue un objetivo</dt><dd>{step.hit ? pct(step.hit) : 'No lo busca'}</dd></div><div className={step.loss ? 'bad' : ''}><dt>Pierde un mod bueno</dt><dd>{step.loss ? pct(step.loss) : 'Imposible'}</dd></div></dl>}
+            {step.action.effect.kind !== 'restart' && <dl className="odds"><div><dt>Consigue un objetivo</dt><dd>{step.hit ? pct(step.hit) : 'No lo busca'}</dd></div><div className={step.loss ? 'bad' : ''}><dt>Pierde un mod bueno</dt><dd>{step.loss ? pct(step.loss) : 'Imposible'}</dd></div>{step.ruin > 0 && <div className="bad"><dt>Deja el ítem inservible</dt><dd>{pct(step.ruin)}</dd></div>}</dl>}
             {!now.exact && <p className="hint">El cálculo no terminó de afinar esta ruta. La jugada es válida, pero puede no ser la mejor.</p>}
             {client && <Report key={history.length + step.action.id} w={w} client={client} action={step.action} pick={step.pick} item={item} targets={wanted} onDone={(after) => done(step.action, step.pick, after)} />}
             {!chosen && now.recovery && step.action.effect.kind !== 'restart' && (
@@ -297,7 +302,7 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
             {now.others.length > 0 && (
               <details className="others">
                 <summary>Otras jugadas posibles</summary>
-                {[now.best!, ...now.others].filter((s) => s !== step).map((s) => <button type="button" key={s.action.id} onClick={() => setChosen(s === now.best ? undefined : s)}><strong>{actionName(s.action)}</strong><span>{explain(w, s, item)}</span>{s.action.effect.kind !== 'restart' && <small>Acierta {pct(s.hit)}, pierde un mod bueno {s.loss ? pct(s.loss) : '0 %'}</small>}</button>)}
+                {[now.best!, ...now.others].filter((s) => s !== step).map((s) => <button type="button" key={s.action.id} onClick={() => setChosen(s === now.best ? undefined : s)}><strong>{actionName(s.action)}</strong><span>{explain(w, s, item)}</span>{s.action.effect.kind !== 'restart' && <small>Acierta {pct(s.hit)}, pierde un mod bueno {s.loss ? pct(s.loss) : '0 %'}{s.ruin > 0 && `, deja el ítem inservible ${pct(s.ruin)}`}</small>}</button>)}
               </details>
             )}
             <div className="tools"><button type="button" disabled={busy} onClick={() => run(true)}>Ver la ruta completa</button><button type="button" disabled={busy} onClick={() => run(false)}>Simular el crafteo con azar</button></div>
@@ -321,6 +326,14 @@ function Craft({ base, data, ilvl, targets, options, start, history, setHistory,
       )}
     </main>
   );
+}
+
+/** Con pocos crafteos simulados la media baila demasiado para enseñarla. */
+function remaining(e?: Estimate & { final: boolean }): string {
+  if (!e || (e.runs < 20 && !e.final)) return 'Calculando cuántos quedan…';
+  if (!e.runs) return `Ruta muy larga: ${Math.round(e.mean).toLocaleString('es')} pasos simulados sin terminar`;
+  const n = Math.max(1, Math.round(e.mean)), steps = `Quedan unos ${n.toLocaleString('es')} de media${e.runs < 20 ? ', con poca precisión' : ''}`;
+  return e.failed ? `${steps}. Acaba sin salida el ${pct(e.failed / e.runs)} de las veces` : steps;
 }
 
 function Step({ w, action, before, after, p }: { w: ItemWorld; action: Action; before: Item; after: Item; p?: number }) {

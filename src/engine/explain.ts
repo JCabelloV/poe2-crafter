@@ -16,8 +16,8 @@ export function instructions(w: ItemWorld, a: Action, item: Item, pick?: number)
   if (a.effect.kind === 'restart') return ['Aparta este ítem.', 'Coge otra base blanca igual, con el mismo nivel de ítem o más.'];
   const omens = a.uses.filter(isOmen), main = a.uses.find((u) => !isOmen(u))!;
   const out = omens.map((o) => `Activa ${o} con clic derecho en tu inventario.`);
-  out.push(`Usa ${main} sobre el ítem.`);
-  if (a.effect.kind === 'forge' && pick !== undefined) out.push(`Marca «${modLine(w, item.mods[pick].m)}» y reforja.`);
+  if (a.effect.kind === 'forge' && pick !== undefined) out.push(`Usa ${main} y marca «${modLine(w, item.mods[pick].m)}».`, 'Lleva el ítem al Reforging Bench y reforja.');
+  else out.push(`Usa ${main} sobre el ítem.`);
   if (a.effect.kind === 'bone') out.push('Ve al Pozo de las Almas (Well of Souls), revela y apunta aquí las tres opciones antes de elegir.');
   return out;
 }
@@ -72,9 +72,14 @@ export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
       ].filter(Boolean).join(' ');
     }
     case 'fracture': return `Bloquea para siempre uno de los mods, al azar entre los que no son profanados. Si acierta en un objetivo, ya no podrás perderlo.`;
-    case 'forge': return 'Tú eliges el mod que se cambia y los demás no corren peligro. El nuevo queda fracturado, es decir, permanente.';
+    case 'forge': if (e.blood) return 'Tú eliges el sufijo que se cambia y los demás mods no corren peligro. Sale un mod Bloodforged al azar y queda fracturado. Solo tienes un intento por ítem, porque después ya no se puede reforjar.';
+      return 'Tú eliges el mod que se cambia y los demás no corren peligro. El nuevo queda fracturado, es decir, permanente.';
     case 'flux': return `Convierte una resistencia que no buscas en la de ${{ Fire: 'fuego', Cold: 'frío', Lightning: 'rayo' }[e.element]} y conserva el tier.`;
-    case 'restart': return 'Con lo que tiene ahora, arreglarlo gasta más que empezar con otra base igual.';
+    case 'restart': {
+      const fixed = item.mods.find((m) => m.frac && w.pool.mods[m.m].blood && !w.pool.roles[m.m]?.ok);
+      if (fixed) return `«${modLine(w, fixed.m)}» es permanente y ya no se puede usar otro Bloodvial. Este ítem no puede llegar a tu objetivo.`;
+      return 'Con lo que tiene ahora, arreglarlo gasta más que empezar con otra base igual.';
+    }
   }
 }
 

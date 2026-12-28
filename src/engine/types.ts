@@ -19,6 +19,8 @@ export interface Affix {
   des?: string;
   /** Solo lo da una essence o alloy. */
   only?: boolean;
+  /** Mod Bloodforged: solo lo da este Bloodvial. */
+  blood?: string;
 }
 
 export interface Essence { name: string; mod: number; onRare: boolean; level: number }
@@ -45,7 +47,7 @@ export interface Problem {
 
 /** Qué mod se quita. Sin `side` ni `pick`, cualquiera al azar. */
 export interface Removal { side?: Side; lowest?: boolean; onlyDesecrated?: boolean }
-export interface Addition { floor: number; side?: Side; count?: 1 | 2; frac?: boolean }
+export interface Addition { floor: number; side?: Side; count?: 1 | 2; frac?: boolean; blood?: string }
 
 /** Una jugada: una currency con sus omens. Declarativa para que el solver y el ítem real usen la misma regla. */
 export interface Action {
@@ -60,7 +62,7 @@ export interface Action {
     | { kind: 'essence'; mod: number; remove?: Removal; mark?: boolean }
     | { kind: 'bone'; floor: number; side?: Side; lord?: string; echoes: boolean }
     | { kind: 'fracture' }
-    | { kind: 'forge'; floor: number }
+    | { kind: 'forge'; floor: number; blood?: string }
     | { kind: 'flux'; element: string; from: string[] }
     | { kind: 'restart' };
 }

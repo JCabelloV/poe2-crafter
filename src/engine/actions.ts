@@ -76,6 +76,9 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   push({ uses: ['Fracturing Orb'], from: 2, to: 2, effect: { kind: 'fracture' } });
   marks.forEach((name, i) => { if (i > 0 || ilvl <= 64) push({ uses: [name], from: 2, to: 2, effect: { kind: 'forge', floor: [0, 35, 50][i] } }); });
 
+  // Un mod Bloodforged que no buscas ocupa un sufijo para siempre: solo interesa el vial que puede dar un objetivo.
+  for (const blood of new Set(data.mods.flatMap((m, i) => (m.blood && wanted(i) ? [m.blood] : [])))) push({ uses: [`Bloodvial of ${blood}`], from: 2, to: 2, effect: { kind: 'forge', floor: 65, blood } });
+
   const ELEMENTS: [string, string][] = [['Blazing Flux', 'Fire'], ['Chilling Flux', 'Cold'], ['Crackling Flux', 'Lightning']];
   for (const [flux, element] of ELEMENTS)
     if (targets.some((t) => t.type === resistance(element))) push({ uses: [flux], from: 2, to: 2, effect: { kind: 'flux', element, from: ELEMENTS.map(([, e]) => e).filter((e) => e !== element) } });

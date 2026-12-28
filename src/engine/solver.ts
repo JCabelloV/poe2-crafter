@@ -36,6 +36,7 @@ export class Solver {
   readonly cost: number[];
   readonly sketch: SketchWorld;
   readonly item: ItemWorld;
+  private readonly blood: number[];
   converged = false;
   rounds = 0;
 
@@ -49,7 +50,6 @@ export class Solver {
   private value = new Float64Array(0);
   private chanceValue = new Float64Array(0);
   private policy = new Int32Array(0);
-  private steps = new Float64Array(0);
 
   constructor(readonly problem: Problem) {
     this.pool = new Pool(problem.data, problem.ilvl, problem.targets, problem.options.floorException);
@@ -57,6 +57,7 @@ export class Solver {
     this.cost = this.actions.map((a) => effort(a.uses, problem.options, problem.scarcity));
     this.sketch = new SketchWorld(this.pool);
     this.item = new ItemWorld(this.pool);
+    this.blood = problem.targets.flatMap((_, i) => (problem.data.mods.some((m, j) => m.blood && this.pool.roles[j]?.target === i && this.pool.roles[j]!.ok) ? [i] : []));
   }
 
   get size() { return this.sketches.length; }
@@ -64,6 +65,8 @@ export class Solver {
   /** Un mod fracturado que ocupa un sitio necesario no se puede quitar nunca. */
   isStuck(s: Sketch) {
     if (s.st.some((x, i) => x === 2 && s.frac & (1 << i))) return true;
+    // Con un mod fracturado ya no se puede usar un Bloodvial.
+    if (this.blood.some((i) => s.st[i] !== 1) && this.sketch.facts(s).frac) return true;
     return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + this.pool.sides.filter((x) => x === side).length > 3);
   }
 
@@ -86,7 +89,7 @@ export class Solver {
         return store({ k: 'mix', p: Float64Array.from(n.parts, (x) => x[0]), ref });
       }
       case 'choose': return store({ k: 'choose', ref: Int32Array.from(n.options, (o) => this.compileNext(o.next, own)) });
-      case 'add': return cached(`${SketchWorld.key(n.s)}+${n.add.floor}${n.add.side ?? ''}${n.add.count ?? 1}${n.add.frac ? 'f' : ''}`, () => {
+      case 'add': return cached(`${SketchWorld.key(n.s)}+${n.add.floor}${n.add.side ?? ''}${n.add.count ?? 1}${n.add.frac ? 'f' : ''}${n.add.blood ?? ''}`, () => {
         const d = this.sketch.adds(n.s, n.add);
         if (!d.length) return this.id(n.s);
         const once = { ...n.add, count: 1 as const };
@@ -164,7 +167,7 @@ export class Solver {
   }
 
   /** Con la política fija, el valor es un sistema lineal disperso. */
-  private evaluatePolicy(into: Float64Array, cost: (action: number) => number, late: () => boolean) {
+  private evaluatePolicy(late: () => boolean) {
     const n = this.moves.length, start = new Int32Array(n + 1), refs: number[] = [], probs: number[] = [], base = new Float64Array(n), self = new Float64Array(n);
     const row = new Map<number, number>();
     const walk = (ref: number, p: number) => {
@@ -179,13 +182,13 @@ export class Solver {
       if (this.goal[i]) continue;
       const m = this.moves[i][this.policy[i]];
       if (!m) { base[i] = DEAD; continue; }
-      base[i] = cost(m.a);
+      base[i] = this.cost[m.a];
       row.clear(); walk(m.n, 1);
       for (const [r, p] of row) { if (r === i) self[i] = Math.min(p, 1 - 1e-9); else if (!this.goal[r]) { refs.push(r); probs.push(p); } }
     }
     start[n] = refs.length;
     const R = Int32Array.from(refs), P = Float64Array.from(probs);
-    acceleratedFixedPoint(into, (x) => {
+    acceleratedFixedPoint(this.value, (x) => {
       for (let i = n - 1; i >= 0; i--) {
         let t = base[i];
         for (let k = start[i]; k < start[i + 1]; k++) t += P[k] * x[R[k]];
@@ -211,22 +214,18 @@ export class Solver {
       for (let i = 0; i < known; i++) this.sweepChances(i, this.luckiest);
       for (let i = 0; i < 60 && this.sweep(this.luckiest, 0.005, 'always', known); i++);
       for (let i = 0; i < known; i++) this.value[i] = solved[i];
-      this.steps = extend(this.steps, new Float64Array(n));
     }
     this.converged = false;
     while (!late()) {
-      this.evaluatePolicy(this.value, (m) => this.cost[m], late);
+      this.evaluatePolicy(late);
       this.rounds++;
       // Los nodos compartidos se refrescan antes, porque su dueño puede ir después en la pasada.
       for (let i = 0; i < n; i++) this.sweepChances(i, this.expected);
       if (!this.sweep(this.expected, 1, 'if-better')) { this.converged = true; break; }
     }
-    this.evaluatePolicy(this.steps, () => 1, () => performance.now() - begin > budgetMs + 3000);
   }
 
   private find(s: Item) { const k = this.item.sketch(s); return this.ids.get(this.isStuck(k) ? 'stuck' : SketchWorld.key(k)); }
   knows(s: Item) { return this.find(s) !== undefined; }
   worth(s: Item): number { const i = this.find(s); return i === undefined ? DEAD : this.value[i]; }
-  /** Pasos de media que quedan siguiendo la mejor ruta. */
-  stepsLeft(s: Item): number { const i = this.find(s); return i === undefined ? DEAD : this.steps[i]; }
 }

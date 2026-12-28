@@ -35,7 +35,7 @@ function fits(range: string, actual: string): boolean {
 export function parseMods(text: string, rarity: Rarity, mods: Affix[]): Parsed {
   const out: ItemMod[] = [], unknown: string[] = [], all = lines(text);
   const pickBest = (hits: number[], des: boolean) => hits.sort((a, b) => Number(!!mods[a].only) - Number(!!mods[b].only) || (des ? 0 : Number(!!mods[a].des) - Number(!!mods[b].des)))[0];
-  const add = (m: number, tag: string) => out.push({ m, ...(/fractured/i.test(tag) && { frac: true }), ...(/desecrated/i.test(tag) && { des: true }), ...(/crafted/i.test(tag) && { craft: true }) });
+  const add = (m: number, tag: string) => out.push({ m, ...((mods[m].blood || /fractured/i.test(tag)) && { frac: true }), ...(/desecrated/i.test(tag) && { des: true }), ...(/crafted/i.test(tag) && { craft: true }) });
 
   if (all.some((l) => /^\{.*(Prefix|Suffix) Modifier/.test(l))) {
     all.forEach((l, i) => {

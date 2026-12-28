@@ -16,9 +16,10 @@ export function targetProblems(data: ItemClassData, ilvl: number, targets: Targe
   targets.forEach((_, i) => targets.slice(0, i).forEach((__, j) => {
     if (tiers[i].some((a) => a.fams.some((f) => tiers[j].some((b) => b.fams.includes(f))))) out.push(`${label(j)} y ${label(i)} son de la misma familia y no pueden ir juntos.`);
   }));
-  const only = (flag: 'des' | 'only') => tiers.filter((l) => l.length && l.every((m) => m[flag])).length;
+  const only = (flag: 'des' | 'only' | 'blood') => tiers.filter((l) => l.length && l.every((m) => m[flag])).length;
   if (only('des') > 1) out.push('Solo cabe un mod profanado por ítem y has pedido más de uno.');
   if (only('only') > 1) out.push('Solo cabe un mod crafteado por ítem y has pedido más de uno que solo da una essence.');
+  if (only('blood') > 1) out.push('Solo cabe un mod Bloodforged por ítem y has pedido más de uno.');
   return out;
 }
 
