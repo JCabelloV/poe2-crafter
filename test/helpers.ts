@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { Advisor } from '../src/engine/advisor';
 import type { Item, ItemClassData, Options, Target } from '../src/engine/types';
 
-const load = (f: string) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8'));
+export const load = (f: string): any => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8'));
 const { scarcity } = load('currency');
 export const { bases } = load('index');
 export const robe: ItemClassData = load('Body_Armours_int');

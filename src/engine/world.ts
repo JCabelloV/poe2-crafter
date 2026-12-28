@@ -24,7 +24,7 @@ export interface World<S> {
   removals(s: S, r: Removal): Dist<S>;
   removeMark(s: S): S;
   adds(s: S, a: Addition): Dist<S>;
-  fixed(s: S, mod: number): S | null;
+  fixed(s: S, mod: number, frac?: boolean): S | null;
   fractures(s: S): Dist<S>;
   /** Mods que tiene sentido marcar para reforjar, ya quitados del ítem. */
   forgeable(s: S): { mod: number; side: Side; s: S }[];
@@ -45,6 +45,7 @@ export function expand<S>(w: World<S>, a: Action, from: S): Next<S> | null {
   const f = w.facts(s);
   switch (e.kind) {
     case 'restart': return { k: 'state', s: w.blank() };
+    case 'remake': return { k: 'add', s: w.withRarity(w.blank(), a.to), add: { floor: 0, count: e.count } };
     case 'add': return room(s, e.add) ? { k: 'add', s, add: e.add } : null;
     case 'remove': return e.remove.onlyDesecrated && !f.des ? null : states(w.removals(s, e.remove));
     case 'swap': return mix(w.removals(s, e.remove).map(([p, x]) => [p, { k: 'add', s: x, add: e.add }]));
@@ -57,11 +58,11 @@ export function expand<S>(w: World<S>, a: Action, from: S): Next<S> | null {
       return options.length ? { k: 'choose', options } : null;
     }
     case 'essence': {
-      if (f.craft) return null;
-      if (!e.remove) { const x = w.fixed(s, e.mod); return x === null ? null : { k: 'state', s: x }; }
+      if (f.craft || (e.frac && f.frac)) return null;
+      if (!e.remove) { const x = w.fixed(s, e.mod, e.frac); return x === null ? null : { k: 'state', s: x }; }
       const parts: [number, Next<S>][] = [];
       for (const [p, x] of essenceRemovals(w, s, e.mod, e.remove)) {
-        const y = w.fixed(x, e.mod);
+        const y = w.fixed(x, e.mod, e.frac);
         if (y === null) return null;
         parts.push([p, { k: 'state', s: y }]);
       }
@@ -204,16 +205,16 @@ export class SketchWorld implements World<Sketch> {
   offerWeight(s: Sketch, side: Side, floor: number) {
     return this.entries(s, side, this.table(floor, true)).reduce((n, x) => n + x.w, 0);
   }
-  fixed(s: Sketch, m: number): Sketch | null {
+  fixed(s: Sketch, m: number, frac = false): Sketch | null {
     const a = this.pool.mods[m], role = this.pool.roles[m], j = at(a.side);
     if (!this.open(s, a.side)) return null;
     if (role) {
       const slot = this.pool.groups[role.group].slots.find((i) => !s.st[i]);
       if (slot === undefined) return null;
       const st = s.st.slice(); st[slot] = role.ok ? 1 : 2;
-      return { ...s, st, craft: 3 + slot };
+      return { ...s, st, craft: 3 + slot, frac: frac ? s.frac | (1 << slot) : s.frac };
     }
-    return { ...s, junk: [s.junk[0] + (j ? 0 : 1), s.junk[1] + j], craft: isMark(a) ? -(j + 1) : j + 1 };
+    return { ...s, junk: [s.junk[0] + (j ? 0 : 1), s.junk[1] + j], craft: isMark(a) ? -(j + 1) : j + 1, ...(frac && { fracJunk: (j ? [0, 1] : [1, 0]) as [number, number] }) };
   }
   fractures(s: Sketch): Dist<Sketch> {
     const out: [number, Sketch, string][] = [];
@@ -264,10 +265,10 @@ export class ItemWorld implements World<Item> {
   adds(s: Item, a: Addition): Dist<Item> { return this.candidates(s, a.side ? [a.side] : BOTH, a.floor, false, undefined, a.blood).map(([p, m]) => [p, this.plus(s, a.frac ? { m, frac: true } : { m })]); }
   offers(s: Item, side: Side, floor: number, lord?: string): Dist<Item> { return this.candidates(s, [side], floor, true, lord).map(([p, m]) => [p, this.plus(s, { m, des: true })]); }
   offerWeight(s: Item, side: Side, floor: number) { return this.candidates(s, [side], floor, true).reduce((t, [, m]) => t + this.pool.mods[m].w, 0); }
-  fixed(s: Item, m: number): Item | null {
+  fixed(s: Item, m: number, frac = false): Item | null {
     const a = this.pool.mods[m];
     if (!this.open(s, a.side) || s.mods.some((x) => this.a(x).fams.some((f) => a.fams.includes(f)))) return null;
-    return this.plus(s, { m, craft: true });
+    return this.plus(s, { m, craft: true, ...(frac && { frac: true }) });
   }
   fractures(s: Item): Dist<Item> {
     const idx = s.mods.map((_, i) => i).filter((i) => !s.mods[i].des);
@@ -295,7 +296,8 @@ export class ItemWorld implements World<Item> {
     const to = tiers(goal);
     const idx = s.mods.map((_, i) => i).filter((i) => !s.mods[i].frac && from.some((e) => this.a(s.mods[i]).type === resistance(e)));
     return idx.map((i) => {
-      const rank = tiers(this.a(s.mods[i]).type).indexOf(s.mods[i].m);
+      // Se cuenta desde el mejor tier, porque la resistencia al caos tiene menos.
+      const own = tiers(this.a(s.mods[i]).type), rank = Math.max(0, own.indexOf(s.mods[i].m) + to.length - own.length);
       return [1 / idx.length, { ...s, mods: s.mods.map((m, j) => (j === i ? { ...m, m: to[rank] } : m)) }];
     });
   }

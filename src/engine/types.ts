@@ -23,7 +23,7 @@ export interface Affix {
   blood?: string;
 }
 
-export interface Essence { name: string; mod: number; onRare: boolean; level: number }
+export interface Essence { name: string; mod: number; onRare: boolean; level: number; /** El mod queda fracturado. */ frac?: boolean }
 export interface ItemClassData { cls: string; mods: Affix[]; essences: Essence[] }
 export interface ItemMod { m: number; frac?: boolean; des?: boolean; craft?: boolean }
 export interface Item { rarity: Rarity; mods: ItemMod[] }
@@ -49,7 +49,7 @@ export interface Problem {
 
 /** Qué mod se quita. Sin `side` ni `pick`, cualquiera al azar. */
 export interface Removal { side?: Side; lowest?: boolean; onlyDesecrated?: boolean }
-export interface Addition { floor: number; side?: Side; count?: 1 | 2; frac?: boolean; blood?: string }
+export interface Addition { floor: number; side?: Side; count?: number; frac?: boolean; blood?: string }
 
 /** Una jugada: una currency con sus omens. Declarativa para que el solver y el ítem real usen la misma regla. */
 export interface Action {
@@ -61,10 +61,12 @@ export interface Action {
     | { kind: 'add'; add: Addition }
     | { kind: 'remove'; remove: Removal }
     | { kind: 'swap'; remove: Removal; add: Addition }
-    | { kind: 'essence'; mod: number; remove?: Removal; mark?: boolean }
+    | { kind: 'essence'; mod: number; remove?: Removal; mark?: boolean; frac?: boolean }
     | { kind: 'bone'; floor: number; side?: Side; lord?: string; echoes: boolean }
     | { kind: 'fracture' }
     | { kind: 'forge'; floor: number; blood?: string }
     | { kind: 'flux'; element: string; from: string[] }
+    /** Sustituye todos los mods por `count` nuevos. */
+    | { kind: 'remake'; count: number }
     | { kind: 'restart' };
 }

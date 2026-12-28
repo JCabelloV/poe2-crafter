@@ -102,8 +102,8 @@ export class Solver {
       case 'add': return cached(`${this.sketch.key(n.s)}+${n.add.floor}${n.add.side ?? ''}${n.add.count ?? 1}${n.add.frac ? 'f' : ''}${n.add.blood ?? ''}`, () => {
         const d = this.sketch.adds(n.s, n.add);
         if (!d.length) return this.id(n.s);
-        const once = { ...n.add, count: 1 as const };
-        return this.compileNext({ k: 'mix', parts: d.map(([p, s]) => [p, n.add.count === 2 ? { k: 'add', s, add: once } : { k: 'state', s }]) }, own);
+        const left = (n.add.count ?? 1) - 1;
+        return this.compileNext({ k: 'mix', parts: d.map(([p, s]) => [p, left ? { k: 'add', s, add: { ...n.add, count: left } } : { k: 'state', s }]) }, own);
       });
       case 'reveal': return cached(`${this.sketch.key(n.s)}?${n.side}${n.floor}${n.lord ?? ''}${n.echoes}`, () => {
         const d = this.sketch.offers(n.s, n.side, n.floor);
@@ -239,6 +239,11 @@ export class Solver {
   }
 
   private find(s: Item) { const k = this.item.sketch(s); return this.ids.get(this.isStuck(k) ? 'stuck' : this.sketch.key(k)); }
+  /** Lo que espera el plan de una jugada, sin mirar el ítem exacto. */
+  expects(s: Item, action: number): number {
+    const i = this.find(s), m = i === undefined ? undefined : this.moves[i].find((x) => x.a === action);
+    return m ? this.read(m.n) : DEAD;
+  }
   knows(s: Item) { return this.find(s) !== undefined; }
   worth(s: Item): number { const i = this.find(s); return i === undefined ? DEAD : this.value[i]; }
 }

@@ -37,7 +37,7 @@ export function Report({ w, client, action, pick, item, targets, onDone }: { w: 
   return (
     <div className="report">
       {node.k === 'mix' && <Parts w={w} before={trail.length > 1 ? inner(trail.at(-2)!) : item} node={node} kind={action.effect.kind} onPick={go} />}
-      {node.k === 'add' && <Entered key={trail.length} w={w} node={node} targets={targets} onPick={(s) => (node.add.count === 2 ? go({ k: 'add', s, add: { ...node.add, count: 1 } }) : onDone(s))} />}
+      {node.k === 'add' && <Entered key={trail.length} w={w} node={node} targets={targets} onPick={(s) => ((node.add.count ?? 1) > 1 ? go({ k: 'add', s, add: { ...node.add, count: node.add.count! - 1 } }) : onDone(s))} />}
       {node.k === 'reveal' && <Offers key={trail.length} w={w} client={client} node={node} targets={targets} onReroll={() => setTrail([...trail, { ...node, echoes: false }])} onPick={onDone} />}
       {trail.length > 0 && <button type="button" className="link" onClick={() => setTrail(trail.slice(0, -1))}>Corregir la respuesta anterior</button>}
     </div>
@@ -83,7 +83,7 @@ function Entered({ w, node, targets, onPick }: { w: ItemWorld; node: Extract<Nod
   const adds = useMemo(() => w.adds(node.s, node.add).map(([p, s]) => ({ p, s, m: s.mods.at(-1)!.m })), [w, node]);
   return (
     <>
-      <h3>{node.add.count === 2 ? '¿Cuál es el primer mod que ha entrado?' : '¿Qué mod ha entrado?'}</h3>
+      <h3>{(node.add.count ?? 1) > 1 ? `Han entrado ${node.add.count} mods más. ¿Cuál es el primero?` : '¿Qué mod ha entrado?'}</h3>
       <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Busca por texto o nombre: vida, fire, 41…" aria-label="Buscar el mod que ha entrado" />
       <Candidates w={w} list={adds} targets={targets} query={query} onPick={(m) => onPick(adds.find((x) => x.m === m)!.s)} />
     </>

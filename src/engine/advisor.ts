@@ -54,8 +54,10 @@ export class Advisor {
       case 'add': {
         const d = w.adds(n.s, n.add);
         if (!d.length) return { d: [[scale, n.s]] };
-        if (n.add.count !== 2) return { d: d.map(([p, s]) => [p * scale, s]) };
-        return { d: d.flatMap(([p, s]) => this.results({ k: 'add', s, add: { ...n.add, count: 1 } }, p * scale).d) };
+        const left = (n.add.count ?? 1) - 1;
+        if (!left) return { d: d.map(([p, s]) => [p * scale, s]) };
+        if (left > 1) return { d: this.sample(n, 300).map((s) => [scale / 300, s]) };
+        return { d: d.flatMap(([p, s]) => this.results({ k: 'add', s, add: { ...n.add, count: left } }, p * scale).d) };
       }
       case 'choose': {
         const all = n.options.map((o) => ({ pick: o.mod, d: this.results(o.next, scale).d }));
@@ -70,6 +72,16 @@ export class Advisor {
       }
     }
   }
+  /** Con tres mods o más hay demasiadas combinaciones: se toma una muestra fija. */
+  private sample(n: Extract<Next<Item>, { k: 'add' }>, size: number): Item[] {
+    let seed = 1;
+    const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    return Array.from({ length: size }, () => {
+      let s = n.s;
+      for (let i = 0; i < n.add.count!; i++) { const d = this.solver.item.adds(s, n.add); if (d.length) s = draw(d, random())[1]; }
+      return s;
+    });
+  }
   private mean(d: Dist<Item>) { return d.reduce((t, [p, s]) => t + p * this.solver.worth(s), 0); }
 
   /** Pone valor a todo lo que puede salir de este ítem, por si el resumen no lo había visto. */
@@ -78,7 +90,7 @@ export class Advisor {
     const unknown: Item[] = [];
     for (const a of this.solver.actions) {
       const n = expand(this.solver.item, a, item);
-      if (n && !(n.k === 'add' && n.add.count === 2)) for (const [, s] of this.results(n).d) if (!this.solver.knows(s)) unknown.push(s);
+      if (n && !(n.k === 'add' && (n.add.count ?? 1) > 1)) for (const [, s] of this.results(n).d) if (!this.solver.knows(s)) unknown.push(s);
     }
     if (unknown.length) this.solver.solve(unknown);
   }
@@ -112,7 +124,7 @@ export class Advisor {
         else { g.p += p; if (p > g.top) { g.top = p; g.example = s; } }
       }
       const outcomes = [...groups.values()].sort((a, b) => b.p - a.p).map(({ top: _, ...o }) => o);
-      list.push({ action, pick, hit, loss, ruin, outcomes, worth: this.solver.cost[i] + this.mean(d) });
+      list.push({ action, pick, hit, loss, ruin, outcomes, worth: this.solver.cost[i] + (action.effect.kind === 'remake' ? this.solver.expects(item, i) : this.mean(d)) });
     });
     return list.sort((a, b) => a.worth - b.worth);
   }

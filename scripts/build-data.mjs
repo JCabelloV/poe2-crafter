@@ -122,7 +122,7 @@ async function main() {
         if (mod < 0) { mod = list.length; list.push({ id: `ess:${name}:${side}:${text}`, side, name, text, type, fams: e.ModFamilyList, level: Number(e.Level), w: 0, tags: e.fossil_no ?? [], only: true }); }
       }
       const key = `${name}|${mod}`;
-      if (!seen.has(key)) { seen.add(key); essences.push({ name, mod, onRare, level: Number(e.Level) }); }
+      if (!seen.has(key)) { seen.add(key); essences.push({ name, mod, onRare, level: Number(e.Level), ...(name === 'Essence of the Breach' && { frac: true }) }); }
     }
     [...variants.values()].forEach((v, n) => {
       const file = `${page}${variants.size > 1 ? `.${n}` : ''}.json`;

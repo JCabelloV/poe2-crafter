@@ -47,6 +47,7 @@ export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
   const e = s.action.effect;
   switch (e.kind) {
     case 'add': return additionText(e.add, s.hit);
+    case 'remake': return `Cambia todo lo que tiene por ${e.count} mods al azar y lo deja en Raro. Sirve para empezar rápido cuando no hay nada que conservar.`;
     case 'remove': return removalText(w, item, e.remove);
     case 'swap': return `${removalText(w, item, e.remove)} Después añade otro mod al azar en un hueco libre.${e.add.floor ? ` El nuevo no baja de nivel ${e.add.floor}.` : ''}`;
     case 'essence': {
@@ -54,7 +55,7 @@ export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
       if (e.mark) return `${removalText(w, item, e.remove!)} En su lugar deja la marca del Abismo. El próximo hueso reemplaza siempre esa marca, así que cambias justo ese ${sideName(e.remove!.side!)} y puedes elegir entre tres mods.`;
       if (!e.remove) return `Garantiza ${mod} y sube el ítem a Raro. Gasta el único hueco de mod crafteado.`;
       const full = !w.open(item, w.sideOf(e.mod));
-      return `Garantiza ${mod}. ${removalText(w, item, full ? { side: w.sideOf(e.mod) } : e.remove)} Gasta el único hueco de mod crafteado.`;
+      return `Garantiza ${mod}. ${removalText(w, item, full ? { side: w.sideOf(e.mod) } : e.remove)} Gasta el único hueco de mod crafteado.${e.frac ? ' Además queda fracturado, es decir, permanente.' : ''}`;
     }
     case 'bone': {
       const mark = item.mods.find((m) => isMark(w.pool.mods[m.m]));
@@ -74,7 +75,7 @@ export function explain(w: ItemWorld, s: Suggestion, item: Item): string {
     case 'fracture': return `Bloquea para siempre uno de los mods, al azar entre los que no son profanados. Si acierta en un objetivo, ya no podrás perderlo.`;
     case 'forge': if (e.blood) return 'Tú eliges el sufijo que se cambia y los demás mods no corren peligro. Sale un mod Bloodforged al azar y queda fracturado. Solo tienes un intento por ítem, porque después ya no se puede reforjar.';
       return 'Tú eliges el mod que se cambia y los demás no corren peligro. El nuevo queda fracturado, es decir, permanente.';
-    case 'flux': return `Convierte una resistencia que no buscas en la de ${{ Fire: 'fuego', Cold: 'frío', Lightning: 'rayo' }[e.element]} y conserva el tier.`;
+    case 'flux': return `Convierte una resistencia que no buscas en la de ${{ Fire: 'fuego', Cold: 'frío', Lightning: 'rayo', Chaos: 'caos' }[e.element]} y conserva el tier equivalente.`;
     case 'restart': {
       const fixed = item.mods.find((m) => m.frac && w.pool.mods[m.m].blood && !w.pool.roles[m.m]?.ok);
       if (fixed) return `«${modLine(w, fixed.m)}» es permanente y ya no se puede usar otro Bloodvial. Este ítem no puede llegar a tu objetivo.`;

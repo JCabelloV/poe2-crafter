@@ -28,6 +28,7 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   for (const [orb, floor] of FLOOR_ORB('Orb of Transmutation', 44, 70)) push({ uses: [orb], from: 0, to: 1, effect: { kind: 'add', add: { floor } } });
   for (const [orb, floor] of FLOOR_ORB('Orb of Augmentation', 44, 70)) push({ uses: [orb], from: 1, to: 1, effect: { kind: 'add', add: { floor } } });
   for (const [orb, floor] of FLOOR_ORB('Regal Orb', 35, 50)) push({ uses: [orb], from: 1, to: 2, effect: { kind: 'add', add: { floor } } });
+  for (const from of [0, 1] as const) push({ uses: ['Orb of Alchemy'], from, to: 2, effect: { kind: 'remake', count: 4 } });
   push({ uses: ['Orb of Annulment'], from: 1, to: 1, effect: { kind: 'remove', remove: {} } });
 
   for (const [orb, floor] of FLOOR_ORB('Exalted Orb', 35, 50)) {
@@ -60,8 +61,8 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
     if (!e.onRare) { push({ uses: [e.name], from: 1, to: 2, effect: { kind: 'essence', mod: e.mod } }); continue; }
     const side = data.mods[e.mod].side;
     // La marca puede ir a cualquier lado: solo es útil cuando el omen fija cuál.
-    if (!mark) push({ uses: [e.name], from: 2, to: 2, effect: { kind: 'essence', mod: e.mod, remove: {} } });
-    for (const s of SIDES) if (!mark || s.side === side) push({ uses: [e.name, `Omen of ${s.word} Crystallisation`], from: 2, to: 2, effect: { kind: 'essence', mod: e.mod, remove: { side: s.side }, mark } });
+    if (!mark) push({ uses: [e.name], from: 2, to: 2, effect: { kind: 'essence', mod: e.mod, remove: {}, frac: e.frac } });
+    for (const s of SIDES) if (!mark || s.side === side) push({ uses: [e.name, `Omen of ${s.word} Crystallisation`], from: 2, to: 2, effect: { kind: 'essence', mod: e.mod, remove: { side: s.side }, mark, frac: e.frac } });
   }
 
   const { bone, marks } = materials(data.cls);
@@ -80,9 +81,9 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   // Un mod Bloodforged que no buscas ocupa un sufijo para siempre: solo interesa el vial que puede dar un objetivo.
   for (const blood of new Set(data.mods.flatMap((m, i) => (m.blood && wanted(i) ? [m.blood] : [])))) push({ uses: [`Bloodvial of ${blood}`], from: 2, to: 2, effect: { kind: 'forge', floor: 65, blood } });
 
-  const ELEMENTS: [string, string][] = [['Blazing Flux', 'Fire'], ['Chilling Flux', 'Cold'], ['Crackling Flux', 'Lightning']];
+  const ELEMENTS: [string, string][] = [['Blazing Flux', 'Fire'], ['Chilling Flux', 'Cold'], ['Crackling Flux', 'Lightning'], ['Void Flux', 'Chaos']];
   for (const [flux, element] of ELEMENTS)
-    if (choices.some((t) => t.type === resistance(element))) push({ uses: [flux], from: 2, to: 2, effect: { kind: 'flux', element, from: ELEMENTS.map(([, e]) => e).filter((e) => e !== element) } });
+    if (choices.some((t) => t.type === resistance(element))) push({ uses: [flux], from: 2, to: 2, effect: { kind: 'flux', element, from: ELEMENTS.map(([, e]) => e).filter((e) => e !== element && e !== 'Chaos') } });
 
   if (options.allowRestart) for (const from of [1, 2] as const) push({ uses: [NEW_BASE], from, to: 0, effect: { kind: 'restart' } });
   return out;
