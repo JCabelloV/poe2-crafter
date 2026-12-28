@@ -58,8 +58,8 @@ export function expand<S>(w: World<S>, a: Action, from: S): Next<S> | null {
     case 'fracture': return f.frac || f.mark ? null : states(w.fractures(s));
     case 'flux': return states(w.flux(s, e.element, e.from));
     case 'forge': {
-      // Regla sin confirmar: se asume que no admite mods crafteados ni profanados y que el mod nuevo sale en el mismo lado.
-      if (f.frac || f.craft || f.des) return null;
+      // El texto del juego solo prohíbe los fracturados. En 14 crafteos publicados se reforja con un mod crafteado y en 6 se marca el profanado.
+      if (f.frac) return null;
       const options = w.marks(s, e.marks + (e.blood ? 1 : 0)).filter((o) => !e.blood || o.S > 0).map((o) => {
         const S = o.S - (e.blood ? 1 : 0);
         let add: Addition | undefined;
@@ -247,8 +247,9 @@ export class SketchWorld implements World<Sketch> {
     for (let i = 0; i < n; i++) {
       const next = new Map<string, (typeof layer)[number]>();
       for (const o of layer) for (const [, x, k] of this.units(o.s, () => true)) {
-        if (k[0] !== 'j' && o.s.st[+k.slice(1)] !== 2) continue;
-        const side = k === 'j0' ? 'P' : k === 'j1' ? 'S' : this.pool.slots[+k.slice(1)].side;
+        const at = +k.slice(1), junk = k[0] !== 't';
+        if (junk ? k[0] === 'c' && o.s.craft < 0 : o.s.st[at] !== 2) continue;
+        const side = junk ? BOTH[at] : this.pool.slots[at].side;
         const one = { ...o, s: x, [side]: o[side] + 1 };
         next.set(`${this.key(x)}|${one.P}`, one);
       }
@@ -318,7 +319,7 @@ export class ItemWorld implements World<Item> {
     return out;
   }
   marks(s: Item, n: number) {
-    const slots = this.assign(s), free = s.mods.map((_, i) => i).filter((i) => slots[i] < 0 || !this.pool.roles[s.mods[i].m]!.ok);
+    const slots = this.assign(s), free = s.mods.map((_, i) => i).filter((i) => !isMark(this.a(s.mods[i])) && (slots[i] < 0 || !this.pool.roles[s.mods[i].m]!.ok));
     const pick = (from: number, left: number): number[][] => (left ? free.flatMap((m, i) => (i < from ? [] : pick(i + 1, left - 1).map((x) => [m, ...x]))) : [[]]);
     return pick(0, n).map((mods) => {
       const P = mods.filter((i) => this.a(s.mods[i]).side === 'P').length;

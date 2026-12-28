@@ -96,8 +96,9 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   }
 
   const tags = new Set(data.mods.flatMap((m, i) => (wanted(i) && !m.only && !m.des && !m.blood ? m.tags : [])));
-  if (['Ring', 'Amulet', 'Jewel'].includes(data.cls)) for (const [name, boost] of CATALYSTS) if (tags.has(boost)) for (const [orb, floor] of FLOOR_ORB('Exalted Orb', 35, 50))
-    for (const s of [undefined, ...SIDES]) push({ uses: [`${data.cls === 'Jewel' ? 'Refined ' : ''}${name} Catalyst`, orb, 'Omen of Catalysing Exaltation', ...(s ? [`Omen of ${s.word} Exaltation`] : [])], from: 2, to: 2, effect: { kind: 'add', add: { floor, side: s?.side, boost } } });
+  // Solo con los orbes altos y el lado fijado. El resto de combinaciones mejoraba el plan menos de un 1 % y duplicaba el cálculo.
+  if (['Ring', 'Amulet', 'Jewel'].includes(data.cls)) for (const [name, boost] of CATALYSTS) if (tags.has(boost)) for (const [orb, floor] of FLOOR_ORB('Exalted Orb', 35, 50).slice(data.cls === 'Jewel' ? 0 : 1))
+    for (const { side, word } of SIDES) push({ uses: [`${data.cls === 'Jewel' ? 'Refined ' : ''}${name} Catalyst`, orb, 'Omen of Catalysing Exaltation', `Omen of ${word} Exaltation`], from: 2, to: 2, effect: { kind: 'add', add: { floor, side, boost } } });
 
   const ELEMENTS: [string, string][] = [['Blazing Flux', 'Fire'], ['Chilling Flux', 'Cold'], ['Crackling Flux', 'Lightning'], ['Void Flux', 'Chaos']];
   for (const [flux, element] of ELEMENTS)

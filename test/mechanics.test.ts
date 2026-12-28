@@ -100,3 +100,15 @@ it('Catalysing Exaltation favorece su tipo y no el resto', () => {
   expect(a.solver.actions.some((x) => x.uses[0] === 'Flesh Catalyst')).toBe(true);
   expect(advisor(robe, [goal(robe, LIFE)]).solver.actions.some((x) => /Catalyst/.test(x.uses[0]))).toBe(false);
 });
+
+it('se puede reforjar con un mod crafteado y marcar el profanado, pero no con uno fracturado', () => {
+  const a = advisor(robe, [goal(robe, ES)]), w = a.solver.item, iron = a.solver.actions.find((x) => x.uses.join() === 'Undying Hide')!;
+  const item = rare(robe, ES, FIRE, COLD);
+  item.mods[0].craft = true; item.mods[1].des = true;
+  const n = expand(w, iron, item);
+  expect(n?.k === 'choose' && n.options.map((o) => o.mods)).toEqual([[1], [2]]);
+  // El resumen que usa el plan tiene que ver las mismas opciones.
+  expect(expand(a.solver.sketch, iron, w.sketch(item))?.k).toBe('choose');
+  item.mods[2].frac = true;
+  expect(expand(w, iron, item)).toBeNull();
+});

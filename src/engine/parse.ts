@@ -14,7 +14,9 @@ export function parseHeader(text: string, bases: Base[]): Header | string {
   if (rarityLine < 0) return 'No parece un ítem copiado del juego. El cliente tiene que estar en inglés.';
   const rarity = RARITY[all[rarityLine].slice(7).trim()];
   if (rarity === undefined) return 'Solo se pueden craftear ítems Normales, Mágicos o Raros. Los únicos no admiten estos mods.';
-  const names = all.slice(rarityLine + 1, all.indexOf('--------', rarityLine)).join('\n');
+  // Si tu personaje no cumple los requisitos, el juego mete un aviso y una línea antes del nombre.
+  const warned = all[rarityLine + 1]?.startsWith('You cannot use this item'), from = warned ? all.indexOf('--------', rarityLine) + 1 : rarityLine + 1;
+  const names = all.slice(from, all.indexOf('--------', from)).join('\n');
   const base = bases.filter((b) => new RegExp(`(^|\\s)${b.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`, 'm').test(names)).sort((a, b) => b.name.length - a.name.length)[0];
   if (!base) return 'No reconozco la base de ese ítem. Los frascos y los charms no están incluidos.';
   if (all.includes('Corrupted')) return 'El ítem está corrupto y ya no admite crafteo.';

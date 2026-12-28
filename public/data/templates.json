@@ -1,32 +1,2721 @@
 [
  {
-  "id": "tunica-escudo-energia",
-  "name": "Túnica de escudo de energía",
-  "build": "Lanzadores con escudo de energía",
+  "id": "vile-robe-es-caster",
+  "name": "Vile Robe de energy shield para caster o invocador",
+  "build": "Infernalist / Raise Spectre",
   "slot": "Cuerpo",
   "base": "Vile Robe",
   "ilvl": 82,
-  "usage": "Ejemplo",
+  "usage": "Adaptada de una guía",
   "targets": [
    {
     "texts": [
-     "+(81-90) to maximum Energy Shield"
+     "+(74-80) to maximum Energy Shield"
     ],
     "count": 1,
     "optional": false
    },
    {
     "texts": [
-     "(92-100)% increased Energy Shield"
+     "(80-91)% increased Energy Shield"
     ],
     "count": 1,
     "optional": false
    },
    {
     "texts": [
-     "+(36-40)% to Fire Resistance",
-     "+(36-40)% to Cold Resistance",
-     "+(36-40)% to Lightning Resistance"
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(51-53) to Spirit"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(20-23)% increased Energy Shield Recharge Rate"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "conjurer-mantle-hibrida",
+  "name": "Conjurer Mantle de vida, Spirit y defensas híbridas",
+  "build": "Lich / Comet e Ice Nova",
+  "slot": "Cuerpo",
+  "base": "Conjurer Mantle",
+  "ilvl": 82,
+  "usage": "En 7 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(180-199) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(51-53) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(80-91)% increased Armour and Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-23)% increased Energy Shield Recharge Rate"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "corvus-mantle-invocador",
+  "name": "Corvus Mantle de Spirit para invocador",
+  "build": "Infernalist / Raise Spectre",
+  "slot": "Cuerpo",
+  "base": "Corvus Mantle",
+  "ilvl": 82,
+  "usage": "En 2 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(51-53) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(180-199) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(80-91)% increased Armour and Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   }
+  ]
+ },
+ {
+  "id": "slipstrike-vest-evasion",
+  "name": "Slipstrike Vest de evasión y Spirit",
+  "build": "Acolyte of Chayula / esbirros de Breach",
+  "slot": "Cuerpo",
+  "base": "Slipstrike Vest",
+  "ilvl": 82,
+  "usage": "En 1 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "(80-91)% increased Evasion Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(180-199) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(51-53) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Gain Deflection Rating equal to (18-20)% of Evasion Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "sleek-jacket-evasion-es",
+  "name": "Sleek Jacket de evasión y energy shield",
+  "build": "Pathfinder / flechas de veneno",
+  "slot": "Cuerpo",
+  "base": "Sleek Jacket",
+  "ilvl": 82,
+  "usage": "En 1 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "(80-91)% increased Evasion and Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(51-53) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(95-119) to Evasion Rating\n+(30-36) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "assassin-garb-vida",
+  "name": "Assassin Garb de vida y evasión/energy shield",
+  "build": "Infiltrator / Shrapnel Trap",
+  "slot": "Cuerpo",
+  "base": "Assassin Garb",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "+(180-199) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(80-91)% increased Evasion and Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(95-119) to Evasion Rating\n+(30-36) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "overclad-armour-spirit",
+  "name": "Overclad Armour de Spirit para invocador de Armour y Evasion",
+  "build": "Gemling Legionnaire / Unearth",
+  "slot": "Cuerpo",
+  "base": "Overclad Armour",
+  "ilvl": 82,
+  "usage": "En 2 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(51-53) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(180-199) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(80-91)% increased Armour and Evasion"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(32-37)% of Armour also applies to Elemental Damage"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "death-mail-melee",
+  "name": "Death Mail de vida para melee",
+  "build": "Master at Arms / Eviscerate",
+  "slot": "Cuerpo",
+  "base": "Death Mail",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "+(180-199) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(80-91)% increased Armour and Evasion"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(27-32)% increased Armour and Evasion\n+(26-32) to maximum Life"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "soldier-cuirass-armour",
+  "name": "Soldier Cuirass de armour y vida",
+  "build": "Titan / Stampede",
+  "slot": "Cuerpo",
+  "base": "Soldier Cuirass",
+  "ilvl": 82,
+  "usage": "En 1 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(180-199) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(80-91)% increased Armour"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(222-248) to Armour"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(32-37)% of Armour also applies to Elemental Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "ornate-plate-totems",
+  "name": "Ornate Plate de armour y Spirit",
+  "build": "Shaman / Rage Totems",
+  "slot": "Cuerpo",
+  "base": "Ornate Plate",
+  "ilvl": 82,
+  "usage": "En 2 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "(80-91)% increased Armour"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(51-53) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(32-37)% of Armour also applies to Elemental Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(222-248) to Armour"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(23.1-29) Life Regeneration per second"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "ancestral-tiara-vida-caster",
+  "name": "Ancestral Tiara de vida y resistencias para caster",
+  "build": "Lich / Comet e Ice Nova",
+  "slot": "Casco",
+  "base": "Ancestral Tiara",
+  "ilvl": 82,
+  "usage": "En 6 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(28-30) to Intelligence"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "ancestral-tiara-mana",
+  "name": "Ancestral Tiara de maná y energy shield",
+  "build": "Infernalist / Pyromantic Pact",
+  "slot": "Casco",
+  "base": "Ancestral Tiara",
+  "ilvl": 82,
+  "usage": "En 1 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(90-104) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(42-47) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "ancestral-tiara-esbirros",
+  "name": "Ancestral Tiara con niveles de esbirros",
+  "build": "Infernalist / Raise Spectre",
+  "slot": "Casco",
+  "base": "Ancestral Tiara",
+  "ilvl": 82,
+  "usage": "En 4 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Minion Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(42-47) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "freebooter-cap-esbirros",
+  "name": "Freebooter Cap con niveles de esbirros",
+  "build": "Acolyte of Chayula / esbirros de Breach",
+  "slot": "Casco",
+  "base": "Freebooter Cap",
+  "ilvl": 82,
+  "usage": "En 1 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Minion Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Evasion Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Gain Deflection Rating equal to (15-17)% of Evasion Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "sorcerous-tiara-critico",
+  "name": "Sorcerous Tiara de energy shield y crítico",
+  "build": "Invoker / Ice Strike",
+  "slot": "Casco",
+  "base": "Sorcerous Tiara",
+  "ilvl": 82,
+  "usage": "En 1 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(42-47) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-24)% increased Critical Hit Chance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(27-32)% increased Energy Shield\n+(21-26) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "gladiatorial-helm-esbirros",
+  "name": "Gladiatorial Helm con niveles de esbirros",
+  "build": "Gemling Legionnaire / Unearth",
+  "slot": "Casco",
+  "base": "Gladiatorial Helm",
+  "ilvl": 82,
+  "usage": "En 7 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Minion Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(26-31)% of Armour also applies to Elemental Damage"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(68-79)% increased Armour and Evasion"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "champion-helm-resistencias",
+  "name": "Champion Helm de vida y resistencias",
+  "build": "Tactician / Galvanic Shards",
+  "slot": "Casco",
+  "base": "Champion Helm",
+  "ilvl": 82,
+  "usage": "En 1 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Armour and Evasion"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(27-32)% increased Armour and Evasion\n+(21-26) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "imperial-greathelm-armour",
+  "name": "Imperial Greathelm de armour y vida",
+  "build": "Titan / Stampede",
+  "slot": "Casco",
+  "base": "Imperial Greathelm",
+  "ilvl": 82,
+  "usage": "En 2 de 22 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Armour"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(27-32)% increased Armour\n+(26-32) to maximum Life"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(26-31)% of Armour also applies to Elemental Damage"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "sirenscale-gloves-vida",
+  "name": "Sirenscale Gloves de vida y energy shield",
+  "build": "Lich / Comet e Ice Nova",
+  "slot": "Guantes",
+  "base": "Sirenscale Gloves",
+  "ilvl": 82,
+  "usage": "En 7 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(28-30) to Dexterity"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(36-41) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "sirenscale-gloves-mana",
+  "name": "Sirenscale Gloves de maná y energy shield",
+  "build": "Infernalist / Pyromantic Pact",
+  "slot": "Guantes",
+  "base": "Sirenscale Gloves",
+  "ilvl": 82,
+  "usage": "En 2 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(80-89) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(36-41) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "blacksteel-gauntlets-fisico",
+  "name": "Blacksteel Gauntlets de daño físico y velocidad",
+  "build": "Master at Arms / Eviscerate",
+  "slot": "Guantes",
+  "base": "Blacksteel Gauntlets",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(8-10)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(237-346) to Accuracy Rating"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "vaal-mitts-slam",
+  "name": "Vaal Mitts de daño y niveles melee",
+  "build": "Titan / Stampede",
+  "slot": "Guantes",
+  "base": "Vaal Mitts",
+  "ilvl": 82,
+  "usage": "En 1 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (13-19) to (27-32) Fire damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+1 to Level of all Melee Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(8-10)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "barbed-bracers-veneno",
+  "name": "Barbed Bracers de físico y crítico",
+  "build": "Pathfinder / flechas de veneno",
+  "slot": "Guantes",
+  "base": "Barbed Bracers",
+  "ilvl": 82,
+  "usage": "En 1 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-24)% increased Critical Hit Chance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Evasion Rating"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "polished-bracers-trampas",
+  "name": "Polished Bracers de físico y velocidad para trampas",
+  "build": "Infiltrator / Shrapnel Trap",
+  "slot": "Guantes",
+  "base": "Polished Bracers",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(8-10)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (1-2) to (41-47) Lightning damage to Attacks"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "secured-wraps-elemental",
+  "name": "Secured Wraps de daño elemental y niveles melee",
+  "build": "Invoker / Ice Strike",
+  "slot": "Guantes",
+  "base": "Secured Wraps",
+  "ilvl": 82,
+  "usage": "En 1 de 21 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (14-15) to (22-24) Cold damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (1-2) to (41-47) Lightning damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+1 to Level of all Melee Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-24)% increased Critical Hit Chance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(80-89) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "sekhema-sandals-caster",
+  "name": "Sekhema Sandals de movimiento, vida y energy shield",
+  "build": "Lich / Comet e Ice Nova",
+  "slot": "Botas",
+  "base": "Sekhema Sandals",
+  "ilvl": 82,
+  "usage": "En 6 de 19 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "30% increased Movement Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "drakeskin-boots-evasion",
+  "name": "Drakeskin Boots de movimiento, vida y evasión",
+  "build": "Spirit Walker / bestia domada",
+  "slot": "Botas",
+  "base": "Drakeskin Boots",
+  "ilvl": 82,
+  "usage": "En 1 de 19 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "30% increased Movement Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Evasion Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "Gain Deflection Rating equal to (15-17)% of Evasion Rating"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "noble-sabatons-vida",
+  "name": "Noble Sabatons de movimiento, vida y resistencias",
+  "build": "Tactician / Galvanic Shards",
+  "slot": "Botas",
+  "base": "Noble Sabatons",
+  "ilvl": 82,
+  "usage": "En 9 de 19 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "30% increased Movement Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Armour and Evasion"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "bulwark-greaves-armour",
+  "name": "Bulwark Greaves de movimiento, vida y armour",
+  "build": "Titan / Stampede",
+  "slot": "Botas",
+  "base": "Bulwark Greaves",
+  "ilvl": 82,
+  "usage": "En 9 de 19 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "30% increased Movement Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(99-127) to Armour"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(26-31)% of Armour also applies to Elemental Damage"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "quickslip-shoes-evasion-es",
+  "name": "Quickslip Shoes de movimiento y defensas híbridas",
+  "build": "Pathfinder / flechas de veneno",
+  "slot": "Botas",
+  "base": "Quickslip Shoes",
+  "ilvl": 82,
+  "usage": "En 2 de 19 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "30% increased Movement Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(68-79)% increased Evasion and Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance",
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "Gain Deflection Rating equal to (15-17)% of Evasion Rating"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "heavy-belt-vida-armour",
+  "name": "Heavy Belt de vida, armour y resistencias",
+  "build": "Titan / Stampede",
+  "slot": "Cinturón",
+  "base": "Heavy Belt",
+  "ilvl": 82,
+  "usage": "En 4 de 20 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance",
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(226-267) to Armour"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(40-60) to (61-92) Physical Thorns damage"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "utility-belt-atributos",
+  "name": "Utility Belt de vida, maná y Strength",
+  "build": "Tactician / Galvanic Shards",
+  "slot": "Cinturón",
+  "base": "Utility Belt",
+  "ilvl": 82,
+  "usage": "En 3 de 20 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(120-139) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(80-89) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(28-30) to Strength"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(226-267) to Armour"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "linen-belt-mana",
+  "name": "Linen Belt de maná y recuperación de flask",
+  "build": "Infernalist / Pyromantic Pact",
+  "slot": "Cinturón",
+  "base": "Linen Belt",
+  "ilvl": 82,
+  "usage": "En 1 de 20 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(80-89) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(23-28)% increased Flask Mana Recovery rate"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   }
+  ]
+ },
+ {
+  "id": "amethyst-ring-caster-vida",
+  "name": "Amethyst Ring de vida y cast speed",
+  "build": "Lich / Comet e Ice Nova",
+  "slot": "Anillo",
+  "base": "Amethyst Ring",
+  "ilvl": 82,
+  "usage": "En 6 de 24 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(80-99) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(15-16)% increased Cast Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(9-11)% to all Elemental Resistances"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(40-49)% increased Mana Regeneration Rate"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "amethyst-ring-caster-mana",
+  "name": "Amethyst Ring de maná y cast speed",
+  "build": "Infernalist / Pyromantic Pact",
+  "slot": "Anillo",
+  "base": "Amethyst Ring",
+  "ilvl": 82,
+  "usage": "En 2 de 24 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(125-149) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(15-16)% increased Cast Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(40-49)% increased Mana Regeneration Rate"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(9-11)% to all Elemental Resistances"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "prismatic-ring-fisico-rayo",
+  "name": "Prismatic Ring de físico y lightning",
+  "build": "Tactician / Galvanic Shards y Stormblast Bolts",
+  "slot": "Anillo",
+  "base": "Prismatic Ring",
+  "ilvl": 82,
+  "usage": "En 2 de 24 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (1-2) to (41-47) Lightning damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(80-99) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Gain (10-14) Mana per enemy killed"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "ruby-ring-fisico-fuego",
+  "name": "Ruby Ring de físico y fuego",
+  "build": "Titan / Stampede",
+  "slot": "Anillo",
+  "base": "Ruby Ring",
+  "ilvl": 82,
+  "usage": "En 1 de 24 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (13-19) to (27-32) Fire damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(80-99) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance",
+     "+(16-19)% to Chaos Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Leech (6-6.9)% of Physical Attack Damage as Life"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "topaz-ring-fisico-atributos",
+  "name": "Topaz Ring de vida, físico y atributos",
+  "build": "Shaman / Rage Totems",
+  "slot": "Anillo",
+  "base": "Topaz Ring",
+  "ilvl": 82,
+  "usage": "En 3 de 24 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(80-99) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(25-27) to Strength",
+     "+(25-27) to Intelligence",
+     "+(25-27) to Dexterity"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(125-149) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "iron-ring-fisico-leech",
+  "name": "Iron Ring de físico con mana leech",
+  "build": "Master at Arms / Eviscerate",
+  "slot": "Anillo",
+  "base": "Iron Ring",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(80-99) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Leech (5-5.9)% of Physical Attack Damage as Mana"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   }
+  ]
+ },
+ {
+  "id": "unset-ring-elemental",
+  "name": "Unset Ring de cold y lightning",
+  "build": "Invoker / Ice Strike",
+  "slot": "Anillo",
+  "base": "Unset Ring",
+  "ilvl": 82,
+  "usage": "En 1 de 24 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (14-15) to (22-24) Cold damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (1-2) to (41-47) Lightning damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(9-11)% to all Elemental Resistances"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Leech (5-5.9)% of Physical Attack Damage as Mana"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(125-149) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "solar-amulet-hechizos",
+  "name": "Solar Amulet con niveles de hechizos y Spirit",
+  "build": "Lich / Comet e Ice Nova",
+  "slot": "Amuleto",
+  "base": "Solar Amulet",
+  "ilvl": 82,
+  "usage": "En 8 de 23 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Spell Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(38-42) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(17-18)% increased Cast Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(12-14)% to all Elemental Resistances",
+     "(40-49)% increased Mana Regeneration Rate"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "solar-amulet-mana",
+  "name": "Solar Amulet con niveles de hechizos y maná",
+  "build": "Infernalist / Pyromantic Pact",
+  "slot": "Amuleto",
+  "base": "Solar Amulet",
+  "ilvl": 82,
+  "usage": "En 2 de 23 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Spell Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(38-42) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(150-164) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(5-6)% increased maximum Mana"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(40-49)% increased Mana Regeneration Rate"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "solar-amulet-esbirros",
+  "name": "Solar Amulet con niveles de esbirros y Spirit",
+  "build": "Gemling Legionnaire / Unearth",
+  "slot": "Amuleto",
+  "base": "Solar Amulet",
+  "ilvl": 82,
+  "usage": "En 5 de 23 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Minion Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(38-42) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(12-14)% to all Elemental Resistances"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "solar-amulet-proyectiles",
+  "name": "Solar Amulet con niveles de proyectil y Spirit",
+  "build": "Tactician / Galvanic Shards y Stormblast Bolts",
+  "slot": "Amuleto",
+  "base": "Solar Amulet",
+  "ilvl": 82,
+  "usage": "En 2 de 23 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Projectile Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(38-42) to Spirit"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(33-38)% increased Evasion Rating",
+     "+(150-164) to maximum Mana"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "stellar-amulet-melee",
+  "name": "Stellar Amulet con niveles melee y vida",
+  "build": "Titan / Stampede",
+  "slot": "Amuleto",
+  "base": "Stellar Amulet",
+  "ilvl": 82,
+  "usage": "En 1 de 23 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Melee Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(33-38)% increased Armour"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(25-27) to Intelligence"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "jade-amulet-trampas",
+  "name": "Jade Amulet con niveles de trampas",
+  "build": "Infiltrator / Shrapnel Trap",
+  "slot": "Amuleto",
+  "base": "Jade Amulet",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "+2 to Level of all Trap Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(100-119) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(19-20) to all Attributes"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(38-42) to Spirit"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "chiming-staff-frio",
+  "name": "Chiming Staff con niveles de hechizos de frío",
+  "build": "Lich / Comet e Ice Nova",
+  "slot": "Arma",
+  "base": "Chiming Staff",
+  "ilvl": 82,
+  "usage": "En 1 de 8 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+4 to Level of all Cold Spell Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(67-76)% more Spell Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Gain (43-48)% of Damage as Extra Lightning Damage",
+     "Gain (43-48)% of Damage as Extra Cold Damage",
+     "Gain (43-48)% of Damage as Extra Fire Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(34-37)% increased Cast Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(60-74)% increased Mana Regeneration Rate"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "bone-wand-fisico",
+  "name": "Bone Wand con niveles de hechizos físicos",
+  "build": "Gemling Legionnaire / Unearth",
+  "slot": "Arma",
+  "base": "Bone Wand",
+  "ilvl": 82,
+  "usage": "En 2 de 2 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+3 to Level of all Physical Spell Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(25-27) to Intelligence"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(42-46)% more Spell Damage"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(22-24)% increased Cast Speed"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "rattling-sceptre-esbirros",
+  "name": "Rattling Sceptre con niveles de esbirros",
+  "build": "Infernalist / Raise Spectre",
+  "slot": "Arma",
+  "base": "Rattling Sceptre",
+  "ilvl": 82,
+  "usage": "En 6 de 12 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+3 to Level of all Minion Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Allies in your Presence deal (75-89)% increased Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Allies in your Presence have (11-13)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(51-55)% increased Spirit"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "Allies in your Presence have +(12-14)% to all Elemental Resistances"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "obliterator-bow-veneno",
+  "name": "Obliterator Bow físico con niveles de proyectil",
+  "build": "Pathfinder / flechas de veneno",
+  "slot": "Arma",
+  "base": "Obliterator Bow",
+  "ilvl": 82,
+  "usage": "En 1 de 1 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "(135-154)% increased Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (16-24) to (28-42) Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+3 to Level of all Projectile Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-30)% increased Magnitude of Damaging Ailments you inflict"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(37-46)% increased Critical Hit Chance"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "obliterator-bow-rayo",
+  "name": "Obliterator Bow de físico y lightning",
+  "build": "Deadeye / Lightning Arrow",
+  "slot": "Arma",
+  "base": "Obliterator Bow",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "(135-154)% increased Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (1-8) to (111-152) Lightning Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(11-13)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(37-46)% increased Critical Hit Chance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+3 to Level of all Projectile Skills"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "desolate-crossbow-rayo",
+  "name": "Desolate Crossbow de físico y lightning",
+  "build": "Tactician / Stormblast Bolts",
+  "slot": "Arma",
+  "base": "Desolate Crossbow",
+  "ilvl": 82,
+  "usage": "En 2 de 2 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "(135-154)% increased Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (1-12) to (154-212) Lightning Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+4 to Level of all Projectile Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (21-32) to (36-54) Physical Damage"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(11-13)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "sinister-quarterstaff-elemental",
+  "name": "Sinister Quarterstaff elemental",
+  "build": "Invoker / Ice Strike",
+  "slot": "Arma",
+  "base": "Sinister Quarterstaff",
+  "ilvl": 82,
+  "usage": "En 1 de 1 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (55-74) to (84-111) Cold Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (1-12) to (154-212) Lightning Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-22)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(37-46)% increased Critical Hit Chance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(86-99)% increased Elemental Damage with Attacks"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "massive-greathammer-fisico",
+  "name": "Massive Greathammer físico",
+  "build": "Titan / Stampede",
+  "slot": "Arma",
+  "base": "Massive Greathammer",
+  "ilvl": 82,
+  "usage": "En 1 de 2 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (21-32) to (36-54) Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+4 to Level of all Melee Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(135-154)% increased Physical Damage"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(20-22)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "espada-dos-manos-fisica",
+  "name": "Balanced Longsword físico para melee",
+  "build": "Master at Arms / Eviscerate y Cyclone",
+  "slot": "Arma",
+  "base": "Balanced Longsword",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "(135-154)% increased Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (21-32) to (36-54) Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-22)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+(25-27) to Strength",
+     "+(25-27) to Dexterity"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "akoyan-spear-critico",
+  "name": "Akoyan Spear de daño, velocidad y crítico",
+  "build": "Spirit Walker / Twister",
+  "slot": "Arma",
+  "base": "Akoyan Spear",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "(135-154)% increased Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (40-53) to (62-80) Cold Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(20-22)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(37-46)% increased Critical Hit Chance"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+3 to Level of all Projectile Skills"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "refined-trap-fisica",
+  "name": "Refined Trap física con niveles de trampas",
+  "build": "Infiltrator / Shrapnel Trap",
+  "slot": "Arma",
+  "base": "Refined Trap",
+  "ilvl": 82,
+  "usage": "Prioridad de una guía",
+  "targets": [
+   {
+    "texts": [
+     "(135-154)% increased Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Adds (21-32) to (36-54) Physical Damage"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+4 to Level of all Trap Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(55-64)% increased Physical Damage\n+(124-149) to Accuracy Rating"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "(11-13)% increased Attack Speed"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "toxic-quiver-veneno",
+  "name": "Toxic Quiver de físico y crítico",
+  "build": "Pathfinder / flechas de veneno",
+  "slot": "Mano izquierda",
+  "base": "Toxic Quiver",
+  "ilvl": 82,
+  "usage": "En 1 de 1 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "Adds (7-11) to (14-20) Physical Damage to Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(31-35)% increased Damage with Bow Skills"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(25-29)% increased Critical Hit Chance for Attacks"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(25-29)% increased Critical Damage Bonus for Attack Damage"
+    ],
+    "count": 1,
+    "optional": true
+   },
+   {
+    "texts": [
+     "+1 to Level of all Projectile Skills"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "gutspike-buckler-evasion",
+  "name": "Gutspike Buckler de vida, evasión y deflection",
+  "build": "Acolyte of Chayula / esbirros de Breach",
+  "slot": "Mano izquierda",
+  "base": "Gutspike Buckler",
+  "ilvl": 82,
+  "usage": "En 1 de 1 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "+(140-159) to maximum Life"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "(80-91)% increased Evasion Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "Gain Deflection Rating equal to (18-20)% of Evasion Rating"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
+    ],
+    "count": 2,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(177-207) to Evasion Rating"
+    ],
+    "count": 1,
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "tasalian-focus-es",
+  "name": "Tasalian Focus de energy shield y resistencias",
+  "build": "Acolyte of Chayula / esbirros de Breach",
+  "slot": "Mano izquierda",
+  "base": "Tasalian Focus",
+  "ilvl": 82,
+  "usage": "En 1 de 1 montajes de guías",
+  "targets": [
+   {
+    "texts": [
+     "(68-79)% increased Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(61-73) to maximum Energy Shield"
+    ],
+    "count": 1,
+    "optional": false
+   },
+   {
+    "texts": [
+     "+(31-35)% to Fire Resistance",
+     "+(31-35)% to Cold Resistance",
+     "+(31-35)% to Lightning Resistance"
     ],
     "count": 2,
     "optional": false

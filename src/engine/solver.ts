@@ -10,10 +10,11 @@ const OPTIONAL_WORTH = { fast: 5, saver: 25 };
 /** Jugada ficticia: dar el ítem por terminado sin los opcionales. */
 const STOP = -1;
 
+// Arrays normales: hay millones de nodos pequeños y crear un array tipado para cada uno es lento.
 type Chance =
-  | { k: 'mix'; ref: Int32Array; p: Float64Array }
-  | { k: 'choose'; ref: Int32Array }
-  | { k: 'reveal'; ref: Int32Array; p: Float64Array; lord: Float64Array | null; echoes: boolean };
+  | { k: 'mix'; ref: number[]; p: number[] }
+  | { k: 'choose'; ref: number[] }
+  | { k: 'reveal'; ref: number[]; p: number[]; lord: number[] | null; echoes: boolean };
 
 /**
  * Se ofrecen tres mods y te quedas el mejor. Devuelve cuánto pesa cada resultado al elegir bien.
@@ -95,10 +96,10 @@ export class Solver {
       case 'state': return this.id(n.s);
       case 'mix': {
         if (n.parts.length === 1) return this.compileNext(n.parts[0][1], own);
-        const ref = Int32Array.from(n.parts, (x) => this.compileNext(x[1], own));
-        return store({ k: 'mix', p: Float64Array.from(n.parts, (x) => x[0]), ref });
+        const ref = n.parts.map((x) => this.compileNext(x[1], own));
+        return store({ k: 'mix', p: n.parts.map((x) => x[0]), ref });
       }
-      case 'choose': return store({ k: 'choose', ref: Int32Array.from(n.options, (o) => this.compileNext(o.next, own)) });
+      case 'choose': return store({ k: 'choose', ref: n.options.map((o) => this.compileNext(o.next, own)) });
       case 'add': return cached(`${this.sketch.key(n.s)}+${JSON.stringify(n.add)}`, () => {
         const d = this.sketch.adds(n.s, n.add);
         if (!d.length) return this.id(n.s);
@@ -110,7 +111,7 @@ export class Solver {
         if (!d.length) return this.id(n.s);
         const ref = d.map((x) => this.id(x[1]));
         const lords = n.lord ? new Map(this.sketch.offers(n.s, n.side, n.floor, n.lord).map(([p, s]) => [this.id(s), p])) : null;
-        return store({ k: 'reveal', ref: Int32Array.from(ref), p: Float64Array.from(d, (x) => x[0]), lord: lords?.size ? Float64Array.from(ref, (r) => lords.get(r) ?? 0) : null, echoes: n.echoes });
+        return store({ k: 'reveal', ref: ref, p: d.map((x) => x[0]), lord: lords?.size ? ref.map((r) => lords.get(r) ?? 0) : null, echoes: n.echoes });
       });
     }
   }
@@ -143,7 +144,7 @@ export class Solver {
     let t = 0;
     if (c.k === 'mix') { for (let i = 0; i < ref.length; i++) t += c.p[i] * this.read(ref[i]); return t; }
     if (c.k === 'choose') { t = Infinity; for (let i = 0; i < ref.length; i++) t = Math.min(t, this.read(ref[i])); return t; }
-    const values = Array.from(ref, (r) => this.read(r)), odds = offerOdds(values, c.p, c.lord, c.echoes);
+    const values = ref.map((r) => this.read(r)), odds = offerOdds(values, c.p, c.lord, c.echoes);
     for (let i = 0; i < ref.length; i++) t += odds[i] * values[i];
     return t;
   };
@@ -187,7 +188,7 @@ export class Solver {
       if (ref >= 0) { row.set(ref, (row.get(ref) ?? 0) + p); return; }
       const c = this.chances[~ref];
       if (c.k === 'choose') { let b = c.ref[0]; for (const r of c.ref) if (this.read(r) < this.read(b)) b = r; walk(b, p); return; }
-      const odds = c.k === 'mix' ? c.p : offerOdds(Array.from(c.ref, (r) => this.read(r)), c.p, c.lord, c.echoes);
+      const odds = c.k === 'mix' ? c.p : offerOdds(c.ref.map((r) => this.read(r)), c.p, c.lord, c.echoes);
       for (let i = 0; i < c.ref.length; i++) if (odds[i] > 0) walk(c.ref[i], p * odds[i]);
     };
     for (let i = 0; i < n; i++) {
