@@ -33,6 +33,18 @@ npm run guides     # compara la app con 34 crafteos publicados (minuto y medio)
 - Omen of Catalysing Exaltation duplica el peso de su tipo de mod. Nadie ha publicado la cifra.
 - Fracturing Orb elige al azar por igual entre los mods que se pueden fracturar.
 
+- Heart of Ice con Bloodvial of Eldra sale 1 de cada 5 veces en una pechera de energy shield. Una guía dice 1 de 24, que se parece al total de mods de Eldra en toda la armadura (21).
+- El Well of Souls se calcula como si las tres opciones pudieran repetirse. Si siempre son distintas, el acierto real es hasta 4,6 puntos mayor.
+- Con cinco mods o más, el plan descarta Essence of the Abyss y no distingue tiers bajos en los opcionales. Así la primera jugada tarda entre la mitad y un tercio. Donde más empeoró el plan fue un 4 %.
+
+## Pendiente
+
+Las guías hacen cosas que la app aún no propone:
+
+- Usar Catalysing Exaltation y Greater Exaltation en el mismo Exalted.
+- Quitar el mod profanado con una essence que no buscas.
+- Marcar el mod profanado, volver a profanar y reforjar al final.
+
 No craftea frascos, charms ni ítems únicos. En la app, «Currencys» dice qué entra en el cálculo y qué no, con el motivo.
 
 ## Documentación

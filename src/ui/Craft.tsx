@@ -273,7 +273,7 @@ function Fix({ data, ilvl, item, onSave, onClose }: { data: ItemClassData; ilvl:
 function Thinking({ many, first }: { many: boolean; first: boolean }) {
   const [s, setS] = useState(0);
   useEffect(() => { const t = setInterval(() => setS((x) => x + 1), 1000); return () => clearInterval(t); }, []);
-  return <div className="thinking" role="status"><h2 className="lead">Calculando la jugada</h2>{first && <p>Comparo todas las rutas. {many ? 'Con tantos objetivos puede tardar medio minuto' : 'Tarda unos segundos'}, solo la primera vez.</p>}<p className="dim" aria-hidden="true">{s > 1 && `${s} s`}</p><div className="wait" /></div>;
+  return <div className="thinking" role="status"><h2 className="lead">Calculando la jugada</h2>{first && <p>Comparo todas las rutas. {many ? 'Con tantos objetivos puede tardar unos 15 segundos' : 'Tarda unos segundos'}, solo la primera vez.</p>}<p className="dim" aria-hidden="true">{s > 1 && `${s} s`}</p><div className="wait" /></div>;
 }
 
 function Finished({ cls, craft, missing, currency, onKeepOn, onAgain }: { cls: string; craft: Saved; missing: string[]; currency: Currency; onKeepOn?: () => void; onAgain: () => void }) {

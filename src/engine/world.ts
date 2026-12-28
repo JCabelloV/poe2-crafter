@@ -117,7 +117,7 @@ const merge = <S>(entries: [number, S, string | number][]): Dist<S> => {
  * Estado resumido. `st[i]`: 0 falta, 1 conseguido, 2 bloqueado por un tier bajo o un mod de la misma familia.
  * `des`: 0 ninguno, 1 basura prefijo, 2 basura sufijo, 3+i objetivo i. `craft` lista los crafteados con esos números y usa -1/-2 para la Marca del Abismo.
  */
-export interface Sketch { r: Rarity; st: number[]; junk: [number, number]; frac: number; fracJunk: [number, number]; des: number; craft: number[] }
+export interface Sketch { r: Rarity; st: number[]; junk: [number, number]; frac: number; fracJunk: [number, number]; des: number; craft: number[]; /** Alternativas ocupadas para siempre por un mod fracturado (bits de `Pool.bits`). */ dead: number }
 
 const boosted = (a: Affix, tag?: string) => (tag && a.tags.includes(tag) ? a.w * CATALYST_BOOST : a.w);
 const without = (list: number[], x: number) => { const i = list.indexOf(x); return list.filter((_, j) => j !== i); };
@@ -125,7 +125,7 @@ const at = (side: Side) => (side === 'P' ? 0 : 1);
 
 export class SketchWorld implements World<Sketch> {
   /** Pesos por grupo de objetivos y, en `junk`, por lado. */
-  private readonly weights = new Map<string, { ok: number[]; low: number[]; junk: [number, number] }>();
+  private readonly weights = new Map<string, { ok: number[][]; low: number[]; junk: Map<number, number>[] }>();
   constructor(readonly pool: Pool) {}
 
   /** Dos estados que solo cambian el orden dentro de un grupo son el mismo. */
@@ -133,10 +133,12 @@ export class SketchWorld implements World<Sketch> {
     const code = (i: number) => String.fromCharCode(97 + s.st[i] + (s.frac & (1 << i) ? 3 : 0) + (s.des === 3 + i ? 6 : 0) + (s.craft.includes(3 + i) ? 12 : 0));
     let slots = '';
     for (const { slots: own } of this.pool.groups) slots += own.length === 1 ? code(own[0]) : own.map(code).sort().join('');
-    return `${s.r}${slots}${s.junk[0]}${s.junk[1]}${s.fracJunk[0]}${s.fracJunk[1]}|${Math.min(s.des, 3)}|${s.craft.map((c) => Math.min(c, 3)).sort()}`;
+    return `${s.r}${slots}${s.junk[0]}${s.junk[1]}${s.fracJunk[0]}${s.fracJunk[1]}|${Math.min(s.des, 3)}|${s.craft.map((c) => Math.min(c, 3)).sort()}${s.dead ? this.lost(s.dead) : ''}`;
   }
+  /** Para el plan cuenta cuántas alternativas se han perdido en cada grupo, no cuáles: con cada una por separado los estados se duplican. */
+  private lost(dead: number): string { return `|${this.pool.bits.map((bits) => bits.filter((b) => b & dead).length).join('')}`; }
   sideOf(m: number): Side { return this.pool.mods[m].side; }
-  blank(): Sketch { return { r: 0, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: [] }; }
+  blank(): Sketch { return { r: 0, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: [], dead: 0 }; }
   rarity(s: Sketch) { return s.r; }
   withRarity(s: Sketch, r: Rarity): Sketch { return { ...s, r }; }
   private used(s: Sketch, side: Side) { let n = s.junk[at(side)]; s.st.forEach((x, i) => { if (x && this.pool.slots[i].side === side) n++; }); return n; }
@@ -175,43 +177,44 @@ export class SketchWorld implements World<Sketch> {
     const key = `${floor}|${des}|${lord}|${blood}|${boost}`;
     let t = this.weights.get(key);
     if (!t) {
-      t = { ok: this.pool.groups.map(() => 0), low: this.pool.groups.map(() => 0), junk: [0, 0] };
+      t = { ok: this.pool.groups.map((g) => g.choices.map(() => 0)), low: this.pool.groups.map(() => 0), junk: [new Map(), new Map()] };
       for (const m of this.pool.rollable(floor, des, blood)) {
         const a = this.pool.mods[m], role = this.pool.roles[m];
         if (lord && a.des !== lord) continue;
         const weight = boosted(a, boost);
-        if (!role) t.junk[at(a.side)] += weight; else (role.ok ? t.ok : t.low)[role.group] += weight;
+        if (!role) { const j = t.junk[at(a.side)], b = this.pool.blocks[m]; j.set(b, (j.get(b) ?? 0) + weight); }
+        else if (role.ok) t.ok[role.group][this.pool.groups[role.group].choices.findIndex((c) => c.type === a.type)] += weight;
+        else t.low[role.group] += weight;
       }
       this.weights.set(key, t);
     }
     return t;
   }
-  /** Qué puede entrar en un lado: un objetivo (`slot`, `v` 1 o 2) o basura (`slot` -1). */
-  private entries(s: Sketch, side: Side, t: ReturnType<SketchWorld['table']>): { slot: number; v: number; w: number }[] {
-    const out: { slot: number; v: number; w: number }[] = [];
-    let junk = t.junk[at(side)];
+  /** Qué puede entrar en un lado: un objetivo (`slot`, `v` 1 o 2) o basura (`slot` -1). `block`: alternativas que ocupa. */
+  private entries(s: Sketch, side: Side, t: ReturnType<SketchWorld['table']>): { slot: number; v: number; w: number; block: number }[] {
+    const out: { slot: number; v: number; w: number; block: number }[] = [...t.junk[at(side)]].map(([block, w]) => ({ slot: -1, v: 0, w, block }));
     this.pool.groups.forEach(({ slots, choices }, g) => {
       if (this.pool.slots[slots[0]].side !== side) return;
       const free = slots.find((i) => !s.st[i]) ?? -1;
-      if (choices.length === 1) { if (free >= 0) out.push({ slot: free, v: 1, w: t.ok[g] }, { slot: free, v: 2, w: t.low[g] }); return; }
-      // No se sabe qué alternativas salieron ya: se descuenta su parte media.
-      const left = t.ok[g] * (1 - slots.filter((i) => s.st[i]).length / choices.length);
-      if (free >= 0) out.push({ slot: free, v: 1, w: left }); else junk += left;
+      if (choices.length === 1) { if (free >= 0) out.push({ slot: free, v: 1, w: t.ok[g][0], block: 0 }, { slot: free, v: 2, w: t.low[g], block: 0 }); return; }
+      // Las fracturadas se conocen. De las demás no se sabe cuáles salieron ya: se descuenta su parte media.
+      const bits = this.pool.bits[g], alive = bits.filter((b) => !(b & s.dead)).length;
+      const left = 1 - slots.filter((i) => s.st[i] && !(s.frac & (1 << i))).length / alive;
+      if (left > 0) bits.forEach((block, k) => { if (!(block & s.dead)) out.push({ slot: free, v: free >= 0 ? 1 : 0, w: t.ok[g][k] * left, block }); });
     });
-    out.push({ slot: -1, v: 0, w: junk });
     return out.filter((x) => x.w > 0);
   }
   private roll(s: Sketch, floor: number, sides: Side[], tag: 'none' | 'frac' | 'des', lord?: string, blood?: string, boost?: string): Dist<Sketch> {
     const t = this.table(floor, tag === 'des', lord, blood, boost), out: [number, Sketch, string][] = [];
     for (const side of sides) {
-      const j = at(side) as 0 | 1;
-      for (const { slot, v, w } of this.entries(s, side, t)) {
+      const j = at(side) as 0 | 1, frac = tag === 'frac';
+      for (const { slot, v, w, block } of this.entries(s, side, t)) {
         if (slot >= 0) {
           const st = s.st.slice(); st[slot] = v;
-          out.push([w, { ...s, st, frac: tag === 'frac' ? s.frac | (1 << slot) : s.frac, des: tag === 'des' ? 3 + slot : s.des }, `${v}${slot}`]);
+          out.push([w, { ...s, st, frac: frac ? s.frac | (1 << slot) : s.frac, des: tag === 'des' ? 3 + slot : s.des, dead: frac ? s.dead | block : s.dead }, `${v}${slot}|${frac ? block : 0}`]);
         } else {
           const plus = (x: [number, number]): [number, number] => [x[0] + (j ? 0 : 1), x[1] + (j ? 1 : 0)];
-          out.push([w, { ...s, junk: plus(s.junk), fracJunk: tag === 'frac' ? plus(s.fracJunk) : s.fracJunk, des: tag === 'des' ? j + 1 : s.des }, `j${j}`]);
+          out.push([w, { ...s, junk: plus(s.junk), fracJunk: frac ? plus(s.fracJunk) : s.fracJunk, des: tag === 'des' ? j + 1 : s.des, dead: frac ? s.dead | block : s.dead }, `j${j}|${frac ? block : 0}`]);
         }
       }
     }
@@ -224,14 +227,15 @@ export class SketchWorld implements World<Sketch> {
   }
   fixed(s: Sketch, m: number, frac = false): Sketch | null {
     const a = this.pool.mods[m], role = this.pool.roles[m], j = at(a.side);
-    if (!this.open(s, a.side)) return null;
+    if (!this.open(s, a.side) || this.pool.blocks[m] & s.dead) return null;
+    const dead = frac ? s.dead | this.pool.blocks[m] : s.dead;
     if (role) {
       const slot = this.pool.groups[role.group].slots.find((i) => !s.st[i]);
       if (slot === undefined) return null;
       const st = s.st.slice(); st[slot] = role.ok ? 1 : 2;
-      return { ...s, st, craft: [...s.craft, 3 + slot], frac: frac ? s.frac | (1 << slot) : s.frac };
+      return { ...s, st, craft: [...s.craft, 3 + slot], dead, frac: frac ? s.frac | (1 << slot) : s.frac };
     }
-    return { ...s, junk: [s.junk[0] + (j ? 0 : 1), s.junk[1] + j], craft: [...s.craft, isMark(a) ? -(j + 1) : j + 1], ...(frac && { fracJunk: (j ? [0, 1] : [1, 0]) as [number, number] }) };
+    return { ...s, junk: [s.junk[0] + (j ? 0 : 1), s.junk[1] + j], craft: [...s.craft, isMark(a) ? -(j + 1) : j + 1], dead, ...(frac && { fracJunk: (j ? [0, 1] : [1, 0]) as [number, number] }) };
   }
   fractures(s: Sketch): Dist<Sketch> {
     const out: [number, Sketch, string][] = [];
@@ -340,13 +344,14 @@ export class ItemWorld implements World<Item> {
   }
 
   sketch(s: Item): Sketch {
-    const k: Sketch = { r: s.rarity, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: [] };
+    const k: Sketch = { r: s.rarity, st: this.pool.slots.map(() => 0), junk: [0, 0], frac: 0, fracJunk: [0, 0], des: 0, craft: [], dead: 0 };
     const slots = this.assign(s);
     for (const [i, m] of s.mods.entries()) {
       const a = this.a(m), role = this.pool.roles[m.m], j = at(a.side);
       const slot = slots[i];
       if (slot >= 0) { k.st[slot] = role!.ok ? 1 : 2; if (m.frac) k.frac |= 1 << slot; } else { k.junk[j]++; if (m.frac) k.fracJunk[j]++; }
       const ref = slot >= 0 ? 3 + slot : j + 1;
+      if (m.frac) k.dead |= this.pool.blocks[m.m];
       if (m.des) k.des = ref;
       if (m.craft) k.craft.push(isMark(a) ? -(j + 1) : ref);
     }

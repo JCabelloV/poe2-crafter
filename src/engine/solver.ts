@@ -58,7 +58,7 @@ export class Solver {
 
   constructor(readonly problem: Problem) {
     this.pool = new Pool(problem.data, problem.ilvl, problem.targets, problem.options.floorException);
-    this.actions = buildActions(problem);
+    this.actions = buildActions(problem).filter((a) => !(this.pool.heavy && a.effect.kind === 'essence' && a.effect.mark));
     this.cost = this.actions.map((a) => effort(a.uses, problem.options, problem.scarcity));
     this.sketch = new SketchWorld(this.pool);
     this.item = new ItemWorld(this.pool);
@@ -76,6 +76,8 @@ export class Solver {
     if (this.isEnough(s)) return false;
     const { slots } = this.pool;
     if (s.st.some((x, i) => x === 2 && !slots[i].optional && s.frac & (1 << i))) return true;
+    // Un mod fracturado puede haber dejado menos alternativas de las que hacen falta.
+    if (s.dead && this.pool.groups.some((g, i) => g.choices.length > 1 && !slots[g.slots[0]].optional && g.slots.filter((x) => !(s.st[x] === 1 && s.frac & (1 << x))).length > this.pool.bits[i].filter((b) => !(b & s.dead)).length)) return true;
     // Con un mod fracturado ya no se puede usar un Bloodvial.
     if (this.blood.some((i) => s.st[i] !== 1) && this.sketch.facts(s).frac) return true;
     return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + slots.filter((x, i) => x.side === side && (!x.optional || s.frac & (1 << i))).length > this.pool.cap(2, side) + slots.filter((x) => x.room === side).length);

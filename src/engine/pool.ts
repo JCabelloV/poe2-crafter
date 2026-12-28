@@ -33,6 +33,10 @@ export class Pool {
   readonly roles: Role[];
   readonly slots: Slot[] = [];
   readonly groups: { slots: number[]; choices: Choice[] }[] = [];
+  /** Alternativas que cada mod ocupa o bloquea por familia, un bit por alternativa. Solo cuentan los grupos donde se elige. */
+  readonly blocks: number[];
+  /** Bits de las alternativas de cada grupo; 0 si el grupo es un mod fijo. */
+  readonly bits: number[][] = [];
   private readonly best = new Map<string, number>();
   private readonly cache = new Map<string, number[]>();
 
@@ -52,12 +56,18 @@ export class Pool {
       const group = this.groups.findIndex((g) => g.choices.some((c) => c.type === m.type && m.level >= c.minLevel));
       if (group >= 0) return { group, ok: true };
       // Con alternativas, un tier bajo no bloquea el objetivo: todavía vale otra.
-      const clash = this.groups.findIndex((g, i) => g.choices.length === 1 && g.choices[0].type[0] === m.side && m.fams.some((x) => fams[i].has(x)));
+      const clash = this.groups.findIndex((g, i) => g.choices.length === 1 && !(this.heavy && this.slots[g.slots[0]].optional) && g.choices[0].type[0] === m.side && m.fams.some((x) => fams[i].has(x)));
       return clash >= 0 ? { group: clash, ok: false } : null;
     });
+    let bit = 0;
+    for (const g of this.groups) this.bits.push(g.choices.map(() => (g.choices.length > 1 ? 1 << bit++ : 0)));
+    const options = this.groups.flatMap((g, i) => g.choices.map((c, k) => ({ bit: this.bits[i][k], fams: new Set(data.mods.filter((m) => m.type === c.type).flatMap((m) => m.fams)) }))).filter((o) => o.bit);
+    this.blocks = data.mods.map((m) => options.reduce((n, o) => (m.fams.some((f) => o.fams.has(f)) ? n | o.bit : n), 0));
     for (const m of data.mods) if (!m.only && !m.des && !m.blood && m.level <= ilvl) this.best.set(m.type, Math.max(this.best.get(m.type) ?? 0, m.level));
   }
 
+  /** Con cinco mods o más, el plan recorta detalles que casi nunca cambian la jugada. Sin eso, la primera tarda cerca de un minuto. */
+  get heavy() { return this.slots.length >= 5; }
   /** Mods crafteados que caben. */
   get crafts() { return this.data.crafts ?? 1; }
   cap(r: Rarity, side: Side) { return capOf(this.data, r, side); }

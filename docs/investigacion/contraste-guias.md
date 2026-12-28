@@ -3,7 +3,7 @@
 Generado con `npm run guides`. No lo edites a mano.
 
 - Terminan el ítem que pide la guía: 34 de 34.
-- Usan todas las clases de jugada del autor: 9 de 34. No cuentan las runas, los catalizadores sueltos ni el Divine final.
+- Usan todas las clases de jugada del autor: 10 de 34. No cuentan las runas, los catalizadores sueltos ni el Divine final.
 
 La ruta de la app es la favorable, sin fallos. Cuando algo falla, la app cambia de jugada.
 
@@ -25,7 +25,7 @@ La ruta de la app es la favorable, sin fallos. Cuando algo falla, la app cambia 
 
 - **Base:** Sandsworn Sandals, nivel 82
 - **Autor:** Perfect Orb of Transmutation → Perfect Orb of Augmentation → Perfect Regal Orb → Omen of Sinistral Necromancy + Omen of Abyssal Echoes + Ancient Rib → Omen of Dextral Crystallisation + Essence of Horror → Perfect Exalted Orb → Chilling Flux
-- **App:** Perfect Orb of Transmutation → Perfect Orb of Augmentation → Perfect Regal Orb → Exalted Orb + Omen of Dextral Exaltation + Omen of Greater Exaltation → Essence of Horror → Ancient Rib + Omen of Abyssal Echoes
+- **App:** Perfect Orb of Transmutation → Perfect Orb of Augmentation → Perfect Regal Orb → Ancient Rib + Omen of Sinistral Necromancy + Omen of Abyssal Echoes → Exalted Orb + Omen of Greater Exaltation → Essence of Horror
 - **Del autor que la app no usa:** Chilling Flux
 
 ## botas-armadura-35ms-nightbreak
@@ -103,7 +103,7 @@ La ruta de la app es la favorable, sin fallos. Cuando algo falla, la app cambia 
 - **Base:** Greatsword, nivel 81
 - **Autor:** Greater Essence of Abrasion → Omen of Sinistral Necromancy + Omen of Abyssal Echoes + Preserved Jawbone → Omen of Greater Exaltation + Greater Exalted Orb → Astrid's Creativity → Perfect Essence of Battle → Sanguine Iron
 - **App:** Greater Orb of Augmentation → Greater Essence of Abrasion → Exalted Orb + Omen of Dextral Exaltation + Omen of Greater Exaltation → Perfect Essence of Battle → Ancient Jawbone + Omen of Abyssal Echoes
-- **Del autor que la app no usa:** reforja
+- **Del autor que la app no usa:** nada
 
 ## daga-forgemark-lolcohol
 
@@ -208,7 +208,7 @@ La ruta de la app es la favorable, sin fallos. Cuando algo falla, la app cambia 
 - **Base:** Volant Quiver, nivel 82
 - **Autor:** Perfect Orb of Transmutation → Perfect Orb of Augmentation → Perfect Regal Orb → Perfect Exalted Orb → Omen of Greater Exaltation + Perfect Exalted Orb
 - **App:** Perfect Orb of Transmutation
-- **Del autor que la app no usa:** Exalted Orb
+- **Del autor que la app no usa:** Regal Orb
 
 ## foco-hechizos-rankedboost
 
