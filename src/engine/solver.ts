@@ -77,7 +77,7 @@ export class Solver {
     if (s.st.some((x, i) => x === 2 && !slots[i].optional && s.frac & (1 << i))) return true;
     // Con un mod fracturado ya no se puede usar un Bloodvial.
     if (this.blood.some((i) => s.st[i] !== 1) && this.sketch.facts(s).frac) return true;
-    return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + slots.filter((x, i) => x.side === side && (!x.optional || s.frac & (1 << i))).length > 3);
+    return (['P', 'S'] as Side[]).some((side, j) => s.fracJunk[j] + slots.filter((x, i) => x.side === side && (!x.optional || s.frac & (1 << i))).length > this.pool.limit + slots.filter((x) => x.room === side).length);
   }
 
   private id(s: Sketch): number {

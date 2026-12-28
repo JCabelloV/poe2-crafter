@@ -21,10 +21,12 @@ export interface Affix {
   only?: boolean;
   /** Mod Bloodforged: solo lo da este Bloodvial. */
   blood?: string;
+  /** Permite un mod más en ese lado. */
+  room?: Side;
 }
 
-export interface Essence { name: string; mod: number; onRare: boolean; level: number; /** El mod queda fracturado. */ frac?: boolean }
-export interface ItemClassData { cls: string; mods: Affix[]; essences: Essence[] }
+export interface Essence { name: string; mod: number; onRare: boolean; level: number; /** El mod queda fracturado. */ frac?: boolean; /** Líquido de joya: los omens de Crystallisation no le afectan. */ liquid?: boolean }
+export interface ItemClassData { cls: string; /** Mods por lado en un Raro; 3 si no se indica. */ limit?: number; mods: Affix[]; essences: Essence[] }
 export interface ItemMod { m: number; frac?: boolean; des?: boolean; craft?: boolean }
 export interface Item { rarity: Rarity; mods: ItemMod[] }
 export interface Choice { type: string; minLevel: number }

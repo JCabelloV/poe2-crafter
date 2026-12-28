@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import type { Choice, Item, ItemClassData, ItemMod, Rarity, Side, Target } from '../engine/types';
 import { sideName } from '../engine/explain';
+import { capOf } from '../engine/pool';
 import { ModPicker, origin } from './ModPicker';
 
 export const RARITIES = ['Normal', 'Mágico', 'Raro'];
 export const SIDES: Side[] = ['P', 'S'];
-const CAP = [0, 1, 3], MAX = 3;
 
 const levelsOf = (data: ItemClassData, type: string) => [...new Map(data.mods.filter((m) => m.type === type).sort((a, b) => b.level - a.level).map((m) => [m.level, m])).values()];
 export const oneLine = (text: string) => text.replace(/\n/g, ' / ');
@@ -39,7 +39,7 @@ export function ItemEditor({ data, ilvl, item, onChange }: { data: ItemClassData
       </div>
       {SIDES.map((side) => (
         <div className="slots" key={side}>
-          <Count side={side} n={on(side)} of={CAP[item.rarity]} />
+          <Count side={side} n={on(side)} of={capOf(data, item.rarity)} />
           <ul className="mods">
             {item.mods.map((m, i) => data.mods[m.m].side === side && (
               <li key={i}>
@@ -49,9 +49,9 @@ export function ItemEditor({ data, ilvl, item, onChange }: { data: ItemClassData
                 </div>
               </li>
             ))}
-            {Array.from({ length: Math.max(0, CAP[item.rarity] - on(side)) }, (_, i) => <li className="empty-slot" key={`e${i}`}>Hueco de {sideName(side)} libre</li>)}
+            {Array.from({ length: Math.max(0, capOf(data, item.rarity) - on(side)) }, (_, i) => <li className="empty-slot" key={`e${i}`}>Hueco de {sideName(side)} libre</li>)}
           </ul>
-          {on(side) < MAX && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que ya tiene`} taken={taken} onPick={add} />}
+          {on(side) < capOf(data, 2) && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que ya tiene`} taken={taken} onPick={add} />}
         </div>
       ))}
     </>
@@ -76,9 +76,9 @@ export function TargetEditor({ data, ilvl, targets, onChange }: { data: ItemClas
         const n = targets.reduce((sum, t) => sum + (t.any[0].type[0] === side ? t.count : 0), 0);
         return (
           <div key={side} className="slots">
-            <Count side={side} n={n} of={MAX} />
-            {targets.map((t, i) => t.any[0].type[0] === side && <TargetCard key={t.any[0].type} {...{ data, ilvl, side, taken }} target={t} room={MAX - n} onChange={(x) => set(i, x)} onRemove={() => onChange(targets.filter((_, j) => j !== i))} />)}
-            {n < MAX && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que quieres`} taken={taken} onPick={(type) => onChange([...targets, { any: [defaultChoice(data, ilvl, type)], count: 1 }])} />}
+            <Count side={side} n={n} of={capOf(data, 2)} />
+            {targets.map((t, i) => t.any[0].type[0] === side && <TargetCard key={t.any[0].type} {...{ data, ilvl, side, taken }} target={t} room={capOf(data, 2) - n} onChange={(x) => set(i, x)} onRemove={() => onChange(targets.filter((_, j) => j !== i))} />)}
+            {n < capOf(data, 2) + 1 && <ModPicker data={data} ilvl={ilvl} side={side} label={`Añadir un ${sideName(side)} que quieres`} taken={taken} onPick={(type) => onChange([...targets, { any: [defaultChoice(data, ilvl, type)], count: 1 }])} />}
           </div>
         );
       })}

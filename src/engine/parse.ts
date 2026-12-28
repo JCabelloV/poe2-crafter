@@ -15,7 +15,7 @@ export function parseHeader(text: string, bases: Base[]): Header | string {
   if (rarity === undefined) return 'Solo se pueden craftear ítems Normales, Mágicos o Raros. Los únicos no admiten estos mods.';
   const names = all.slice(rarityLine + 1, all.indexOf('--------', rarityLine)).join('\n');
   const base = bases.filter((b) => new RegExp(`(^|\\s)${b.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|$)`, 'm').test(names)).sort((a, b) => b.name.length - a.name.length)[0];
-  if (!base) return 'No reconozco la base de ese ítem. Joyas, frascos y amuletos de carga no están incluidos.';
+  if (!base) return 'No reconozco la base de ese ítem. Los frascos y los charms no están incluidos.';
   if (all.includes('Corrupted')) return 'El ítem está corrupto y ya no admite crafteo.';
   return { base, rarity, ilvl: Number(all.find((l) => l.startsWith('Item Level:'))?.slice(11) ?? 82) };
 }
@@ -32,7 +32,7 @@ function fits(range: string, actual: string): boolean {
   return shape.toLowerCase() === seen.toLowerCase() && values.length === spans.length && values.every((v, i) => v >= spans[i][0] && v <= spans[i][1]);
 }
 
-export function parseMods(text: string, rarity: Rarity, mods: Affix[]): Parsed {
+export function parseMods(text: string, rarity: Rarity, mods: Affix[], limit = 3): Parsed {
   const out: ItemMod[] = [], unknown: string[] = [], all = lines(text);
   const pickBest = (hits: number[], des: boolean) => hits.sort((a, b) => Number(!!mods[a].only) - Number(!!mods[b].only) || (des ? 0 : Number(!!mods[a].des) - Number(!!mods[b].des)))[0];
   const add = (m: number, tag: string) => out.push({ m, ...((mods[m].blood || /fractured/i.test(tag)) && { frac: true }), ...(/desecrated/i.test(tag) && { des: true }), ...(/crafted/i.test(tag) && { craft: true }) });
@@ -62,7 +62,7 @@ export function parseMods(text: string, rarity: Rarity, mods: Affix[]): Parsed {
     const found = parts.map((x) => [...left].find((l) => fits(x, clean(l))));
     if (found.some((f) => !f) || new Set(found).size !== parts.length) continue;
     const m = mods[k];
-    if (out.some((o) => mods[o.m].fams.some((f) => m.fams.includes(f))) || out.filter((o) => mods[o.m].side === m.side).length >= (rarity === 2 ? 3 : 1)) continue;
+    if (out.some((o) => mods[o.m].fams.some((f) => m.fams.includes(f))) || out.filter((o) => mods[o.m].side === m.side).length >= (rarity === 2 ? limit : 1)) continue;
     const twins = byLines.filter((j) => mods[j].type === m.type && mods[j].text === m.text);
     add(pickBest(twins, found.some((f) => /desecrated/.test(f!))), found.join(' '));
     found.forEach((f) => left.delete(f!));

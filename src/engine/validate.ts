@@ -1,8 +1,6 @@
 import type { Item, ItemClassData, Side, Target } from './types';
-import { isMark, reachable } from './pool';
+import { capOf, isMark, reachable } from './pool';
 import { sideName } from './explain';
-
-export const LIMIT = 3;
 
 /** ¿Se pueden elegir los mods de todos los objetivos sin repetir familia? */
 function compatible(data: ItemClassData, ilvl: number, targets: Target[]): boolean {
@@ -21,7 +19,8 @@ export function targetProblems(data: ItemClassData, ilvl: number, targets: Targe
   const label = (t: Target) => `«${t.any.map((c) => text(c.type)).join('» o «')}»`;
   for (const side of ['P', 'S'] as Side[]) {
     const n = targets.filter((t) => t.any[0].type[0] === side).reduce((sum, t) => sum + t.count, 0);
-    if (n > LIMIT) out.push(`Has pedido ${n} ${sideName(side)}s y un ítem Raro admite ${LIMIT}.`);
+    const cap = capOf(data, 2) + targets.filter((t) => data.mods.some((m) => m.type === t.any[0].type && m.room === side)).length;
+    if (n > cap) out.push(`Has pedido ${n} ${sideName(side)}s y ${data.cls === 'Jewel' ? 'una joya Rara' : 'un ítem Raro'} admite ${cap}.${data.mods.some((m) => m.room === side) && cap === capOf(data, 2) ? ' Un líquido Contempt puede abrir otro hueco: añade su mod como objetivo.' : ''}`);
   }
   const low = targets.filter((t) => reachable(data, ilvl, t).length < t.count);
   for (const t of low) {
@@ -48,9 +47,10 @@ export function targetProblems(data: ItemClassData, ilvl: number, targets: Targe
 }
 
 export function itemProblems(data: ItemClassData, item: Item): string[] {
-  const out: string[] = [], cap = [0, 1, LIMIT][item.rarity];
+  const out: string[] = [];
   for (const side of ['P', 'S'] as Side[]) {
     const n = item.mods.filter((m) => data.mods[m.m].side === side).length;
+    const cap = capOf(data, item.rarity) + (item.rarity === 2 ? item.mods.filter((m) => data.mods[m.m].room === side).length : 0);
     if (n > cap) out.push(`El ítem tiene ${n} ${sideName(side)}s y su rareza admite ${cap}.`);
   }
   for (const [flag, name] of [['frac', 'fracturado'], ['des', 'profanado'], ['craft', 'crafteado']] as const)

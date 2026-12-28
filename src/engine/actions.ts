@@ -10,6 +10,7 @@ const ARMOUR = ['Body Armour', 'Helmet', 'Gloves', 'Boots', 'Focus', 'Buckler', 
 export const NEW_BASE = 'Base nueva';
 
 const materials = (cls: string) =>
+  cls === 'Jewel' ? { bone: 'Cranium', marks: ['Raw Bloodstone'] } :
   JEWELLERY.includes(cls)
     ? { bone: 'Collarbone', marks: cls === 'Belt' ? ['Scarlet Hide', 'Incurable Hide', 'Undying Hide'] : ['Vermilion Gold', 'Auric Gold', 'Eternal Gold'] }
     : ARMOUR.includes(cls)
@@ -17,12 +18,13 @@ const materials = (cls: string) =>
       : { bone: 'Jawbone', marks: ['Crimson Iron', 'Sanguine Iron', 'Sovereign Iron'] };
 
 export function buildActions({ data, ilvl, targets, options, scarcity }: Problem): Action[] {
-  const out: Action[] = [];
+  const out: Action[] = [], highest = Math.max(...data.mods.map((m) => m.level));
   const push = (a: Omit<Action, 'id'>) => {
     const known = a.uses.every((u) => u === NEW_BASE || scarcity[u] !== undefined);
     const e = a.effect;
     const floor = e.kind === 'add' || e.kind === 'swap' ? e.add.floor : e.kind === 'bone' || e.kind === 'forge' ? e.floor : 0;
-    if (known && floor <= ilvl) out.push({ ...a, id: `${a.from}:${a.uses.join('+')}` });
+    // Un orbe con nivel mínimo no aporta nada si ningún mod llega a él.
+    if (known && floor <= ilvl && (!floor || floor <= highest)) out.push({ ...a, id: `${a.from}:${a.uses.join('+')}` });
   };
 
   for (const [orb, floor] of FLOOR_ORB('Orb of Transmutation', 44, 70)) push({ uses: [orb], from: 0, to: 1, effect: { kind: 'add', add: { floor } } });
@@ -62,7 +64,7 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
     const side = data.mods[e.mod].side;
     // La marca puede ir a cualquier lado: solo es útil cuando el omen fija cuál.
     if (!mark) push({ uses: [e.name], from: 2, to: 2, effect: { kind: 'essence', mod: e.mod, remove: {}, frac: e.frac } });
-    for (const s of SIDES) if (!mark || s.side === side) push({ uses: [e.name, `Omen of ${s.word} Crystallisation`], from: 2, to: 2, effect: { kind: 'essence', mod: e.mod, remove: { side: s.side }, mark, frac: e.frac } });
+    if (!e.liquid) for (const s of SIDES) if (!mark || s.side === side) push({ uses: [e.name, `Omen of ${s.word} Crystallisation`], from: 2, to: 2, effect: { kind: 'essence', mod: e.mod, remove: { side: s.side }, mark, frac: e.frac } });
   }
 
   const { bone, marks } = materials(data.cls);
@@ -76,7 +78,7 @@ export function buildActions({ data, ilvl, targets, options, scarcity }: Problem
   }
 
   push({ uses: ['Fracturing Orb'], from: 2, to: 2, effect: { kind: 'fracture' } });
-  marks.forEach((name, i) => { if (i > 0 || ilvl <= 64) push({ uses: [name], from: 2, to: 2, effect: { kind: 'forge', floor: [0, 35, 50][i] } }); });
+  marks.forEach((name, i) => { if (i > 0 || ilvl <= 64 || data.cls === 'Jewel') push({ uses: [name], from: 2, to: 2, effect: { kind: 'forge', floor: [0, 35, 50][i] } }); });
 
   // Un mod Bloodforged que no buscas ocupa un sufijo para siempre: solo interesa el vial que puede dar un objetivo.
   for (const blood of new Set(data.mods.flatMap((m, i) => (m.blood && wanted(i) ? [m.blood] : [])))) push({ uses: [`Bloodvial of ${blood}`], from: 2, to: 2, effect: { kind: 'forge', floor: 65, blood } });

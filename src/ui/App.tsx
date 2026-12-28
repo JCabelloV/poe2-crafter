@@ -14,7 +14,7 @@ import { Report } from './Report';
 const CLASSES: Record<string, string> = {
   'One Hand Sword': 'Espada de una mano', 'Two Hand Sword': 'Espada a dos manos', 'One Hand Axe': 'Hacha de una mano', 'Two Hand Axe': 'Hacha a dos manos', 'One Hand Mace': 'Maza de una mano', 'Two Hand Mace': 'Maza a dos manos',
   Dagger: 'Daga', Claw: 'Garra', Flail: 'Mangual', Spear: 'Lanza', Bow: 'Arco', Crossbow: 'Ballesta', Quiver: 'Carcaj', Wand: 'Varita', Staff: 'Báculo', Warstaff: 'Bastón de combate', Sceptre: 'Cetro', Talisman: 'Talismán', TrapTool: 'Trampa',
-  'Body Armour': 'Armadura de cuerpo', Helmet: 'Casco', Gloves: 'Guantes', Boots: 'Botas', Focus: 'Foco', Buckler: 'Broquel', Targe: 'Tarja', CrestShield: 'Escudo blasonado', TowerShield: 'Escudo de torre', Ring: 'Anillo', Amulet: 'Amuleto', Belt: 'Cinturón',
+  'Body Armour': 'Armadura de cuerpo', Helmet: 'Casco', Gloves: 'Guantes', Boots: 'Botas', Focus: 'Foco', Buckler: 'Broquel', Targe: 'Tarja', CrestShield: 'Escudo blasonado', TowerShield: 'Escudo de torre', Ring: 'Anillo', Amulet: 'Amuleto', Belt: 'Cinturón', Jewel: 'Joya',
 };
 const BLANK: Item = { rarity: 0, mods: [] };
 
@@ -53,7 +53,7 @@ function Bench({ index, currency }: { index: Index; currency: Currency }) {
   const paste = async (text: string): Promise<string> => {
     const head = parseHeader(text, index.bases);
     if (typeof head === 'string') return head;
-    const d = await json<ItemClassData>(head.base.file), { item: read, unknown } = parseMods(text, head.rarity, d.mods);
+    const d = await json<ItemClassData>(head.base.file), { item: read, unknown } = parseMods(text, head.rarity, d.mods, d.limit);
     if (head.base.file !== base.file) setTargets([]);
     setLoaded({ file: head.base.file, data: d }); setBaseName(head.base.name); setIlvl(head.ilvl); setItem(read);
     return `${head.base.name} cargado con ${read.mods.length} mods.${unknown.length ? ` No he reconocido: ${unknown.join('; ')}. Añádelos a mano si son prefijos o sufijos.` : ''}`;
@@ -147,7 +147,7 @@ function ItemCard({ w, base, item, title }: { w: ItemWorld; base: Base; item: It
           <span><ModText text={isMark(w.pool.mods[m.m]) ? 'Mark of the Abyssal Lord' : w.pool.mods[m.m].text} /></span>
           <small>{[sideName(side), ...flags(m)].join(', ')}</small>
         </div>
-      )), ...Array.from({ length: Math.max(0, [0, 1, 3][item.rarity] - item.mods.filter((m) => w.sideOf(m.m) === side).length) }, (_, i) => <div className="mod free" key={`${side}e${i}`}>Hueco de {sideName(side)} libre</div>)])}
+      )), ...Array.from({ length: Math.max(0, w.cap(item, side) - item.mods.filter((m) => w.sideOf(m.m) === side).length) }, (_, i) => <div className="mod free" key={`${side}e${i}`}>Hueco de {sideName(side)} libre</div>)])}
       {item.rarity === 0 && <p className="empty">Sin mods</p>}
     </div>
   );

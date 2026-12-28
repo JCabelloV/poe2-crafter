@@ -1,9 +1,12 @@
-import type { Affix, Choice, ItemClassData, Side, Target } from './types';
+import type { Affix, Choice, ItemClassData, Rarity, Side, Target } from './types';
+
+/** Mods que caben en un lado según la rareza. */
+export const capOf = (data: Pick<ItemClassData, 'limit'>, r: Rarity): number => (r === 2 ? data.limit ?? 3 : r);
 
 export const isMark = (a: Affix) => a.text === 'Mark of the Abyssal Lord';
 
 /** Un sitio del ítem reservado para un objetivo. Los sitios de un mismo grupo son intercambiables. */
-export interface Slot { target: number; group: number; side: Side; optional: boolean }
+export interface Slot { target: number; group: number; side: Side; optional: boolean; /** Al cumplirse abre un hueco en ese lado. */ room?: Side }
 /** Grupo que toca un mod: `ok` si lo cumple; si no, ocupa su sitio sin cumplirlo. */
 export type Role = { group: number; ok: boolean } | null;
 
@@ -13,6 +16,7 @@ export const reachable = (data: ItemClassData, ilvl: number, t: Target): Choice[
 export class Pool {
   readonly mods: Affix[];
   readonly roles: Role[];
+  readonly limit: number;
   readonly slots: Slot[] = [];
   readonly groups: { slots: number[]; choices: Choice[] }[] = [];
   private readonly best = new Map<string, number>();
@@ -20,12 +24,13 @@ export class Pool {
 
   constructor(data: ItemClassData, readonly ilvl: number, readonly targets: Target[], private readonly floorException: boolean) {
     this.mods = data.mods;
+    this.limit = capOf(data, 2);
     targets.forEach((t, target) => {
       const choices = reachable(data, ilvl, t), optional = !!t.optional;
       // Si hacen falta todas las alternativas, cada una es un objetivo fijo.
       const groups = choices.length <= t.count ? choices.map((c) => ({ choices: [c], count: 1 })) : [{ choices, count: t.count }];
       for (const g of groups) {
-        const slots = Array.from({ length: g.count }, () => this.slots.push({ target, group: this.groups.length, side: g.choices[0].type[0] as Side, optional }) - 1);
+        const slots = Array.from({ length: g.count }, () => this.slots.push({ target, group: this.groups.length, side: g.choices[0].type[0] as Side, optional, room: data.mods.find((m) => m.type === g.choices[0].type)?.room }) - 1);
         this.groups.push({ slots, choices: g.choices });
       }
     });

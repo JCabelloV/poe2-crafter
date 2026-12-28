@@ -20,12 +20,13 @@ const PAGES = [
   single('Spear', 'Spears'), single('Flail', 'Flails'), single('Dagger', 'Daggers'), single('Claw', 'Claws'), single('Warstaff', 'Quarterstaves'),
   single('Talisman', 'Talismans'), single('Bow', 'Bows'), single('Crossbow', 'Crossbows'), single('Wand', 'Wands'), single('Staff', 'Staves'),
   single('Sceptre', 'Sceptres'), single('TrapTool', 'Traps'),
+  ...['Ruby', 'Emerald', 'Sapphire', 'Diamond'].flatMap((j) => [j, `Time-Lost ${j}`]).map((j) => ({ cls: 'Jewel', page: j.replace(' ', '_'), base: j })),
 ];
 
 async function cached(name, url) {
   const file = new URL(name, CACHE);
   if (!refresh && (await stat(file).catch(() => null))) return readFile(file, 'utf8');
-  const res = await fetch(url, { headers: { 'user-agent': 'poe2-crafter-data-build' } });
+  const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' } });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   const text = await res.text();
   await writeFile(file, text);
@@ -34,6 +35,8 @@ async function cached(name, url) {
 
 const strip = (s) => s.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#0?39;/g, "'").replace(/[—–]/g, '-').trim();
 const plain = (s) => s.replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, '$1').replace(/[—–]/g, '-').trim();
+/** Quita datos internos que poe2db muestra junto al mod. */
+const tidy = (s) => s.replace(/\n\s+/g, ' ').replace(/\n?local jewel effect base radius \[\d+\]/g, '').trim();
 const lines = (s) => s.split('\n').map((l) => l.trim()).filter(Boolean);
 const numbers = (s) => (s.match(/\d+(?:\.\d+)?/g) ?? []).map(Number).sort((a, b) => a - b).join(',');
 export const template = (s) => lines(s).map((l) => l.replace(/\(-?[\d.]+--?[\d.]+\)|[\d.]+/g, '#').toLowerCase()).sort().join(' / ');
@@ -55,6 +58,9 @@ function modsView(html) {
 const BLOODVIALS = { conquerors_karui_mod: 'Komaki', conquerors_ezomyte_mod: 'Eldra', conquerors_maraketh_mod: 'Rithva', conquerors_vampire_mod: 'Sevira' };
 const vialOf = (m) => (m.domain === 'conquerors' ? BLOODVIALS[m.implicit_tags.find((t) => BLOODVIALS[t])] : undefined);
 
+/** «+1 Suffix Modifier allowed»: el mod abre un hueco en ese lado. */
+const roomOf = (text) => { const m = text.match(/^\+1 (Prefix|Suffix) Modifier allowed$/); return m && { room: m[1] === 'Prefix' ? 'P' : 'S' }; };
+
 const canRoll = (mod, tags) => (mod.spawn_weights.find((w) => tags.has(w.tag))?.weight ?? 0) > 0;
 
 async function main() {
@@ -62,7 +68,7 @@ async function main() {
   await mkdir(OUT, { recursive: true });
   const repoe = 'https://repoe-fork.github.io/poe2/';
   const [bases, mods] = (await Promise.all([cached('base_items.json', `${repoe}base_items.min.json`), cached('mods.json', `${repoe}mods.min.json`)])).map((t) => JSON.parse(t));
-  const affixes = Object.entries(mods).filter(([, m]) => ['item', 'desecrated', 'conquerors'].includes(m.domain) && (m.generation_type === 'prefix' || m.generation_type === 'suffix'));
+  const affixes = Object.entries(mods).filter(([, m]) => ['item', 'desecrated', 'conquerors', 'misc'].includes(m.domain) && (m.generation_type === 'prefix' || m.generation_type === 'suffix'));
 
   const pages = {};
   for (let i = 0; i < PAGES.length; i += 4)
@@ -77,20 +83,24 @@ async function main() {
 
   const index = [];
   const report = { unmatched: 0, unmeasured: 0, borrowed: 0, total: 0 };
-  for (const { cls, page, tag } of PAGES) {
+  for (const { cls, page, tag, base } of PAGES) {
+    const domains = cls === 'Jewel' ? ['misc', 'desecrated'] : ['item', 'desecrated', 'conquerors'];
     const view = pages[page];
     const weightOf = new Map();
     for (const m of view.normal) weightOf.set(weightKey(m), Number(m.DropChance));
+    // En las joyas Time-Lost, RePoE omite a qué pasivas afecta el mod. poe2db sí lo dice.
+    const shown = new Map(base?.startsWith('Time-Lost') ? [...view.normal, ...view.desecrated].map((m) => [weightKey(m), tidy(strip(m.str))]) : []);
 
-    const pageBases = Object.values(bases).filter((b) => b.item_class === cls && b.domain === 'item' && b.release_state === 'released' && (!tag || b.tags.includes(tag)) && !/^Rune(forged|mastered) /.test(b.name));
+    const pageBases = Object.values(bases).filter((b) => b.item_class === cls && (base ? b.name === base : b.domain === 'item') && b.release_state === 'released' && (!tag || b.tags.includes(tag)) && !/^Rune(forged|mastered) /.test(b.name));
     const list = [], ids = new Map(), variants = new Map();
     for (const b of pageBases) {
       const tags = new Set(b.tags), pool = [];
       for (const [id, m] of affixes) {
-        if (!canRoll(m, tags)) continue;
+        if (!domains.includes(m.domain) || !canRoll(m, tags)) continue;
         if (!ids.has(id)) {
           const text = plain(m.text), side = m.generation_type === 'prefix' ? 'P' : 'S', des = m.domain === 'desecrated', blood = vialOf(m), hidden = des || blood;
           const key = `${side === 'P' ? 1 : 2}|${m.name}|${m.required_level}|${numbers(text)}`;
+          const full = shown.get(key) ?? text;
           const w = hidden ? undefined : weightOf.get(key);
           report.total++;
           if (w === undefined && !hidden) report.unmatched++;
@@ -98,7 +108,7 @@ async function main() {
           const guess = (!hidden && median(elsewhere.get(key))) || UNMEASURED_WEIGHT;
           if (est && !hidden) report[elsewhere.has(key) ? 'borrowed' : 'unmeasured']++;
           ids.set(id, list.length);
-          list.push({ id, side, name: m.name, text, type: `${side}:${template(text)}`, fams: m.groups.length ? m.groups : [id], level: m.required_level, w: est ? guess : w, ...(est && { est }), tags: m.implicit_tags, ...(des && { des: (m.name.match(/Amanamu|Kurgal|Ulaman/) ?? ['otro'])[0] }), ...(blood && { blood }) });
+          list.push({ id, side, name: m.name, text: full, type: `${side}:${template(full)}`, fams: m.groups.length ? m.groups : [id], level: m.required_level, w: est ? guess : w, ...(est && { est }), tags: m.implicit_tags, ...(des && { des: (m.name.match(/Amanamu|Kurgal|Ulaman/) ?? ['otro'])[0] }), ...(blood && { blood }) });
         }
         pool.push(ids.get(id));
       }
@@ -110,8 +120,8 @@ async function main() {
 
     // Cada essence se enlaza al tier normal equivalente (misma familia y números) o se añade como mod propio.
     const essences = [], seen = new Set();
-    for (const e of [...view.essence, ...view.perfect_essence]) {
-      const name = strip(e.Name).trim(), text = strip(e.str), side = String(e.ModGenerationTypeID) === '1' ? 'P' : 'S', onRare = view.perfect_essence.includes(e);
+    for (const e of [...view.essence, ...view.perfect_essence, ...view.liquid]) {
+      const name = strip(e.Name).trim(), text = tidy(strip(e.str)), side = String(e.ModGenerationTypeID) === '1' ? 'P' : 'S', liquid = view.liquid.includes(e), onRare = liquid || view.perfect_essence.includes(e);
       if (name.includes('Runic Ward') || name.endsWith('of the Infinite')) continue; // Infinite da un atributo al azar: no garantiza nada.
       const generic = /increased Armour, Evasion and Energy Shield$/.test(text);
       const twin = list.findIndex((m) => !m.des && !m.only && !m.blood && m.side === side && m.fams.some((f) => e.ModFamilyList.includes(f)) && numbers(m.text) === numbers(text) && (generic || template(m.text) === template(text)));
@@ -119,17 +129,17 @@ async function main() {
       if (twin < 0) {
         const type = `${side}:${template(text)}`;
         mod = list.findIndex((m) => m.only && m.type === type && m.text === text);
-        if (mod < 0) { mod = list.length; list.push({ id: `ess:${name}:${side}:${text}`, side, name, text, type, fams: e.ModFamilyList, level: Number(e.Level), w: 0, tags: e.fossil_no ?? [], only: true }); }
+        if (mod < 0) { mod = list.length; list.push({ id: `ess:${name}:${side}:${text}`, side, name, text, type, fams: e.ModFamilyList, level: Number(e.Level), w: 0, tags: e.fossil_no ?? [], only: true, ...roomOf(text) }); }
       }
       const key = `${name}|${mod}`;
-      if (!seen.has(key)) { seen.add(key); essences.push({ name, mod, onRare, level: Number(e.Level), ...(name === 'Essence of the Breach' && { frac: true }) }); }
+      if (!seen.has(key)) { seen.add(key); essences.push({ name, mod, onRare, level: Number(e.Level), ...(liquid && { liquid }), ...(/^Essence of the Breach$|Liquid Contempt$/.test(name) && { frac: true }) }); }
     }
     [...variants.values()].forEach((v, n) => {
       const file = `${page}${variants.size > 1 ? `.${n}` : ''}.json`;
       const keep = new Set([...v.pool, ...essences.map((e) => e.mod)]);
       const order = [...keep].sort((a, b) => a - b), at = new Map(order.map((o, i) => [o, i]));
       v.file = file;
-      v.data = { cls, mods: order.map((o) => list[o]), essences: essences.map((e) => ({ ...e, mod: at.get(e.mod) })) };
+      v.data = { cls, ...(cls === 'Jewel' && { limit: 2 }), mods: order.map((o) => list[o]), essences: essences.map((e) => ({ ...e, mod: at.get(e.mod) })) };
       for (const b of v.bases) {
         const p = b.properties ?? {};
         index.push({ name: b.name, cls, file, drop: b.drop_level, req: b.requirements?.level ?? 1, implicits: b.implicits.map((i) => plain(mods[i]?.text ?? '')).filter(Boolean), es: p.energy_shield?.max, ar: p.armour?.max, ev: p.evasion?.max });
@@ -141,7 +151,7 @@ async function main() {
   const uniq = [...new Map(index.map((b) => [`${b.cls}|${b.name}`, b])).values()].sort((a, b) => a.cls.localeCompare(b.cls) || b.req - a.req || a.name.localeCompare(b.name));
 
   const scarcity = {}, icons = {};
-  for (const type of ['Currency', 'Ritual', 'Essences', 'Abyss', 'Verisium', 'Expedition', 'Forgemarks']) {
+  for (const type of ['Currency', 'Ritual', 'Essences', 'Abyss', 'Verisium', 'Expedition', 'Forgemarks', 'Delirium']) {
     const url = `https://poe.ninja/poe2/api/economy/exchange/current/overview?league=${encodeURIComponent(LEAGUE)}&type=${type}`;
     const d = JSON.parse(await cached(`ninja-${type}.json`, url));
     const byId = new Map(d.items.map((i) => [i.id, i]));

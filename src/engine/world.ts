@@ -1,5 +1,5 @@
 import type { Action, Addition, Item, ItemMod, Rarity, Removal, Side } from './types';
-import { isMark, type Pool } from './pool';
+import { capOf, isMark, type Pool } from './pool';
 import { resistance } from './actions';
 
 export type Dist<S> = [number, S][];
@@ -93,7 +93,6 @@ function essenceRemovals<S>(w: World<S>, s: S, mod: number, r: Removal): Dist<S>
   return r.side && r.side !== side ? [] : w.removals(s, { side });
 }
 
-const CAP: Record<Rarity, number> = { 0: 0, 1: 1, 2: 3 };
 const merge = <S>(entries: [number, S, string | number][]): Dist<S> => {
   const total = entries.reduce((t, [p]) => t + p, 0);
   const by = new Map<string | number, [number, S]>();
@@ -126,7 +125,10 @@ export class SketchWorld implements World<Sketch> {
   rarity(s: Sketch) { return s.r; }
   withRarity(s: Sketch, r: Rarity): Sketch { return { ...s, r }; }
   private used(s: Sketch, side: Side) { let n = s.junk[at(side)]; s.st.forEach((x, i) => { if (x && this.pool.slots[i].side === side) n++; }); return n; }
-  open(s: Sketch, side: Side) { return this.used(s, side) < CAP[s.r]; }
+  open(s: Sketch, side: Side) {
+    const extra = s.r === 2 ? this.pool.slots.filter((x, i) => x.room === side && s.st[i] === 1).length : 0;
+    return this.used(s, side) < capOf(this.pool, s.r) + extra;
+  }
   facts(s: Sketch): Facts { return { frac: s.frac > 0 || s.fracJunk[0] + s.fracJunk[1] > 0, des: s.des !== 0, craft: s.craft !== 0, mark: s.craft === -1 ? 'P' : s.craft === -2 ? 'S' : null }; }
   private junkCraft(s: Sketch, side: 0 | 1) { return s.craft === side + 1 || s.craft === -(side + 1); }
 
@@ -239,7 +241,9 @@ export class ItemWorld implements World<Item> {
   blank(): Item { return { rarity: 0, mods: [] }; }
   rarity(s: Item) { return s.rarity; }
   withRarity(s: Item, r: Rarity): Item { return { ...s, rarity: r }; }
-  open(s: Item, side: Side) { return s.mods.filter((m) => this.a(m).side === side).length < CAP[s.rarity]; }
+  /** Mods que caben ahora en ese lado. */
+  cap(s: Item, side: Side) { return capOf(this.pool, s.rarity) + (s.rarity === 2 ? s.mods.filter((m) => this.a(m).room === side).length : 0); }
+  open(s: Item, side: Side) { return s.mods.filter((m) => this.a(m).side === side).length < this.cap(s, side); }
   facts(s: Item): Facts {
     const mark = s.mods.find((m) => isMark(this.a(m)));
     return { frac: s.mods.some((m) => m.frac), des: s.mods.some((m) => m.des), craft: s.mods.some((m) => m.craft), mark: mark ? this.a(mark).side : null };
